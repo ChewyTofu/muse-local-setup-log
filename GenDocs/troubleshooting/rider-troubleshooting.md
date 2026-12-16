@@ -4,6 +4,22 @@
 
 > This project was built 100% by AI.
 
+## When to update this document
+
+Update this document when any of the following is actually verified.
+
+- Rider or an MCP tool behaves differently from what this document describes.
+  This includes re-checking after a Rider version change or a plugin update.
+- The cause of a Rider problem and a workaround for it are newly verified.
+- An existing workaround is no longer needed, or the method has changed.
+- Markdown inspection tool results change.
+  For example, record it if `lint_files` stops returning empty results.
+- A new caution is verified for window capture, accounts, or instance distinction.
+
+Do not record one-off errors or unverified guesses.
+Record only what was reproduced or directly verified, with the date and the scope that was checked.
+Update the Korean document first, then match the English document to it.
+
 ## Markdown document inspection
 
 To inspect a documentation-only folder in Rider, create an empty `.slnx` solution and explicitly register each Markdown file.

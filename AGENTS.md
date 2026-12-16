@@ -109,6 +109,8 @@ muse-local-setup-log.slnx
 
 - Do not judge Markdown inspections by empty results from `lint_files` and similar tools alone.
 - Follow [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md) for diagnosis and procedure.
+- Update that document when Rider behavior is verified to differ from it, or when a problem's cause and workaround are newly verified.
+  The update criteria are in its "When to update this document" section.
 - Distinguish the actual account, instance, and project when verifying.
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.

@@ -108,6 +108,8 @@ muse-local-setup-log.slnx
 
 - Markdown 검사는 `lint_files` 등의 빈 결과만으로 판단하지 않습니다.
 - 자세한 진단과 절차는 [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)을 따릅니다.
+- Rider 동작이 그 문서와 다르게 확인되거나, 문제의 원인과 우회 방법을 새로 확인하면 그 문서를 업데이트합니다.
+  업데이트 기준은 그 문서의 "언제 업데이트하는가" 절에 있습니다.
 - 실제 계정, 인스턴스, 프로젝트를 구분해 확인합니다.
 - 확인한 범위와 확인하지 않은 범위를 나눠 보고합니다.
 - Rider를 실제로 열지 않았으면 Rider 검사를 했다고 말하지 않습니다.
