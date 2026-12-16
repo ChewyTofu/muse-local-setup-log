@@ -82,7 +82,7 @@ As of the 2026-12-16 check, authorization uses `Tool.mode` leaf rules only.
 Command execution is also `allow` in the `Development` active mode default, so verify the actual config's active mode and rules before working.
 The source for the tool list, authorization model, file transfer, and terminal usage is the [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) repository documentation.
 This document does not copy that feature list.
-Follow [Window capture in Rider Troubleshooting](troubleshooting/rider-troubleshooting.md#window-capture) for verified window-capture problems.
+Follow [Troubleshooting](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.md) in the Windows-MCP repository for verified window-capture problems.
 
 ## Rider connection
 

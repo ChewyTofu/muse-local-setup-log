@@ -52,11 +52,3 @@ Verified on 2026-12-16 in the Rider instance running as the `muse` account.
   Calling it without `projectPath` can return an error string asking to specify the project as a normal response.
   Before treating an empty result as no problems, first check that a control file with a broken link is actually caught.
 - Follow [Verification and reporting in the work rules](../work-rules.md#verification-and-reporting) for failure reporting.
-
-## Window capture
-
-When several Rider windows have the same title, do not select a capture target by title alone.
-Specify both `window_hwnd` and `pid` for `Screenshot`.
-The `OverflowError: int too long to convert` on large window handles was caused by missing Win32 pointer-sized type declarations.
-Declaring those types fixed it, and capture of a small-handle window was verified on the live server.
-Handles above 2^31 were verified by unit tests only.

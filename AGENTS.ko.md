@@ -56,7 +56,6 @@
 다른 저장소에서 링크할 한국어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`입니다.
 영어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`입니다.
 저장소나 기본 브랜치가 바뀌면 이 주소가 실제 원격과 맞는지 먼저 확인합니다.
-원격 링크가 로컬 파일보다 오래됐으면 로컬 파일을 원본으로 보고, 그 차이를 보고합니다.
 
 ## 배경
 
@@ -163,7 +162,6 @@ Rider 도구 호출의 `rootFolder`는 상태 파일의 `project=` 줄 중 하�
 아래 로컬 경로는 2026-12-16에 이 PC에서 존재를 확인한 위치입니다.
 다른 PC에서는 실제 경로를 확인합니다.
 사용하기 전에는 로컬 경로와 그 안의 `AGENTS.ko.md`가 실제로 있는지 확인합니다.
-GitHub 링크의 `AGENTS.ko.md`가 로컬 파일보다 오래됐을 수 있으므로, 로컬 파일이 있으면 로컬 파일을 원본으로 봅니다.
 `Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `Muse`의 접근 범위가 다를 수 있습니다.
 
 | 저장소               | 로컬 경로                                                | AGENTS.ko.md                                                                             | GitHub                                                                              |
@@ -202,7 +200,7 @@ GenDocs/work-rules.ko.md / .md
 GenDocs/verification-checklist.ko.md / .md
   커밋 전에 확인할 항목만 둡니다.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
-  Rider Markdown 검사와 MCP 검사 결과의 차이, 창 캡처 주의점입니다.
+  Rider Markdown 검사와 MCP 검사 결과의 차이입니다.
 muse-local-setup-log.slnx
   Rider에서 Markdown 문서를 검사하기 위한 솔루션 등록입니다.
 .gitignore

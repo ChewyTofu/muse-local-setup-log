@@ -56,7 +56,6 @@ Do not copy common rules into other repositories.
 The Korean link for other repositories is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
 The English link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
 If the repository or default branch changes, first verify that these addresses match the actual remote.
-If a remote link is older than the local file, treat the local file as the source and report that difference.
 
 ## Background
 
@@ -166,7 +165,6 @@ Write it in one source document and link to it from the others.
 The local paths below were confirmed to exist on this PC on 2026-12-16.
 Check the actual path on another PC.
 Before using one, verify that the local path and its `AGENTS.ko.md` actually exist.
-A GitHub `AGENTS.ko.md` link may be older than the local file, so treat the local file as the source when it exists.
 Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.
 
 | Repository           | Local path                                               | AGENTS.ko.md                                                                             | GitHub                                                                              |
@@ -205,7 +203,7 @@ GenDocs/work-rules.ko.md / .md
 GenDocs/verification-checklist.ko.md / .md
   Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
-  Rider Markdown inspection, how MCP inspection results differ, and window-capture cautions.
+  Rider Markdown inspection and how MCP inspection results differ.
 muse-local-setup-log.slnx
   The solution registration used to inspect the Markdown documents in Rider.
 .gitignore

@@ -82,7 +82,7 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
 활성 모드 `Development`의 기본값에서는 명령 실행도 `allow`이므로, 실제 config의 활성 모드와 규칙을 작업 전에 확인합니다.
 도구 목록, 인가 모델, 파일 전송과 터미널 사용법의 원본은 [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) 저장소 문서입니다.
 이 문서에는 그 기능 목록을 복사하지 않습니다.
-창 캡처에서 확인된 문제는 [Rider 문제 해결](troubleshooting/rider-troubleshooting.ko.md#창-캡처)을 따릅니다.
+창 캡처에서 확인된 문제는 Windows-MCP 저장소의 [문제 해결](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.ko.md)을 따릅니다.
 
 ## Rider 연결
 
