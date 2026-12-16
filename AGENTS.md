@@ -7,7 +7,10 @@
 ## Common documentation rules
 
 - This document is the source for common documentation rules across projects.
-- Other projects link here from `AGENTS.ko.md` and `AGENTS.md` and keep only project-specific rules.
+- The top-level work rules are this repository's `GenDocs/work-rules.md`, and the common git rules are the Git section of this document.
+- Every repository follows those top-level rules.
+- Each repository's `AGENTS.ko.md` and `AGENTS.md` link to the top-level rules and may separately add only that repository's own rules.
+- If a repository's own rule conflicts with a top-level rule, the top-level rule wins.
 - Do not copy common rules into other projects.
 - When working on this PC, refer to the local files first, not the GitHub addresses.
   Local paths follow the repository locations table below.
@@ -135,8 +138,10 @@ muse-local-setup-log.slnx
 
 ## Work rules
 
-Follow the [work rules](GenDocs/work-rules.md) for status polling intervals and batched calls.
-The items live only in that document and are not repeated here.
+The [work rules](GenDocs/work-rules.md) linked here are the top-level work rules for every repository.
+Items such as status polling intervals and batched calls live only in that document and are not repeated here.
+Each repository follows these rules and may separately add its own repository-specific rules in its own `AGENTS`.
+If its own rule conflicts with a top-level rule, the top-level rule wins.
 
 ## Verification checklist
 
@@ -144,6 +149,10 @@ Follow the [verification checklist](GenDocs/verification-checklist.md) for the d
 The items live only in that document and are not repeated here.
 
 ## Git
+
+This section is the common git rules for every repository.
+Each repository follows these rules and may separately add its own git specifics, such as its repository path, in its own `AGENTS`.
+If its own specifics conflict with this section, this section wins.
 
 - Do not put secret values in documents, chat, or logs.
 - Before committing, verify that relative links and `.slnx` paths exist.

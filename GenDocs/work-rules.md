@@ -4,6 +4,11 @@
 
 > This project was built 100% by AI.
 
+This document is the top-level work rules for every repository.
+Each repository follows these rules and may separately add its own repository-specific rules in its own `AGENTS`.
+If its own rule conflicts with this document, this document wins.
+The common git rules are the Git section of `AGENTS.md` in this same repository.
+
 ## Polling for status
 
 When there is no direct completion signal and a file or build status must be checked repeatedly, do not start with a long wait.
