@@ -11,3 +11,11 @@ Increase the interval between checks in this order: 2, 3, 5, 8, 12, 18, 25, 35, 
 After that, repeat every 60 seconds.
 
 This avoids making a job that finishes in a few seconds look slow, while reducing the number of checks for a long-running job.
+
+## Batched calls
+
+If the next call can be decided without seeing the previous call's result, do not call them one by one.
+Bundle them into one call, such as Windows-MCP `Batch`, Rider `batch_call`, or a multi-file transfer.
+
+Split calls only when an earlier result changes what to do next.
+For example, if a lookup result decides what to edit, do not put the lookup and the edit in the same bundle.
