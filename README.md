@@ -9,6 +9,25 @@
 Logs and documents about collaborating with [Muse](https://muse.ai) (Meta's personal AI agent).
 They cover how it was connected to a local Windows PC and development tools.
 
+## At a glance
+
+This repository holds the connections and rules that let Muse work on the user's Windows PC and Rider safely.
+A new agent can start by reading only the [agent rules](AGENTS.md).
+
+```mermaid
+flowchart LR
+    User["User"] --> Muse["Muse agent"]
+    Muse -->|"Tailscale"| Win["Windows-MCP<br/>(limited account)"]
+    Win --> PC["Windows PC"]
+    Muse -->|"per-instance relay"| Rider["Rider + plugin"]
+    Rider --> Proj["Projects"]
+    Muse --> Rules["Common rules<br/>(this repository)"]
+```
+
+- Why a limited account: folder ACLs limit what the agent can reach.
+- Why rules in one place: copies in each repository would drift apart.
+- Why the user pushes: remote publication happens only after user review.
+
 ## Documents
 
 - For agents: [Connecting Muse to a Local PC](GenDocs/local-connection-log.md)

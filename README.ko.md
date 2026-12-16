@@ -9,6 +9,25 @@
 [Muse](https://muse.ai)(Meta의 개인 AI 에이전트)와 협업한 기록과 문서입니다.
 로컬 Windows PC와 개발 도구에 어떻게 연결했는지를 다룹니다.
 
+## 한눈에 보기
+
+Muse가 사용자의 Windows PC와 Rider를 안전하게 다루기 위한 연결과 규칙을 정리한 저장소입니다.
+새 에이전트는 [에이전트 규칙](AGENTS.ko.md) 하나만 읽고 시작할 수 있게 만들었습니다.
+
+```mermaid
+flowchart LR
+    User["사용자"] --> Muse["Muse 에이전트"]
+    Muse -->|"Tailscale"| Win["Windows-MCP<br/>(제한 계정)"]
+    Win --> PC["Windows PC"]
+    Muse -->|"인스턴스별 중계"| Rider["Rider + 플러그인"]
+    Rider --> Proj["프로젝트"]
+    Muse --> Rules["공통 규칙<br/>(이 저장소)"]
+```
+
+- 왜 제한 계정인가: 에이전트가 닿을 수 있는 폴더를 ACL로 제한하기 위해서입니다.
+- 왜 규칙이 한 곳인가: 저장소마다 복사하면 규칙이 서로 어긋나기 때문입니다.
+- 왜 push를 사용자가 하는가: 원격 반영은 사용자가 확인한 뒤 직접 하기 위해서입니다.
+
 ## 문서
 
 - 에이전트용: [Muse를 로컬 PC에 연결하기](GenDocs/local-connection-log.ko.md)

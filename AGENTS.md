@@ -41,6 +41,86 @@ If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
 Report verified facts and unverified scope separately, and fix stale documents within the verified scope.
 
+## The whole picture
+
+An agent given only this document starts from the picture below.
+Connection details are in the [local connection log](GenDocs/local-connection-log.md).
+
+```mermaid
+flowchart LR
+    User["User"] --> Muse["Muse agent<br/>(own VM)"]
+    Muse -->|"Tailscale"| Win["Windows-MCP<br/>(limited account muse)"]
+    Win --> PC["Windows PC<br/>desktop, commands, files"]
+    Muse -->|"per-instance relay"| Rider["Rider + rider-mcp-bridge<br/>(instance per account)"]
+    Rider --> Proj["Open projects<br/>solutions, docs, code"]
+    Muse --> Docs["This repository AGENTS<br/>common-rules entry point"]
+    Docs --> Repos["Four repositories<br/>Windows-MCP, rider-mcp-bridge<br/>setup-log, Unreal-Notes"]
+```
+
+## Why it is built this way
+
+- The agent must work on a real PC and IDE outside its VM, so the connection stays inside Tailscale.
+- PC work runs as the limited account `muse`, so folder ACLs form the safety boundary.
+- Windows-MCP has an authorization layer so each tool can be allowed, gated by approval, or denied.
+- Rider can be open for several accounts and projects, so relays are per instance and logs are per project.
+- Common rules live only in this repository, and other repositories only link to them.
+  That keeps copies from drifting apart.
+- Korean documents are the source, and English documents are kept in sync.
+- The user pushes, installs plugins, and restarts servers.
+  The agent commits only, and reports live application separately.
+
+## Agent work flow
+
+```mermaid
+flowchart TD
+    A["1. Read this AGENTS"] --> B["2. Read the work rules"]
+    B --> C["3. Read the target repository AGENTS"]
+    C --> D["4. Check git status and real state"]
+    D --> E{"Does the next step<br/>depend on a result?"}
+    E -->|"No"| F["Run once as a batch"]
+    E -->|"Yes"| G["Inspect, decide, then split"]
+    F --> H["5. Verify: tests, Problems, real calls"]
+    G --> H
+    H --> I{"Did it fail?"}
+    I -->|"Yes"| J["Find the cause and fix it<br/>or report FAIL"]
+    J --> H
+    I -->|"No"| K["6. Explicit add, then commit"]
+    K --> L["7. Report hash, ahead count,<br/>push state, unverified scope"]
+```
+
+1. Do not skip the reading order.
+2. Before work, check uncommitted changes and the running account, instance, and project.
+3. Do not overwrite or revert the user's uncommitted changes.
+4. Use batch calls when earlier results do not change later decisions.
+5. Treat build, install, restart, and real calls as separate verifications.
+6. Do not hide failed steps or unverified scope.
+7. Add commit files explicitly, and do not push.
+
+## Choosing tools
+
+| Task                                       | First tool                   | How to decide                                           |
+|--------------------------------------------|------------------------------|---------------------------------------------------------|
+| PC files, commands, screen checks          | Windows-MCP                  | It runs inside the limited-account boundary.            |
+| Several PC steps in order                  | Windows-MCP `Batch`          | Batch only when steps can be decided in advance.        |
+| Long commands, kept folder and environment | Windows-MCP `Terminal`       | The server holds the session, so state persists.        |
+| Several files at once                      | Bundled file transfer        | Permissions and hashes are checked per file.            |
+| Rider projects, builds, configurations     | Rider tools and `batch_call` | Distinguish account, instance, and project first.       |
+| Markdown problem checks                    | Rider Problems window        | An empty result alone does not prove no problems.       |
+| Document formatting                        | Manual alignment             | `reformat_file` cannot handle Solution Items documents. |
+
+- `Batch` and `batch_call` are independent.
+  Neither batch can contain the other side's tools.
+- Batches stop at the first failure by default.
+  Disable stopping only when continuing past failure is intended.
+- `expect` checks whether a step result matches what was expected.
+  A mismatch is a failure of that step.
+- There is no result size limit by default.
+  Limits exist only when the caller passes them as arguments.
+- Do not guess tool argument names.
+  Read the tool description or schema first.
+- Do not hardcode ports or paths.
+  Read the Rider relay port from the instance state file.
+
 ## Rule authority hierarchy
 
 When rules conflict, the rule higher in the following order wins.
