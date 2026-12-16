@@ -21,4 +21,7 @@ Check the following before changing documents or committing.
 - [ ] The paths in the local-path table actually exist on this PC.
 - [ ] If a Rider inspection was done, the file was open and the Problems window File tab pointed to that file.
 - [ ] If no Rider inspection was done, that scope is reported as unverified.
+- [ ] If I added a new document, I also updated its README description and the AGENTS structure list.
+- [ ] Checklist items are written only in the separated document, and AGENTS only links to it.
+- [ ] I added only document files to the commit, explicitly, without `git add -A`.
 - [ ] After committing, I checked and reported the hash, ahead/behind state, and whether it was pushed.

@@ -42,4 +42,6 @@ Markdown을 PDF로 바꾸는 기능은 별도로 필요합니다.
 
 같은 제목의 Rider 창이 여러 개이면 제목만으로 캡처 대상을 정하지 않습니다.
 `Screenshot`의 `window_hwnd`와 `pid`를 함께 지정합니다.
-한 번 발생한 `OverflowError: int too long to convert`는 이후 시험에서 재현되지 않았습니다.
+큰 창 핸들에서 나던 `OverflowError: int too long to convert`는 Win32 포인터 크기 타입을 선언하지 않은 것이 원인이었습니다.
+타입을 선언해 고쳤고, 작은 핸들 창 캡처는 실제 서버에서 확인했습니다.
+2^31을 넘는 핸들은 단위 테스트로만 확인했습니다.

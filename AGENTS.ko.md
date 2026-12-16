@@ -39,6 +39,12 @@
 - 모든 문서를 `/Solution Items/` 아래에 몰아넣지 않습니다.
 - 그러면 Rider가 실제 폴더를 숨기고 파일명만 평면으로 표시합니다.
 - 저장소 루트 문서는 `/Solution Items/` 아래에 둘 수 있습니다.
+- 검증 체크리스트 항목은 `AGENTS` 본문에 나열하지 않습니다.
+- 체크리스트는 `GenDocs/` 아래 별도 문서로 분리하고, `AGENTS`에는 그 문서 링크만 둡니다.
+- 포크에서는 분리한 체크리스트도 `.github/GenDocs/` 아래에 둡니다.
+- 체크리스트 항목을 고칠 때는 분리한 한국어 문서를 먼저 고치고 영어 문서를 맞춥니다.
+- 상태 확인 폴링 간격 같은 공통 작업 규칙은 이 저장소의 `GenDocs/work-rules.ko.md`와 `GenDocs/work-rules.md`에 둡니다.
+- 다른 프로젝트는 그 규칙을 복사하지 않고 링크합니다.
 
 ## 저장소 위치
 
@@ -77,6 +83,11 @@ GenDocs/muse-tools-log.ko.md / .md
 GenDocs/muse-connectors-log.ko.md / .md
   2026-12-15에 확인한 시스템 앱 커넥터 목록과 가격 분류입니다.
   사용자 지정 커넥터는 이 목록에 넣지 않습니다.
+GenDocs/work-rules.ko.md / .md
+  상태 확인 폴링 간격 같은 공통 작업 규칙입니다.
+GenDocs/verification-checklist.ko.md / .md
+  문서를 바꾸거나 커밋하기 전에 확인할 항목입니다.
+  항목은 이 문서에만 적고 AGENTS에는 링크만 둡니다.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
   Rider Markdown 검사와 MCP 검사 결과의 차이, 창 캡처 주의점입니다.
 muse-local-setup-log.slnx
@@ -101,9 +112,14 @@ muse-local-setup-log.slnx
 - 확인한 범위와 확인하지 않은 범위를 나눠 보고합니다.
 - Rider를 실제로 열지 않았으면 Rider 검사를 했다고 말하지 않습니다.
 
+## 작업 규칙
+
+상태 확인 폴링 간격은 [작업 규칙](GenDocs/work-rules.ko.md)을 따릅니다.
+
 ## 검증 체크리스트
 
 자세한 항목은 [검증 체크리스트](GenDocs/verification-checklist.ko.md)를 따릅니다.
+항목은 그 문서에만 적고 여기에 중복해 나열하지 않습니다.
 
 ## Git
 

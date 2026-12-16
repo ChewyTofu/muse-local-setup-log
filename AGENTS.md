@@ -40,6 +40,12 @@
 - Do not put every document under `/Solution Items/`.
 - Rider then hides the actual folders and shows only filenames, flattened.
 - Documents at the repository root may stay under `/Solution Items/`.
+- Do not list verification checklist items in the `AGENTS` body.
+- Keep the checklist in a separate document under `GenDocs/`, and put only a link to it in `AGENTS`.
+- In a fork, the separated checklist also lives under `.github/GenDocs/`.
+- When changing checklist items, edit the separated Korean document first, then match the English document.
+- Common work rules, such as status polling intervals, live in this repository's `GenDocs/work-rules.ko.md` and `GenDocs/work-rules.md`.
+- Other projects link to those rules instead of copying them.
 
 ## Repository locations
 
@@ -78,6 +84,11 @@ GenDocs/muse-tools-log.ko.md / .md
 GenDocs/muse-connectors-log.ko.md / .md
   The system app connectors and pricing classification confirmed on 2026-12-15.
   Custom connectors are not included in this list.
+GenDocs/work-rules.ko.md / .md
+  Common work rules such as status polling intervals.
+GenDocs/verification-checklist.ko.md / .md
+  What to check before changing documents or committing.
+  The items live only in this document; AGENTS only links to it.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
   Rider Markdown inspection, how MCP inspection results differ, and window-capture cautions.
 muse-local-setup-log.slnx
@@ -102,9 +113,14 @@ muse-local-setup-log.slnx
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.
 
+## Work rules
+
+Follow the [work rules](GenDocs/work-rules.md) for status polling intervals.
+
 ## Verification checklist
 
 Follow the [verification checklist](GenDocs/verification-checklist.md) for the detailed items.
+The items live only in that document and are not repeated here.
 
 ## Git
 

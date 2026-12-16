@@ -13,9 +13,11 @@ The descriptions are taken from the original system connector documents.
 Pricing was classified by researching each service's pricing policy as of 2026-12-15.
 A service with a free plan that can be used indefinitely is classified as free.
 A service that only gives free credits or a trial period and then requires payment is classified as paid.
-Even if the app itself has a free plan, a service is classified as paid when API or MCP calls cost money or require paid credits or a paid plan.
+Some services are classified as paid even though the app itself has a free plan.
+That applies when API or MCP calls cost money or require paid credits or a paid plan.
 A service with a free API allowance that renews monthly or daily is classified as free.
-Booking, shopping, and payment services are classified as free when using them is itself free, with a note that paying for goods and services is separate.
+Booking, shopping, and payment services are classified as free when using them is itself free.
+A note says that paying for goods and services is separate.
 Services whose pricing policy could not be confirmed are left as unknown rather than guessed.
 
 The result is 247 free, 96 paid, and 3 unknown.

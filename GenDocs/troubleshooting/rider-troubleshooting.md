@@ -18,7 +18,8 @@ If a file is not included in the solution, `lint_files` returns `File is not inc
 
 ## MCP inspection results
 
-In a test on 2026-12-16, a file containing broken links, heading anchors, link labels, a table, and list numbering showed problems in Rider's Problems window.
+In a test on 2026-12-16, a file contained broken links, heading anchors, link labels, a table, and list numbering.
+It showed problems in Rider's Problems window.
 However, `lint_files`, `get_file_problems`, and `get_project_problems` returned empty results.
 The editor inspections work, but these MCP tools do not return the Markdown inspection results.
 
@@ -42,4 +43,6 @@ Converting Markdown to PDF requires a separate tool.
 
 When several Rider windows have the same title, do not select a capture target by title alone.
 Specify both `window_hwnd` and `pid` for `Screenshot`.
-An `OverflowError: int too long to convert` occurred once, but it was not reproduced in a later test.
+The `OverflowError: int too long to convert` on large window handles was caused by missing Win32 pointer-sized type declarations.
+Declaring those types fixed it, and capture of a small-handle window was verified on the live server.
+Handles above 2^31 were verified by unit tests only.
