@@ -18,7 +18,8 @@
 - [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)
   문서 전용 Markdown 파일을 Rider에 등록하는 방법과 MCP로 검사 결과를 읽는 방법을 기록했습니다.
 - [작업 규칙](GenDocs/work-rules.ko.md)
-  상태 확인 폴링 간격 같은 작업 규칙을 기록했습니다.
+  에이전트용 최상위 작업 규칙입니다.
+  상태 확인 폴링 간격과 묶음 호출 같은 실행 규칙을 기록했습니다.
 - [검증 체크리스트](GenDocs/verification-checklist.ko.md)
   문서를 바꾸거나 커밋하기 전에 확인할 항목을 기록했습니다.
 - [에이전트 규칙](AGENTS.ko.md)

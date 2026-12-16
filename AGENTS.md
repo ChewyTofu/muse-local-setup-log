@@ -4,6 +4,62 @@
 
 > This project was built 100% by AI.
 
+## Purpose and reading order
+
+- This document is for agents.
+- The user-facing introduction and document list live in `README.md`.
+- Documents in this repository must be understandable without an agent's prior knowledge or memory of earlier conversations.
+- If content can only be interpreted with prior knowledge, add that background to the document.
+- Separate dated records from current rules.
+- A dated record describes the state when it was checked and must not be stated as the current state.
+
+An agent starting new work reads in this order.
+
+1. Read this `AGENTS.md` for the common rules and overall structure.
+2. Read the [work rules](GenDocs/work-rules.md) for the top-level work rules that apply to every repository.
+3. Read the target repository's `AGENTS.md` for that repository's own rules.
+4. Read the matching `GenDocs/` document for the topic.
+   For the PC connection, read the [local connection log](GenDocs/local-connection-log.md).
+   For Rider inspections, read [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
+   Read the tools log and connector catalog only as dated snapshots.
+5. Before changing documents or committing, check the [verification checklist](GenDocs/verification-checklist.md).
+
+If a document differs from the actual state, do not fill the gap by guessing.
+Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
+Report verified facts and unverified scope separately, and fix stale documents within the verified scope.
+
+## Background
+
+- Muse is a personal AI agent running in its own VM.
+- Tailscale connects the VM and the user's Windows PC so work can happen on that PC.
+- Windows-MCP provides the desktop tools and command execution on the PC.
+- The rider-mcp-bridge plugin provides the Rider tools and relay.
+- The connection setup and cautions live in the [local connection log](GenDocs/local-connection-log.md).
+- This document alone is not enough to rebuild the whole connection.
+- Read that document first when changing or recovering the connection.
+
+The PC has a main account, `chewy_tofu`, and a restricted account, `Muse`.
+Running Windows-MCP and the working Rider under the restricted `Muse` account is the safety boundary.
+Folder ACLs control what the restricted account can reach.
+GUI tools that directly manipulate the screen can also manipulate apps running under the main account, so do not claim that the account boundary restricts every action.
+Never put secret values such as auth keys in documents, chat, or logs.
+
+There are four managed repositories.
+Read each repository's `README` and `AGENTS` for its detailed structure and own rules.
+
+- `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a config GUI.
+- `rider-mcp-bridge`: a plugin extending Rider's built-in MCP Server.
+  It provides per-instance relay, build diagnostics, solution and run configuration tools, `batch_call`, and a call log.
+- `muse-local-setup-log`: this repository.
+  It holds the common documentation rules, the top-level work rules, the connection log, and dated snapshots.
+- `Unreal-Notes`: records of questions and answers about Unreal Engine structure, plus an agent research cache.
+
+Account, instance, and project are different distinctions.
+An account is a Windows login account.
+An instance is one running Rider process.
+A project is the solution or folder that Rider has open.
+Two accounts or two Riders can open the same project, so state which account, instance, and project a verification result came from.
+
 ## Common documentation rules
 
 - This document is the source for common documentation rules across projects.
@@ -29,8 +85,11 @@ Write it in one source document and link to it from the others.
 | `verification-checklist` | Pre-commit check items only |
 | `troubleshooting/` | Problem causes and workarounds |
 | `upstream-log` | Record of upstream adoption decisions and reasons |
-| `work-rules` | Common work rules across projects |
+| `work-rules` | Top-level work rules for agents. Not a user-facing introduction |
 
+- The table above separates roles for documents that exist.
+- Not every repository has every kind of document.
+- For example, this repository has no `verification` or `upstream-log`.
 - Related Markdown documents include the note `> This project was built 100% by AI.`
 - Korean documents are the source of truth.
 - `AGENTS.ko.md` is the source and `AGENTS.md` is the English version.
@@ -103,7 +162,9 @@ GenDocs/muse-connectors-log.ko.md / .md
   The system app connectors and pricing classification confirmed on 2026-12-15.
   Custom connectors are not included in this list.
 GenDocs/work-rules.ko.md / .md
-  Common work rules such as status polling intervals.
+  The top-level work rules for agents.
+  They hold execution rules such as status polling intervals and batched calls.
+  This is not a user-facing introduction, and the README link is only a document-list link.
 GenDocs/verification-checklist.ko.md / .md
   What to check before changing documents or committing.
   The items live only in this document; AGENTS only links to it.
@@ -134,7 +195,8 @@ muse-local-setup-log.slnx
 
 ## Work rules
 
-The [work rules](GenDocs/work-rules.md) linked here are the top-level work rules for every repository.
+The [work rules](GenDocs/work-rules.md) linked here are a document for agents.
+That document is the top-level work rules for every repository.
 Items such as status polling intervals and batched calls live only in that document and are not repeated here.
 Each repository follows these rules and may separately add its own repository-specific rules in its own `AGENTS`.
 If its own rule conflicts with a top-level rule, the top-level rule wins.
@@ -160,3 +222,9 @@ If its own specifics conflict with this section, this section wins.
 - Amending a commit that is already on the remote makes the branch diverge and requires a force push.
 - Amend only when instructed, and report that result.
 - The user reviews and pushes themself.
+- Add files to a commit explicitly.
+- Do not use `git add -A` for document commits.
+- Before committing, verify that unrelated work in progress is not included.
+- After committing, check and report the hash, how many commits are ahead of or behind the remote, and whether it was pushed.
+- Ahead/behind counts are values at the time they were checked.
+- Check them again before giving push commands.
