@@ -18,6 +18,7 @@ They cover how it was connected to a local Windows PC and development tools.
 - [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md)
   It records how to register documentation-only Markdown files in Rider and read inspection results through MCP.
 - [Work Rules](GenDocs/work-rules.md)
+- [Verification checklist](GenDocs/verification-checklist.md)
   It records work rules such as status polling intervals.
 - [Agent Rules](AGENTS.md)
   Rules for agents working on these documents.

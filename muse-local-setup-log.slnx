@@ -14,6 +14,8 @@
     <File Path="GenDocs/muse-tools-log.md" />
     <File Path="GenDocs/work-rules.ko.md" />
     <File Path="GenDocs/work-rules.md" />
+    <File Path="GenDocs/verification-checklist.ko.md" />
+    <File Path="GenDocs/verification-checklist.md" />
   </Folder>
   <Folder Name="/GenDocs/troubleshooting/">
     <File Path="GenDocs/troubleshooting/rider-troubleshooting.ko.md" />
