@@ -26,12 +26,5 @@
 
 ## 저장소 위치
 
-아래 로컬 경로는 이 PC에서의 위치입니다.
-다른 PC에서는 실제 경로를 확인합니다.
-
-| 저장소               | 로컬 경로                                                | GitHub                                                                              |
-| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
-| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
-| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
+로컬 경로와 GitHub 주소는 [에이전트 규칙의 저장소 위치](AGENTS.ko.md#저장소-위치)에만 적습니다.
+아직 push하지 않았거나 로컬이 앞서 있으면 GitHub 문서보다 로컬 파일을 먼저 참조합니다.

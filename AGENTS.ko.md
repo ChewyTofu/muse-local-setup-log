@@ -9,9 +9,27 @@
 - 이 문서가 여러 프로젝트의 공통 문서 규칙 원본입니다.
 - 다른 프로젝트의 `AGENTS.ko.md`와 `AGENTS.md`는 이 문서를 링크하고 프로젝트 고유 규칙만 적습니다.
 - 공통 규칙을 다른 프로젝트에 복사해 중복시키지 않습니다.
+- 이 PC에서 작업할 때는 GitHub 주소가 아니라 로컬 파일을 먼저 참조합니다.
+  로컬 경로는 아래 저장소 위치 표를 따릅니다.
+- 아직 push하지 않았거나 로컬이 원격보다 앞서 있으면, GitHub의 문서는 낡았을 수 있습니다.
+  그때 판단 기준은 로컬 파일이며, GitHub 주소는 push 뒤나 다른 PC에서 여는 링크로만 씁니다.
 - 다른 프로젝트에서 링크할 주소는 한국어판이 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`입니다.
 - 영어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`입니다.
 - 저장소나 기본 브랜치가 바뀌면 이 주소가 실제 원격과 맞는지 먼저 확인합니다.
+
+문서 역할은 다음과 같이 나눕니다.
+같은 내용을 두 문서에 적지 않고, 원본 문서 하나에만 적고 나머지는 링크합니다.
+
+| 문서 | 역할 |
+| --- | --- |
+| `README` | 사용자용 소개와 문서 목록 |
+| `AGENTS` | 에이전트용 규칙, 구조, 작업 경계 |
+| `GenDocs/` 주제 문서 | 주제별 설명, 기록, 절차 |
+| `verification` | 검증 절차와 문제 해결 |
+| `verification-checklist` | 커밋 전 확인 항목만 |
+| `troubleshooting/` | 문제 원인과 우회 방법 |
+| `upstream-log` | upstream 반영 여부와 이유 기록 |
+| `work-rules` | 프로젝트 공통 작업 규칙 |
 
 - 관련 Markdown 문서에는 `> 이 프로젝트는 100% AI가 만들었습니다.` 문구를 넣습니다.
 - 한국어 문서가 원본입니다.
@@ -108,15 +126,15 @@ muse-local-setup-log.slnx
 
 - Markdown 검사는 `lint_files` 등의 빈 결과만으로 판단하지 않습니다.
 - 자세한 진단과 절차는 [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)을 따릅니다.
-- Rider 동작이 그 문서와 다르게 확인되거나, 문제의 원인과 우회 방법을 새로 확인하면 그 문서를 업데이트합니다.
-  업데이트 기준은 그 문서의 "언제 업데이트하는가" 절에 있습니다.
+- 업데이트 기준은 그 문서의 "언제 업데이트하는가" 절을 따릅니다.
 - 실제 계정, 인스턴스, 프로젝트를 구분해 확인합니다.
 - 확인한 범위와 확인하지 않은 범위를 나눠 보고합니다.
 - Rider를 실제로 열지 않았으면 Rider 검사를 했다고 말하지 않습니다.
 
 ## 작업 규칙
 
-상태 확인 폴링 간격은 [작업 규칙](GenDocs/work-rules.ko.md)을 따릅니다.
+상태 확인 폴링 간격과 묶음 호출은 [작업 규칙](GenDocs/work-rules.ko.md)을 따릅니다.
+항목은 그 문서에만 적고 여기에 중복해 나열하지 않습니다.
 
 ## 검증 체크리스트
 

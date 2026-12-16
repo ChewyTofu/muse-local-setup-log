@@ -9,9 +9,28 @@
 - This document is the source for common documentation rules across projects.
 - Other projects link here from `AGENTS.ko.md` and `AGENTS.md` and keep only project-specific rules.
 - Do not copy common rules into other projects.
+- When working on this PC, refer to the local files first, not the GitHub addresses.
+  Local paths follow the repository locations table below.
+- Before a push, or while local is ahead of the remote, the GitHub documents may be stale.
+  The local files are then the basis for decisions, and the GitHub addresses are only links for after the push or from another PC.
 - The Korean link for other projects is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
 - The English link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
 - If the repository or default branch changes, first verify that these addresses match the actual remote.
+
+Document roles are separated as follows.
+Do not write the same content in two documents.
+Write it in one source document and link to it from the others.
+
+| Document | Role |
+| --- | --- |
+| `README` | User-facing introduction and document list |
+| `AGENTS` | Agent rules, structure, and working boundaries |
+| `GenDocs/` topic documents | Topic explanations, records, and procedures |
+| `verification` | Verification procedure and troubleshooting |
+| `verification-checklist` | Pre-commit check items only |
+| `troubleshooting/` | Problem causes and workarounds |
+| `upstream-log` | Record of upstream adoption decisions and reasons |
+| `work-rules` | Common work rules across projects |
 
 - Related Markdown documents include the note `> This project was built 100% by AI.`
 - Korean documents are the source of truth.
@@ -109,15 +128,15 @@ muse-local-setup-log.slnx
 
 - Do not judge Markdown inspections by empty results from `lint_files` and similar tools alone.
 - Follow [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md) for diagnosis and procedure.
-- Update that document when Rider behavior is verified to differ from it, or when a problem's cause and workaround are newly verified.
-  The update criteria are in its "When to update this document" section.
+- Follow the update criteria in its "When to update this document" section.
 - Distinguish the actual account, instance, and project when verifying.
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.
 
 ## Work rules
 
-Follow the [work rules](GenDocs/work-rules.md) for status polling intervals.
+Follow the [work rules](GenDocs/work-rules.md) for status polling intervals and batched calls.
+The items live only in that document and are not repeated here.
 
 ## Verification checklist
 

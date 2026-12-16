@@ -7,6 +7,8 @@
 A log of how [Muse](https://muse.ai) (Meta's personal AI agent) was connected to a local Windows PC for development collaboration.
 The ports and executable names below are the current values confirmed on this PC.
 On another PC or a later version, check the actual config and install paths first.
+For usage of the connected repositories, refer to each local repository's documents first.
+Before a push, or while local is ahead, the GitHub documents may be stale.
 
 ## Overview
 

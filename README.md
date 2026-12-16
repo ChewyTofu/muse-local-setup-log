@@ -26,12 +26,5 @@ They cover how it was connected to a local Windows PC and development tools.
 
 ## Repository locations
 
-The local paths below are their locations on this PC.
-Check the actual path on another PC.
-
-| Repository           | Local path                                               | GitHub                                                                              |
-| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
-| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
-| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
+Local paths and GitHub addresses are listed only under [Repository locations in the agent rules](AGENTS.md#repository-locations).
+Before a push, or while local is ahead, refer to the local files before the GitHub documents.
