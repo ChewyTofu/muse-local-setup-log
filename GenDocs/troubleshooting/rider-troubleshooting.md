@@ -43,13 +43,18 @@ Verified on 2026-12-16 in the Rider instance running as the `muse` account.
 - Reading the Problems window immediately after opening a file can show only `loading…`.
   Wait for the inspection to finish, then read it again.
   In the 2026-12-16 check, waiting about 2.5 seconds after opening a file made the entries visible.
+- Opening a file with `open_file_in_editor` alone may not start the Problems window inspection.
+  In the 2026-12-16 check, a broken link and a misaligned table were added to the registered Windows-MCP and muse-local-setup-log checklists, and the File tab of the Problems window stayed empty after `open_file_in_editor`.
+  Opening the same files with `open_at_line`, waiting, and then reading showed `Cannot resolve file` and `Table is not correctly formatted`.
+  `open_at_line` is a tool from this plugin, so when several projects are open, name the target project with `projectPath`, not only `rootFolder`.
+  Calling it without `projectPath` can return an error string asking to specify the project as a normal response.
+  Before treating an empty result as no problems, first check that a control file with a broken link is actually caught.
 - Follow [Verification and reporting in the work rules](../work-rules.md#verification-and-reporting) for failure reporting.
 
 ## Window capture
 
 When several Rider windows have the same title, do not select a capture target by title alone.
 Specify both `window_hwnd` and `pid` for `Screenshot`.
-The `OverflowError: int too long to convert` on large window handles was caused by missing Win32 pointer-sized type
-declarations.
+The `OverflowError: int too long to convert` on large window handles was caused by missing Win32 pointer-sized type declarations.
 Declaring those types fixed it, and capture of a small-handle window was verified on the live server.
 Handles above 2^31 were verified by unit tests only.

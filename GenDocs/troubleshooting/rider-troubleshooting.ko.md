@@ -42,6 +42,12 @@ Rider의 번들 Markdown 플러그인은 링크, 제목 앵커, 표, 목록 번�
 - 파일을 연 직후 Problems 창을 읽으면 `loading…`만 보일 수 있습니다.
   검사가 끝날 때까지 기다린 뒤 다시 읽습니다.
   2026-12-16 확인에서는 파일을 열고 약 2.5초 기다리면 항목이 보였습니다.
+- `open_file_in_editor`로 파일만 여는 것으로는 Problems 창 검사가 시작되지 않을 수 있습니다.
+  2026-12-16 확인에서는 `.slnx`에 등록된 Windows-MCP와 muse-local-setup-log 체크리스트에 깨진 링크와 어긋난 표를 넣어도, `open_file_in_editor` 뒤에는 Problems 창의 File 탭이 비어 있었습니다.
+  같은 파일을 `open_at_line`으로 열고 기다린 뒤 읽으면 `Cannot resolve file`과 `Table is not correctly formatted`가 표시됐습니다.
+  `open_at_line`은 이 플러그인의 도구이므로 프로젝트가 여러 개 열려 있으면 `rootFolder`만이 아니라 `projectPath`로 대상 프로젝트를 지정합니다.
+  `projectPath` 없이 호출하면 프로젝트를 특정하라는 오류 문자열이 정상 응답으로 돌아올 수 있습니다.
+  빈 결과만으로 문제 없음이라고 판단하기 전에, 깨진 링크를 넣은 대조 파일이 실제로 잡히는지 먼저 확인합니다.
 - 실패 보고 규칙은 [작업 규칙의 검증과 보고](../work-rules.ko.md#검증과-보고)를 따릅니다.
 
 ## 창 캡처
