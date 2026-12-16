@@ -4,6 +4,17 @@
 
 > 이 프로젝트는 100% AI가 만들었습니다.
 
+## 작업 시작 강제 규칙
+
+- 네 저장소 중 어느 곳에서든 작업을 시작하기 전에 이 `AGENTS.ko.md`를 먼저 읽습니다.
+- 이어서 [작업 규칙](GenDocs/work-rules.ko.md)과 작업할 저장소의 `AGENTS.ko.md`를 읽습니다.
+- 이 세 문서를 읽기 전에는 파일을 만들거나 고치지 않습니다.
+- 문서 작성도 마찬가지입니다.
+- 기억, 요약, 이전 대화만으로 공통 문서 규칙을 대신하지 않습니다.
+- 작업을 다른 에이전트에게 맡길 때는 지시문에 이 세 문서를 먼저 읽으라고 명시합니다.
+- 지시문에 그 말이 없어도 맡은 에이전트는 이 규칙대로 먼저 읽습니다.
+- 읽지 않은 상태에서는 문서 규칙을 지켰다고 말하지 않습니다.
+
 ## 이 문서의 목적과 읽는 순서
 
 - 이 문서는 에이전트용입니다.
@@ -19,9 +30,10 @@
 2. [작업 규칙](GenDocs/work-rules.ko.md)에서 모든 저장소에 적용되는 최상위 작업 규칙을 확인합니다.
 3. 작업할 저장소의 `AGENTS.ko.md`에서 그 저장소 고유 규칙을 확인합니다.
 4. 주제에 맞는 `GenDocs/` 문서를 읽습니다.
-   PC 연결은 [로컬 연결 기록](GenDocs/local-connection-log.ko.md), Rider 검사는 [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)을 읽습니다.
+   PC 연결은 [로컬 연결 기록](GenDocs/local-connection-log.ko.md)을 읽습니다.
+   Rider 검사는 [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)을 읽습니다.
    도구 로그와 커넥터 카탈로그는 날짜가 있는 스냅샷으로만 읽습니다.
-5. 문서를 바꾸거나 커밋하기 전에는 [검증 체크리스트](GenDocs/verification-checklist.ko.md)를 확인합니다.
+5. 문서를 쓰기 시작하기 전과 커밋하기 전에 [검증 체크리스트](GenDocs/verification-checklist.ko.md)를 확인합니다.
 
 문서 내용과 실제 상태가 다르면 추측으로 메우지 않습니다.
 실제 파일, 실행 중인 프로그램, git 상태처럼 직접 확인할 수 있는 근거로 확인합니다.

@@ -119,9 +119,11 @@ runas /user:Muse "rider64.exe"
 The actual path of `rider64.exe` depends on where Rider is installed, so verify it before running.
 Rider profiles are per-account, so plugin installation and related settings must be repeated under that account.
 
-As of 2026-12-16, the plugin has reached 0.3.1.
+As of 2026-12-16, the plugin has reached 0.3.7.
 It can report build diagnostics per project.
 It can list solution configurations and target platforms, and switch the active dropdown.
+It can list and select run configurations.
+Single calls and `batch_call` progress are shown in the `MCP Log` tab of the MCP Bridge tool window.
 The built-in `build_solution_start` has no configuration argument, so the configuration is switched before building.
 `batch_call` calls built-in tools in order and stops at the first failure by default.
 It also supports `expect` checks and an overall timeout.

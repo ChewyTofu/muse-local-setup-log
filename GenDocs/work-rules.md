@@ -37,7 +37,10 @@ A mismatch is treated as that step failing.
 
 ## Starting work
 
-- Before working, read this document and the target repository's `AGENTS`.
+- Before working, read `AGENTS.md` in `muse-local-setup-log` first.
+- Do not write documents without reading the common documentation rules in that document.
+- Then read this document and the target repository's `AGENTS`.
+- When delegating work to another agent, state this reading order in the instruction.
 - Check `git status` for the user's uncommitted changes.
 - Do not overwrite or revert the user's changes.
 - When changing a running server or plugin, first confirm which account, instance, and project will be touched.

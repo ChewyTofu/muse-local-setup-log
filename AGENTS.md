@@ -4,6 +4,17 @@
 
 > This project was built 100% by AI.
 
+## Mandatory rule before starting work
+
+- Before starting work in any of the four repositories, read this `AGENTS.md` first.
+- Then read the [work rules](GenDocs/work-rules.md) and the target repository's `AGENTS.md`.
+- Do not create or edit files before reading these three documents.
+- The same applies to writing documents.
+- Memory, summaries, and earlier conversations do not replace the common documentation rules.
+- When delegating work to another agent, state in the instruction that these three documents must be read first.
+- Even if the instruction omits that, the delegated agent still reads them first under this rule.
+- Do not claim the documentation rules were followed if they were not read.
+
 ## Purpose and reading order
 
 - This document is for agents.
@@ -22,7 +33,7 @@ An agent starting new work reads in this order.
    For the PC connection, read the [local connection log](GenDocs/local-connection-log.md).
    For Rider inspections, read [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
    Read the tools log and connector catalog only as dated snapshots.
-5. Before changing documents or committing, check the [verification checklist](GenDocs/verification-checklist.md).
+5. Before starting to write documents and before committing, check the [verification checklist](GenDocs/verification-checklist.md).
 
 If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
@@ -41,7 +52,8 @@ Report verified facts and unverified scope separately, and fix stale documents w
 The PC has a main account, `chewy_tofu`, and a restricted account, `Muse`.
 Running Windows-MCP and the working Rider under the restricted `Muse` account is the safety boundary.
 Folder ACLs control what the restricted account can reach.
-GUI tools that directly manipulate the screen can also manipulate apps running under the main account, so do not claim that the account boundary restricts every action.
+GUI tools that directly manipulate the screen can also manipulate apps running under the main account.
+So do not claim that the account boundary restricts every action.
 Never put secret values such as auth keys in documents, chat, or logs.
 
 There are four managed repositories.

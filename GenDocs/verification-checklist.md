@@ -4,8 +4,10 @@
 
 > This project was built 100% by AI.
 
-Check the following before changing documents or committing.
+Check the following before starting to write documents and before committing.
 
+- [ ] Before starting, I read `AGENTS.md` in `muse-local-setup-log`, the work rules, and the target repository's `AGENTS`.
+- [ ] I did not let memory or a summary replace the common documentation rules.
 - [ ] I checked `git status` for the user's uncommitted changes before starting.
 - [ ] I did not overwrite or revert the user's changes.
 - [ ] I edited the Korean document first and matched the English headings, sections, counts, and links to it.
@@ -23,5 +25,10 @@ Check the following before changing documents or committing.
 - [ ] If no Rider inspection was done, that scope is reported as unverified.
 - [ ] If I added a new document, I also updated its README description and the AGENTS structure list.
 - [ ] Checklist items are written only in the separated document, and AGENTS only links to it.
+- [ ] Line breaks come after sentences end, and long sentences are split into separate sentences.
+- [ ] The same content is written in only one source document, and other documents link to it.
+- [ ] Paths, ports, and addresses are not hardcoded, and recorded actual values state their scope and how to verify them.
+- [ ] Lists are not shortened with "etc.".
+- [ ] If the user is editing a Korean document directly, I proposed wording in chat instead of writing to the file.
 - [ ] I added only document files to the commit, explicitly, without `git add -A`.
 - [ ] After committing, I checked and reported the hash, ahead/behind state, and whether it was pushed.
