@@ -27,4 +27,3 @@ They cover how it was connected to a local Windows PC and development tools.
 ## Repository locations
 
 Local paths and GitHub addresses are listed only under [Repository locations in the agent rules](AGENTS.md#repository-locations).
-Before a push, or while local is ahead, refer to the local files before the GitHub documents.
