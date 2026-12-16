@@ -1,0 +1,45 @@
+# Rider Troubleshooting
+
+[한국어](rider-troubleshooting.ko.md)
+
+> This project was built 100% by AI.
+
+## Markdown document inspection
+
+To inspect a documentation-only folder in Rider, create an empty `.slnx` solution and explicitly register each Markdown file.
+Register each file under a folder matching its actual path.
+For example, `GenDocs/` documents go under `/GenDocs/`, and repository-root documents go under `/Solution Items/`.
+Putting every document under `/Solution Items/` makes Rider hide the actual folders and show only filenames, flattened.
+When a new Markdown file is added, its path must also be added to the `.slnx`.
+A `**/*.md` wildcard was tested, but Rider did not include the files in the solution.
+
+Rider's bundled Markdown plugin checks links, heading anchors, tables, list numbering, and similar issues.
+If a file is not included in the solution, `lint_files` returns `File is not included in any project of the current solution`.
+
+## MCP inspection results
+
+In a test on 2026-12-16, a file containing broken links, heading anchors, link labels, a table, and list numbering showed problems in Rider's Problems window.
+However, `lint_files`, `get_file_problems`, and `get_project_problems` returned empty results.
+The editor inspections work, but these MCP tools do not return the Markdown inspection results.
+
+Instead, open the file in the editor and read `Problems View` with `rider_tool_window` to retrieve the Problems window entries.
+The window ID is `Problems View`, not `Problems`.
+The file must be open, and the File tab in the Problems window must point to that file.
+
+## Reading headings and sections
+
+Heading lines can be found with `search_regex` using the pattern `^#{1,6} `.
+To read a section, find its heading and the next heading, then read only that line range.
+A separate section-extraction tool is not required.
+
+## Conversion scope
+
+Rider Markdown inspection does not provide PDF conversion.
+Microsoft MarkItDown converts PDF and Office documents to Markdown.
+Converting Markdown to PDF requires a separate tool.
+
+## Window capture
+
+When several Rider windows have the same title, do not select a capture target by title alone.
+Specify both `window_hwnd` and `pid` for `Screenshot`.
+An `OverflowError: int too long to convert` occurred once, but it was not reproduced in a later test.

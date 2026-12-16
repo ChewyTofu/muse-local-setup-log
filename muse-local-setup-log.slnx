@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="AGENTS.ko.md" />
+    <File Path="AGENTS.md" />
+    <File Path="README.ko.md" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/GenDocs/">
+    <File Path="GenDocs/local-connection-log.ko.md" />
+    <File Path="GenDocs/local-connection-log.md" />
+    <File Path="GenDocs/muse-connectors-log.ko.md" />
+    <File Path="GenDocs/muse-connectors-log.md" />
+    <File Path="GenDocs/muse-tools-log.ko.md" />
+    <File Path="GenDocs/muse-tools-log.md" />
+  </Folder>
+  <Folder Name="/GenDocs/troubleshooting/">
+    <File Path="GenDocs/troubleshooting/rider-troubleshooting.ko.md" />
+    <File Path="GenDocs/troubleshooting/rider-troubleshooting.md" />
+  </Folder>
+</Solution>
