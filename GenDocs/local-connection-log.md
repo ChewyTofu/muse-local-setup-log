@@ -89,7 +89,7 @@ Those rules are merged when the config is saved in the config GUI.
 As of 2026-12-16, the following features have been added.
 
 - `Batch` runs several tool calls in order.
-  By default it stops at the first failure, and `expect` can check a result.
+  By default, it stops at the first failure, and `expect` can check a result.
   `timeout_seconds` bounds the whole batch.
   Authorization applies to each sub-call separately.
 - `Terminal` is a persistent terminal where the server holds a cmd or PowerShell session.

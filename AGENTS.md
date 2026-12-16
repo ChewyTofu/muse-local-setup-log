@@ -19,7 +19,8 @@
 
 - This document is for agents.
 - The user-facing introduction and document list live in `README.md`.
-- Documents in this repository must be understandable without an agent's prior knowledge or memory of earlier conversations.
+- Documents in this repository must be understandable without an agent's prior knowledge or memory of earlier
+  conversations.
 - If content can only be interpreted with prior knowledge, add that background to the document.
 - Separate dated records from current rules.
 - A dated record describes the state when it was checked and must not be stated as the current state.
@@ -33,7 +34,8 @@ An agent starting new work reads in this order.
    For the PC connection, read the [local connection log](GenDocs/local-connection-log.md).
    For Rider inspections, read [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
    Read the tools log and connector catalog only as dated snapshots.
-5. Before starting to write documents and before committing, check the [verification checklist](GenDocs/verification-checklist.md).
+5. Before starting to write documents and before committing, check
+   the [verification checklist](GenDocs/verification-checklist.md).
 
 If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
@@ -59,7 +61,8 @@ Never put secret values such as auth keys in documents, chat, or logs.
 There are four managed repositories.
 Read each repository's `README` and `AGENTS` for its detailed structure and own rules.
 
-- `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a config GUI.
+- `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a
+  config GUI.
 - `rider-mcp-bridge`: a plugin extending Rider's built-in MCP Server.
   It provides per-instance relay, build diagnostics, solution and run configuration tools, `batch_call`, and a call log.
 - `muse-local-setup-log`: this repository.
@@ -70,14 +73,17 @@ Account, instance, and project are different distinctions.
 An account is a Windows login account.
 An instance is one running Rider process.
 A project is the solution or folder that Rider has open.
-Two accounts or two Riders can open the same project, so state which account, instance, and project a verification result came from.
+Two accounts or two Riders can open the same project, so state which account, instance, and project a verification
+result came from.
 
 ## Common documentation rules
 
 - This document is the source for common documentation rules across projects.
-- The top-level work rules are this repository's `GenDocs/work-rules.md`, and the common git rules are the Git section of this document.
+- The top-level work rules are this repository's `GenDocs/work-rules.md`, and the common git rules are the Git section
+  of this document.
 - Every repository follows those top-level rules.
-- Each repository's `AGENTS.ko.md` and `AGENTS.md` link to the top-level rules and may separately add only that repository's own rules.
+- Each repository's `AGENTS.ko.md` and `AGENTS.md` link to the top-level rules and may separately add only that
+  repository's own rules.
 - If a repository's own rule conflicts with a top-level rule, the top-level rule wins.
 - Do not copy common rules into other projects.
 - The Korean link for other projects is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
@@ -89,7 +95,7 @@ Do not write the same content in two documents.
 Write it in one source document and link to it from the others.
 
 | Document                   | Role                                                            |
-| -------------------------- | --------------------------------------------------------------- |
+|----------------------------|-----------------------------------------------------------------|
 | `README`                   | User-facing introduction and document list                      |
 | `AGENTS`                   | Agent rules, structure, and working boundaries                  |
 | `GenDocs/` topic documents | Topic explanations, records, and procedures                     |
@@ -111,7 +117,7 @@ Write it in one source document and link to it from the others.
 - Keep blank lines between the title, the language link, and the AI note.
 - Polish the Korean document first, then match the English document to it.
 - Do not defer the English version to later.
-- If the user is editing the Korean document themself, do not write to the file.
+- If the user is editing the Korean document themselves, do not write to the file.
 - Put proposed wording in chat instead.
 - Wrap lines only after a sentence ends.
 - Split long sentences into separate sentences instead of breaking them in the middle.
@@ -133,7 +139,8 @@ Write it in one source document and link to it from the others.
 - Keep the checklist in a separate document under `GenDocs/`, and put only a link to it in `AGENTS`.
 - In a fork, the separated checklist also lives under `.github/GenDocs/`.
 - When changing checklist items, edit the separated Korean document first, then match the English document.
-- Common work rules, such as status polling intervals, live in this repository's `GenDocs/work-rules.ko.md` and `GenDocs/work-rules.md`.
+- Common work rules, such as status polling intervals, live in this repository's `GenDocs/work-rules.ko.md` and
+  `GenDocs/work-rules.md`.
 - Other projects link to those rules instead of copying them.
 
 ## Repository locations
@@ -143,7 +150,7 @@ Check the actual path on another PC.
 Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.
 
 | Repository           | Local path                                               | GitHub                                                                              |
-| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+|----------------------|----------------------------------------------------------|-------------------------------------------------------------------------------------|
 | Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
 | rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
@@ -191,7 +198,8 @@ muse-local-setup-log.slnx
 - `.idea/` is local configuration created by Rider and is not committed.
 - The tools log and connector catalog are dated snapshots.
 - Do not refresh only part of them with new values.
-- When updating them, match the check date, total counts, per-group counts, and pricing criteria in Korean and English together.
+- When updating them, match the check date, total counts, per-group counts, and pricing criteria in Korean and English
+  together.
 - The tools log source is the tool list in the main conversation context at the time it was checked.
 - The connector catalog source is the system connector documents folder at the time it was checked.
 - If the source cannot be checked again, do not rewrite the date and counts as if they were current.
@@ -221,7 +229,8 @@ The items live only in that document and are not repeated here.
 ## Git
 
 This section is the common git rules for every repository.
-Each repository follows these rules and may separately add its own git specifics, such as its repository path, in its own `AGENTS`.
+Each repository follows these rules and may separately add its own git specifics, such as its repository path, in its
+own `AGENTS`.
 If its own specifics conflict with this section, this section wins.
 
 - Do not put secret values in documents, chat, or logs.
@@ -233,10 +242,11 @@ If its own specifics conflict with this section, this section wins.
 - Do not change the global git config on your own.
 - Amending a commit that is already on the remote makes the branch diverge and requires a force push.
 - Amend only when instructed, and report that result.
-- The user reviews and pushes themself.
+- The user reviews and pushes themselves.
 - Add files to a commit explicitly.
 - Do not use `git add -A` for document commits.
 - Before committing, verify that unrelated work in progress is not included.
-- After committing, check and report the hash, how many commits are ahead of or behind the remote, and whether it was pushed.
+- After committing, check and report the hash, how many commits are ahead of or behind the remote, and whether it was
+  pushed.
 - Ahead/behind counts are values at the time they were checked.
 - Check them again before giving push commands.

@@ -87,7 +87,7 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 같은 내용을 두 문서에 적지 않고, 원본 문서 하나에만 적고 나머지는 링크합니다.
 
 | 문서                     | 역할                                                  |
-| ------------------------ | ----------------------------------------------------- |
+|--------------------------|-------------------------------------------------------|
 | `README`                 | 사용자용 소개와 문서 목록                             |
 | `AGENTS`                 | 에이전트용 규칙, 구조, 작업 경계                      |
 | `GenDocs/` 주제 문서     | 주제별 설명, 기록, 절차                               |
@@ -140,7 +140,7 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 `Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `Muse`의 접근 범위가 다를 수 있습니다.
 
 | 저장소               | 로컬 경로                                                | GitHub                                                                              |
-| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+|----------------------|----------------------------------------------------------|-------------------------------------------------------------------------------------|
 | Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
 | rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
