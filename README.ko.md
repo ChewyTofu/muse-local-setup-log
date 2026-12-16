@@ -17,6 +17,8 @@
   등록된 앱 커넥터와 각 커넥터의 역할, 무료·유료 분류를 정리했습니다.
 - [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)
   문서 전용 Markdown 파일을 Rider에 등록하는 방법과 MCP로 검사 결과를 읽는 방법을 기록했습니다.
+- [작업 규칙](GenDocs/work-rules.ko.md)
+  상태 확인 폴링 간격 같은 작업 규칙을 기록했습니다.
 - [에이전트 규칙](AGENTS.ko.md)
   이 문서들을 작업하는 에이전트의 규칙입니다.
 

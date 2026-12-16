@@ -12,6 +12,8 @@
     <File Path="GenDocs/muse-connectors-log.md" />
     <File Path="GenDocs/muse-tools-log.ko.md" />
     <File Path="GenDocs/muse-tools-log.md" />
+    <File Path="GenDocs/work-rules.ko.md" />
+    <File Path="GenDocs/work-rules.md" />
   </Folder>
   <Folder Name="/GenDocs/troubleshooting/">
     <File Path="GenDocs/troubleshooting/rider-troubleshooting.ko.md" />
