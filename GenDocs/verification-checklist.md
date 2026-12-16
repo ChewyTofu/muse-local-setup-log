@@ -27,7 +27,7 @@ Check the following before committing.
 - [ ] The paths in the local-path table actually exist on this PC.
 - [ ] Paths, ports, and addresses are not hardcoded, and recorded actual values state their scope and how to verify them.
 - [ ] Lists are not shortened with "etc.".
-- [ ] If a Rider inspection was done, every document was opened in the restricted-account instance and the Problems window File tab pointed to each file.
+- [ ] If a Rider inspection was done, every document was opened in the account and instance where the target project is open, and the Problems window File tab pointed to each file.
 - [ ] Rider Problems warnings were fixed, or the basis for treating one as a false positive is stated in the report.
 - [ ] If no Rider inspection was done, that scope is reported as unverified.
 - [ ] I verified with `git status` and the diff that user changes and unintended files are not in the commit.

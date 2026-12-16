@@ -69,6 +69,9 @@ Issue an auth key with the following command.
 It is stored in `.windows-mcp\config.toml` under the user profile by default.
 Reissue with `--force`, and after changing the key, update the agent-side connection key through the secure entry as well.
 Never paste the key in chat.
+The agent-side connection registers the Tailscale Serve HTTPS address as the host and sends the auth key as a bearer header.
+Check the Serve address with `tailscale serve status`, and never write the key value in documents or chat.
+After registering, verify the connection by listing the tools.
 
 ```cmd
 windows-mcp auth
@@ -110,6 +113,8 @@ The internal MCP endpoint is also fetched from Rider by the plugin instead of be
 
 In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` to `http://pc:<relay port>/stream` with the tailnet host name `pc` and the relay port from the state file.
 The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
+After `initialize`, send `notifications/initialized` and attach the session ID from the response to later request headers.
 After connecting, verify that `tools/list` returns the tool list.
+If the session expires and returns 404, start again from `initialize`.
 The source for the plugin tool list and usage is the [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation.
 This document does not copy that feature list or version.

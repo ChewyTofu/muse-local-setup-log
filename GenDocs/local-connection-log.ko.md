@@ -66,6 +66,9 @@ tailscale serve status
 ```
 
 auth key를 발급하여 보안 입력으로 에이전트 쪽 연결에 맞춥니다.
+에이전트 쪽 연결은 Tailscale Serve의 HTTPS 주소를 호스트로 등록하고, auth key를 bearer 헤더로 보내는 방식입니다.
+Serve 주소는 `tailscale serve status`로 확인하며, 키 값은 문서와 채팅에 적지 않습니다.
+등록한 뒤에는 도구 목록 조회로 연결을 확인합니다.
 기본 위치인 사용자 폴더의 `.windows-mcp\config.toml`에 저장됩니다.
 재발급은 `--force`를 붙이며, 키를 바꾸면 에이전트 쪽 연결 키도 보안 입력으로 다시 맞춰야 합니다.
 채팅에 키를 적지 마세요.
@@ -110,6 +113,8 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 파일이 없으면 �
 
 2026-12-16 확인에서는 VM에서 tailnet 호스트 이름 `pc`와 상태 파일의 중계 포트로 `http://pc:<중계 포트>/stream`에 MCP `initialize`를 보내 연결을 확인했습니다.
 호스트 이름은 이 PC의 tailnet 이름이므로, 다른 PC에서는 Tailscale 상태로 실제 이름을 확인합니다.
+`initialize` 뒤에는 `notifications/initialized`를 보내고, 응답의 세션 ID를 이후 요청 헤더에 붙입니다.
 연결 뒤에는 `tools/list`로 도구 목록이 오는지 확인합니다.
+세션이 만료되어 404가 오면 다시 `initialize`부터 합니다.
 플러그인 도구 목록과 사용법의 원본은 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) 저장소 문서입니다.
 이 문서에는 그 기능 목록과 버전을 복사하지 않습니다.

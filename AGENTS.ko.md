@@ -323,6 +323,8 @@ muse-local-setup-log.slnx
 - 이 저장소 폴더 소유자와 git을 실행하는 계정이 다르면 `dubious ownership` 오류가 날 수 있습니다.
 - 그때는 전역 설정을 바꾸지 말고 명령마다 `git -c safe.directory=<저장소 경로>`를 붙입니다.
 - 커밋 전에 작성자 이름과 이메일이 설정되어 있는지 확인합니다.
+- 신원이 없으면 전역 설정을 바꾸지 말고 커밋 명령에만 `-c user.name=Muse -c user.email=muse@localhost`를 붙입니다.
+  최근 커밋의 작성자는 `Muse <muse@localhost>`입니다.
 - 전역 git 설정을 임의로 바꾸지 않습니다.
 - 이미 원격에 올라간 커밋을 amend하면 원격과 갈라져 강제 push가 필요해집니다.
 - amend는 지시가 있을 때만 하고, 그 결과를 보고합니다.

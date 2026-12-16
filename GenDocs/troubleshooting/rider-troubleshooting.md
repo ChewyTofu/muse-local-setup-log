@@ -48,7 +48,9 @@ Verified on 2026-12-16 in the Rider instance running as the `muse` account.
 - Opening a file with `open_file_in_editor` alone may not start the Problems window inspection.
   In the 2026-12-16 check, a broken link and a misaligned table were added to the registered Windows-MCP and muse-local-setup-log checklists, and the File tab of the Problems window stayed empty after `open_file_in_editor`.
   Opening the same files with `open_at_line`, waiting, and then reading showed `Cannot resolve file` and `Table is not correctly formatted`.
-  `open_at_line` is a tool from this plugin, so when several projects are open, name the target project with `projectPath`, not only `rootFolder`.
-  Calling it without `projectPath` can return an error string asking to specify the project as a normal response.
+  `open_at_line` is a tool from this plugin, so when several projects are open, pass both `rootFolder` and `projectPath`.
+  `rootFolder` is the argument the built-in MCP routing uses to determine the target project, and `projectPath` is the argument the plugin uses to pick the target project inside it.
+  Passing only one of them can return an error string asking to specify the project as a normal response.
+  On 2026-12-16, `list_solution_configurations` was confirmed to need both the same way.
   Before treating an empty result as no problems, first check that a control file with a broken link is actually caught.
 - Follow [Verification and reporting in the work rules](../work-rules.md#verification-and-reporting) for failure reporting.

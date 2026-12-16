@@ -327,6 +327,8 @@ Follow the rule authority hierarchy section above for authority.
 - In that case, do not change the global config.
 - Attach `git -c safe.directory=<repository path>` to each command instead.
 - Before committing, verify that the author name and email are configured.
+- If no identity is configured, do not change the global config; add `-c user.name=Muse -c user.email=muse@localhost` to the commit command only.
+  Recent commits are authored by `Muse <muse@localhost>`.
 - Do not change the global git config on your own.
 - Amending a commit that is already on the remote makes the branch diverge and requires a force push.
 - Amend only when instructed, and report that result.
