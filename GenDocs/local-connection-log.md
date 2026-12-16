@@ -76,35 +76,11 @@ windows-mcp auth --force
 The server defaults are `streamable-http`, host `0.0.0.0`, port 8000.
 Quotes around the host make startup fail, and `localhost` can make Tailscale-relayed access fail the Host check.
 
-Authorization now uses `Tool.mode` leaf rules only.
-A fresh config contains the safe `Default` preset.
-It also contains an active `Development` mode extending that preset, with every `FileSystem.*` leaf allowed.
-Command execution uses one unified permission.
-`Terminal.start` and `Terminal.send` follow the `PowerShell` rule.
-`Terminal.read`, `Terminal.status`, `Terminal.list`, and `Terminal.close` follow separate leaf rules.
-In the `Development` default, command execution is also allowed.
-An actual config file may still contain old `Terminal.start` and `Terminal.send` rules.
-Those rules are merged when the config is saved in the config GUI.
-
-As of 2026-12-16, the following features have been added.
-
-- `Batch` runs several tool calls in order.
-  By default, it stops at the first failure, and `expect` can check a result.
-  `timeout_seconds` bounds the whole batch.
-  Authorization applies to each sub-call separately.
-- `Terminal` is a persistent terminal where the server holds a cmd or PowerShell session.
-  It is operated with `start`, `send`, `read`, `status`, `list`, and `close`.
-  The working folder and environment variables persist between calls.
-- Binary files are transferred through `/files` on the same server and port.
-  No separate transfer server is needed.
-- Server console tools and a file log expose the server-side records.
-- `Screenshot` can capture a specified window alone even while it is covered.
-  A minimized window is logged to the server console and returns an error.
-  The `OverflowError` on large window handles was fixed by declaring Win32 pointer-sized types.
-  Capture of a small-handle window was verified on the live server.
-  Handles above 2^31 were verified by unit tests only.
-
-For later use, see [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP).
+As of the 2026-12-16 check, authorization uses `Tool.mode` leaf rules only.
+Command execution is also `allow` in the `Development` active mode default, so verify the actual config's active mode and rules before working.
+The source for the tool list, authorization model, file transfer, and terminal usage is the [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) repository documentation.
+This document does not copy that feature list.
+Follow [Window capture in Rider Troubleshooting](troubleshooting/rider-troubleshooting.md#window-capture) for verified window-capture problems.
 
 ## Rider connection
 
@@ -119,14 +95,19 @@ runas /user:Muse "rider64.exe"
 The actual path of `rider64.exe` depends on where Rider is installed, so verify it before running.
 Rider profiles are per-account, so plugin installation and related settings must be repeated under that account.
 
-As of 2026-12-16, the plugin has reached 0.3.7.
-It can report build diagnostics per project.
-It can list solution configurations and target platforms, and switch the active dropdown.
-It can list and select run configurations.
-Single calls and `batch_call` progress are shown in the `MCP Log` tab of the MCP Bridge tool window.
-The built-in `build_solution_start` has no configuration argument, so the configuration is switched before building.
-`batch_call` calls built-in tools in order and stops at the first failure by default.
-It also supports `expect` checks and an overall timeout.
-Two Rider instances are distinguished by per-instance state files.
-The internal MCP endpoint is fetched from Rider instead of being hardcoded.
-For details, see [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge).
+Two Rider instances are distinguished by the per-instance state file `rider-mcp-bridge-<instance>.txt`.
+The state file is created in the Signal folder set in the MCP Bridge tool window.
+In the 2026-12-16 check, both instances' state files were in `C:\Users\Muse\Desktop\Muse Work`.
+If the Signal folder setting changes, the location changes too, so search that setting and the work folder by filename pattern when no file is found.
+Use the state file's `account=` line to distinguish the main account from the restricted account.
+Verify that the process in the `pid=` line is actually alive.
+The `project=` lines list the projects open in that instance.
+The `port=` line is the relay port, and `port=stopped` means the relay is off.
+The relay port can change between runs, so fetch the actual value from the state file instead of hardcoding it.
+The internal MCP endpoint is also fetched from Rider by the plugin instead of being hardcoded.
+
+In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` to `http://pc:<relay port>/stream` with the tailnet host name `pc` and the relay port from the state file.
+The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
+After connecting, verify that `tools/list` returns the tool list.
+The source for the plugin tool list and usage is the [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation.
+This document does not copy that feature list or version.

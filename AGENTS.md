@@ -19,8 +19,7 @@
 
 - This document is for agents.
 - The user-facing introduction and document list live in `README.md`.
-- Documents in this repository must be understandable without an agent's prior knowledge or memory of earlier
-  conversations.
+- Documents in this repository must be understandable without an agent's prior knowledge or memory of earlier conversations.
 - If content can only be interpreted with prior knowledge, add that background to the document.
 - Separate dated records from current rules.
 - A dated record describes the state when it was checked and must not be stated as the current state.
@@ -34,12 +33,28 @@ An agent starting new work reads in this order.
    For the PC connection, read the [local connection log](GenDocs/local-connection-log.md).
    For Rider inspections, read [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
    Read the tools log and connector catalog only as dated snapshots.
-5. Before starting to write documents and before committing, check
-   the [verification checklist](GenDocs/verification-checklist.md).
+5. Before committing, check the [verification checklist](GenDocs/verification-checklist.md).
 
 If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
 Report verified facts and unverified scope separately, and fix stale documents within the verified scope.
+
+## Rule authority hierarchy
+
+When rules conflict, the rule higher in the following order wins.
+
+1. The [work rules](GenDocs/work-rules.md) are the top-level execution, verification, and reporting rules for every repository.
+2. The common documentation rules and the Git section of this `AGENTS.md` come next.
+3. The repository-specific rules in each repository's `AGENTS.md` come next.
+
+The work rules delegating the common git rules to the Git section of this document is not a conflict.
+In that case, apply the Git section as a level 2 rule.
+Each repository `AGENTS` links to the level 1 and level 2 rules above and adds only its own repository-specific rules.
+Do not copy common rules into other repositories.
+The Korean link for other repositories is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
+The English link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
+If the repository or default branch changes, first verify that these addresses match the actual remote.
+If a remote link is older than the local file, treat the local file as the source and report that difference.
 
 ## Background
 
@@ -61,8 +76,7 @@ Never put secret values such as auth keys in documents, chat, or logs.
 There are four managed repositories.
 Read each repository's `README` and `AGENTS` for its detailed structure and own rules.
 
-- `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a
-  config GUI.
+- `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a config GUI.
 - `rider-mcp-bridge`: a plugin extending Rider's built-in MCP Server.
   It provides per-instance relay, build diagnostics, solution and run configuration tools, `batch_call`, and a call log.
 - `muse-local-setup-log`: this repository.
@@ -73,37 +87,32 @@ Account, instance, and project are different distinctions.
 An account is a Windows login account.
 An instance is one running Rider process.
 A project is the solution or folder that Rider has open.
-Two accounts or two Riders can open the same project, so state which account, instance, and project a verification
-result came from.
+Two accounts or two Riders can open the same project, so state which account, instance, and project a verification result came from.
+Distinguish instances by the rider-mcp-bridge per-instance state file `rider-mcp-bridge-<instance>.txt`.
+Use its `account=`, `instance=`, `pid=`, `port=`, and `project=` lines to confirm the account, instance, process, relay port, and open projects.
+`port=stopped` means that instance's relay is off.
+Follow [Rider connection in the local connection log](GenDocs/local-connection-log.md#rider-connection) for the state file location and relay connection method.
+A Rider tool call's `rootFolder` must match one of the state file's `project=` lines.
 
 ## Common documentation rules
 
 - This document is the source for common documentation rules across projects.
-- The top-level work rules are this repository's `GenDocs/work-rules.md`, and the common git rules are the Git section
-  of this document.
-- Every repository follows those top-level rules.
-- Each repository's `AGENTS.ko.md` and `AGENTS.md` link to the top-level rules and may separately add only that
-  repository's own rules.
-- If a repository's own rule conflicts with a top-level rule, the top-level rule wins.
-- Do not copy common rules into other projects.
-- The Korean link for other projects is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
-- The English link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
-- If the repository or default branch changes, first verify that these addresses match the actual remote.
+- Follow the rule authority hierarchy section above for authority and conflict precedence.
 
 Document roles are separated as follows.
 Do not write the same content in two documents.
 Write it in one source document and link to it from the others.
 
-| Document                   | Role                                                            |
-|----------------------------|-----------------------------------------------------------------|
-| `README`                   | User-facing introduction and document list                      |
-| `AGENTS`                   | Agent rules, structure, and working boundaries                  |
-| `GenDocs/` topic documents | Topic explanations, records, and procedures                     |
-| `verification`             | Verification procedure and troubleshooting                      |
-| `verification-checklist`   | Pre-commit check items only                                     |
-| `troubleshooting/`         | Problem causes and workarounds                                  |
-| `upstream-log`             | Record of upstream adoption decisions and reasons               |
-| `work-rules`               | Top-level work rules for agents. Not a user-facing introduction |
+| Document                   | Contains                                                                                 | Does not contain                                            | Edited by                                     |
+|----------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------|
+| `README`                   | User-facing introduction and full document list                                          | Agent rules, procedures, checklist items                    | Agent, English synced after the Korean source |
+| `AGENTS`                   | Agent entry point, reading order, authority hierarchy, structure, and working boundaries | User-facing introduction, topic procedures, checklist items | Agent, English synced after the Korean source |
+| `GenDocs/` topic documents | Explanation, records, and procedures for one topic                                       | Other topics, copies of rule sources                        | Agent, verified facts only                    |
+| `verification`             | Verification procedure and interpretation of its results                                 | Pre-commit item list, problem causes and workarounds        | Agent, updated after actual verification      |
+| `verification-checklist`   | Items to check before committing                                                         | Work rules, detailed verification procedure                 | Agent, English synced after the Korean source |
+| `troubleshooting/`         | Causes and workarounds for verified problems                                             | General usage, update criteria, conversion scope            | Agent, reproduced or verified problems only   |
+| `upstream-log`             | Whether upstream changes were adopted, and why                                           | Upstream code explanation, undecided adoption plans         | Agent, after the adoption decision            |
+| `work-rules`               | Top-level execution, verification, and reporting rules for every repository              | User-facing introduction, repository-specific rules         | Agent, only when a top-level rule changes     |
 
 - The table above separates roles for documents that exist.
 - Not every repository has every kind of document.
@@ -121,6 +130,9 @@ Write it in one source document and link to it from the others.
 - Put proposed wording in chat instead.
 - Wrap lines only after a sentence ends.
 - Split long sentences into separate sentences instead of breaking them in the middle.
+- Do not put two sentences on one line.
+- Pad table cells so the pipes align.
+- Relative links and heading anchors must point to targets that exist.
 - Do not hardcode paths, ports, addresses, or similar values.
 - Fetch the actual value, or use a default the user can change.
 - When recording an actual location or current default on this PC, state that scope and how to verify it.
@@ -139,22 +151,23 @@ Write it in one source document and link to it from the others.
 - Keep the checklist in a separate document under `GenDocs/`, and put only a link to it in `AGENTS`.
 - In a fork, the separated checklist also lives under `.github/GenDocs/`.
 - When changing checklist items, edit the separated Korean document first, then match the English document.
-- Common work rules, such as status polling intervals, live in this repository's `GenDocs/work-rules.ko.md` and
-  `GenDocs/work-rules.md`.
+- Common work rules, such as status polling intervals, live in this repository's `GenDocs/work-rules.ko.md` and `GenDocs/work-rules.md`.
 - Other projects link to those rules instead of copying them.
 
 ## Repository locations
 
-The local paths below are their locations on this PC.
+The local paths below were confirmed to exist on this PC on 2026-12-16.
 Check the actual path on another PC.
+Before using one, verify that the local path and its `AGENTS.ko.md` actually exist.
+A GitHub `AGENTS.ko.md` link may be older than the local file, so treat the local file as the source when it exists.
 Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.
 
-| Repository           | Local path                                               | GitHub                                                                              |
-|----------------------|----------------------------------------------------------|-------------------------------------------------------------------------------------|
-| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
-| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
-| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
+| Repository           | Local path                                               | AGENTS.ko.md                                                                             | GitHub                                                                              |
+|----------------------|----------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [AGENTS.ko.md](https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.ko.md)          | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
+| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)     | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
+| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md) | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
+| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)         | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
 
 ## Structure
 
@@ -170,7 +183,7 @@ The current layout of this repository is as follows.
 
 ```text
 AGENTS.ko.md / AGENTS.md
-  The common documentation rules, plus this repository's structure and verification rules.
+  The common documentation rules, plus this repository's structure and working boundaries.
 README.ko.md / README.md
   The repository introduction and the full document index.
 GenDocs/local-connection-log.ko.md / .md
@@ -181,12 +194,9 @@ GenDocs/muse-connectors-log.ko.md / .md
   The system app connectors and pricing classification confirmed on 2026-12-15.
   Custom connectors are not included in this list.
 GenDocs/work-rules.ko.md / .md
-  The top-level work rules for agents.
-  They hold execution rules such as status polling intervals and batched calls.
-  This is not a user-facing introduction, and the README link is only a document-list link.
+  The top-level execution, verification, and reporting rules for agents.
 GenDocs/verification-checklist.ko.md / .md
-  What to check before changing documents or committing.
-  The items live only in this document; AGENTS only links to it.
+  Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
   Rider Markdown inspection, how MCP inspection results differ, and window-capture cautions.
 muse-local-setup-log.slnx
@@ -198,8 +208,7 @@ muse-local-setup-log.slnx
 - `.idea/` is local configuration created by Rider and is not committed.
 - The tools log and connector catalog are dated snapshots.
 - Do not refresh only part of them with new values.
-- When updating them, match the check date, total counts, per-group counts, and pricing criteria in Korean and English
-  together.
+- When updating them, match the check date, total counts, per-group counts, and pricing criteria in Korean and English together.
 - The tools log source is the tool list in the main conversation context at the time it was checked.
 - The connector catalog source is the system connector documents folder at the time it was checked.
 - If the source cannot be checked again, do not rewrite the date and counts as if they were current.
@@ -207,31 +216,25 @@ muse-local-setup-log.slnx
 ## Rider and MCP
 
 - Do not judge Markdown inspections by empty results from `lint_files` and similar tools alone.
-- Follow [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md) for diagnosis and procedure.
-- Follow the update criteria in its "When to update this document" section.
+- Follow [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md) for verified problem causes and workarounds.
+- Update that document only when Rider or MCP tool behavior is verified to differ from its description, a cause and workaround are newly verified, or an existing workaround changes.
+- Do not put one-off errors or unverified guesses in that document.
+- Find heading lines with `search_regex` and the pattern `^#{1,6} `.
 - Distinguish the actual account, instance, and project when verifying.
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.
 
-## Work rules
+## Verification, reporting, and failure reporting
 
-The [work rules](GenDocs/work-rules.md) linked here are a document for agents.
-That document is the top-level work rules for every repository.
-Items such as status polling intervals and batched calls live only in that document and are not repeated here.
-Each repository follows these rules and may separately add its own repository-specific rules in its own `AGENTS`.
-If its own rule conflicts with a top-level rule, the top-level rule wins.
-
-## Verification checklist
-
-Follow the [verification checklist](GenDocs/verification-checklist.md) for the detailed items.
-The items live only in that document and are not repeated here.
+The source for verification and reporting is [Verification and reporting in the work rules](GenDocs/work-rules.md#verification-and-reporting).
+The rule against hiding failed tools and steps, skipped steps, and unverified scope is also in that section.
+Pre-commit items live only in the [verification checklist](GenDocs/verification-checklist.md) and are not repeated here.
+Verified Rider problem causes and workarounds live only in [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
 
 ## Git
 
 This section is the common git rules for every repository.
-Each repository follows these rules and may separately add its own git specifics, such as its repository path, in its
-own `AGENTS`.
-If its own specifics conflict with this section, this section wins.
+Follow the rule authority hierarchy section above for authority.
 
 - Do not put secret values in documents, chat, or logs.
 - Before committing, verify that relative links and `.slnx` paths exist.
@@ -245,8 +248,7 @@ If its own specifics conflict with this section, this section wins.
 - The user reviews and pushes themselves.
 - Add files to a commit explicitly.
 - Do not use `git add -A` for document commits.
-- Before committing, verify that unrelated work in progress is not included.
-- After committing, check and report the hash, how many commits are ahead of or behind the remote, and whether it was
-  pushed.
+- Before committing, verify with `git status` and the diff that unrelated work in progress is not included.
+- After committing, check and report the hash, how many commits are ahead of or behind the remote, and whether it was pushed.
 - Ahead/behind counts are values at the time they were checked.
 - Check them again before giving push commands.

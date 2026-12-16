@@ -16,15 +16,10 @@ They cover how it was connected to a local Windows PC and development tools.
 - [Muse App Connector Catalog](GenDocs/muse-connectors-log.md)
   It lists the registered app connectors with what each one does and whether it is free or paid.
 - [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md)
-  It records how to register documentation-only Markdown files in Rider and read inspection results through MCP.
+  It records causes and workarounds for verified Rider problems.
 - [Work Rules](GenDocs/work-rules.md)
   The top-level work rules for agents.
-  It records execution rules such as status polling intervals and batched calls.
 - [Verification Checklist](GenDocs/verification-checklist.md)
-  It records what to check before changing documents or committing.
+  It records what to check before committing.
 - [Agent Rules](AGENTS.md)
-  Rules for agents working on these documents.
-
-## Repository locations
-
-Local paths and GitHub addresses are listed only under [Repository locations in the agent rules](AGENTS.md#repository-locations).
+  The common documentation rules and the entry point for agents.

@@ -16,15 +16,10 @@
 - [Muse 앱 커넥터 카탈로그](GenDocs/muse-connectors-log.ko.md)
   등록된 앱 커넥터와 각 커넥터의 역할, 무료·유료 분류를 정리했습니다.
 - [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)
-  문서 전용 Markdown 파일을 Rider에 등록하는 방법과 MCP로 검사 결과를 읽는 방법을 기록했습니다.
+  확인된 Rider 문제의 원인과 우회 방법을 기록했습니다.
 - [작업 규칙](GenDocs/work-rules.ko.md)
   에이전트용 최상위 작업 규칙입니다.
-  상태 확인 폴링 간격과 묶음 호출 같은 실행 규칙을 기록했습니다.
 - [검증 체크리스트](GenDocs/verification-checklist.ko.md)
-  문서를 바꾸거나 커밋하기 전에 확인할 항목을 기록했습니다.
+  커밋하기 전에 확인할 항목을 기록했습니다.
 - [에이전트 규칙](AGENTS.ko.md)
-  이 문서들을 작업하는 에이전트의 규칙입니다.
-
-## 저장소 위치
-
-로컬 경로와 GitHub 주소는 [에이전트 규칙의 저장소 위치](AGENTS.ko.md#저장소-위치)에만 적습니다.
+  공통 문서 규칙과 에이전트용 진입점입니다.
