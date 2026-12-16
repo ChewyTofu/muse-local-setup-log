@@ -4,6 +4,8 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for users.
+
 This document lists the 346 app connectors registered in the system, grouped by purpose.
 Each connector is a dedicated toolset that connects a service so Muse can use it.
 The descriptions are taken from the original system connector documents.

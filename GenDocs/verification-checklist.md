@@ -4,10 +4,13 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for agents.
+
 Check the following before committing.
 
 - [ ] I edited the Korean document first and matched the English headings, sections, counts, and links to it.
 - [ ] Every Markdown document starts with a title, the other-language link, and the exact AI note, separated by blank lines.
+- [ ] Every managed document states its audience (users or agents) after the AI note, and it matches the document's primary audience.
 - [ ] Line breaks come after sentences end, and no line contains two sentences.
 - [ ] Table pipes align, and no table formatting warning remains.
 - [ ] Every relative link and heading anchor points to a target that exists.

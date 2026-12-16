@@ -4,6 +4,8 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for agents.
+
 A log of how [Muse](https://muse.ai) (Meta's personal AI agent) was connected to a local Windows PC for development collaboration.
 The ports and executable names below are the current values confirmed on this PC.
 On another PC or a later version, check the actual config and install paths first.

@@ -4,6 +4,8 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for users.
+
 This document organizes the tool functions that can be called in a [Muse](https://muse.ai) (Meta's personal AI agent) conversation.
 Tools are grouped by namespace, and names take the form `namespace.function`.
 For example, `cron.status` is the status lookup function inside `cron`, the bundle for scheduled jobs.

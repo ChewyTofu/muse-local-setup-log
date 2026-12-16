@@ -4,6 +4,8 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for agents.
+
 This document is for agents.
 It is not a user-facing introduction, and its README link is only a document-list link.
 This document is the top-level work rules for every repository.

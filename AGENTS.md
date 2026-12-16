@@ -4,6 +4,8 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for agents.
+
 ## Mandatory rule before starting work
 
 - Before starting work in any of the four repositories, read this `AGENTS.md` first.
@@ -118,6 +120,11 @@ Write it in one source document and link to it from the others.
 - Not every repository has every kind of document.
 - For example, this repository has no `verification` or `upstream-log`.
 - Related Markdown documents include the note `> This project was built 100% by AI.`
+- Every managed document states its audience right after the AI note.
+- User-facing documents say `> Audience: this document is for users.` and agent-facing documents say `> Audience: this document is for agents.`
+- The Korean edition says `> 대상: 사용자용 문서입니다.` or `> 대상: 에이전트용 문서입니다.`
+- Each document picks one primary audience, users or agents.
+- Content the other audience needs is linked to its source document, not copied.
 - Korean documents are the source of truth.
 - `AGENTS.ko.md` is the source and `AGENTS.md` is the English version.
 - Always keep `AGENTS.ko.md` and `AGENTS.md` at the repository root.

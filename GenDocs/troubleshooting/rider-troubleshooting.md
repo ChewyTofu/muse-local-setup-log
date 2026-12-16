@@ -4,6 +4,8 @@
 
 > This project was built 100% by AI.
 
+> Audience: this document is for agents.
+
 This document contains only causes and workarounds for verified problems.
 Follow [Rider and MCP in the agent rules](../../AGENTS.md#rider-and-mcp) for the update criteria.
 
