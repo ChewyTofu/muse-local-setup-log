@@ -88,16 +88,16 @@ Document roles are separated as follows.
 Do not write the same content in two documents.
 Write it in one source document and link to it from the others.
 
-| Document | Role |
-| --- | --- |
-| `README` | User-facing introduction and document list |
-| `AGENTS` | Agent rules, structure, and working boundaries |
-| `GenDocs/` topic documents | Topic explanations, records, and procedures |
-| `verification` | Verification procedure and troubleshooting |
-| `verification-checklist` | Pre-commit check items only |
-| `troubleshooting/` | Problem causes and workarounds |
-| `upstream-log` | Record of upstream adoption decisions and reasons |
-| `work-rules` | Top-level work rules for agents. Not a user-facing introduction |
+| Document                   | Role                                                            |
+| -------------------------- | --------------------------------------------------------------- |
+| `README`                   | User-facing introduction and document list                      |
+| `AGENTS`                   | Agent rules, structure, and working boundaries                  |
+| `GenDocs/` topic documents | Topic explanations, records, and procedures                     |
+| `verification`             | Verification procedure and troubleshooting                      |
+| `verification-checklist`   | Pre-commit check items only                                     |
+| `troubleshooting/`         | Problem causes and workarounds                                  |
+| `upstream-log`             | Record of upstream adoption decisions and reasons               |
+| `work-rules`               | Top-level work rules for agents. Not a user-facing introduction |
 
 - The table above separates roles for documents that exist.
 - Not every repository has every kind of document.
@@ -142,12 +142,12 @@ The local paths below are their locations on this PC.
 Check the actual path on another PC.
 Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.
 
-| Repository | Local path | GitHub |
-| --- | --- | --- |
-| Windows-MCP | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP` | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) |
-| rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log` | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
-| Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes` | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes) |
+| Repository           | Local path                                               | GitHub                                                                              |
+| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
+| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
+| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
+| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
 
 ## Structure
 

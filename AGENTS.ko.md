@@ -86,16 +86,16 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 문서 역할은 다음과 같이 나눕니다.
 같은 내용을 두 문서에 적지 않고, 원본 문서 하나에만 적고 나머지는 링크합니다.
 
-| 문서 | 역할 |
-| --- | --- |
-| `README` | 사용자용 소개와 문서 목록 |
-| `AGENTS` | 에이전트용 규칙, 구조, 작업 경계 |
-| `GenDocs/` 주제 문서 | 주제별 설명, 기록, 절차 |
-| `verification` | 검증 절차와 문제 해결 |
-| `verification-checklist` | 커밋 전 확인 항목만 |
-| `troubleshooting/` | 문제 원인과 우회 방법 |
-| `upstream-log` | upstream 반영 여부와 이유 기록 |
-| `work-rules` | 에이전트용 최상위 작업 규칙. 사용자용 소개가 아닙니다 |
+| 문서                     | 역할                                                  |
+| ------------------------ | ----------------------------------------------------- |
+| `README`                 | 사용자용 소개와 문서 목록                             |
+| `AGENTS`                 | 에이전트용 규칙, 구조, 작업 경계                      |
+| `GenDocs/` 주제 문서     | 주제별 설명, 기록, 절차                               |
+| `verification`           | 검증 절차와 문제 해결                                 |
+| `verification-checklist` | 커밋 전 확인 항목만                                   |
+| `troubleshooting/`       | 문제 원인과 우회 방법                                 |
+| `upstream-log`           | upstream 반영 여부와 이유 기록                        |
+| `work-rules`             | 에이전트용 최상위 작업 규칙. 사용자용 소개가 아닙니다 |
 
 - 위 표는 문서가 있을 때의 역할 구분입니다.
 - 모든 저장소에 모든 종류의 문서가 있는 것은 아닙니다.
@@ -139,12 +139,12 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 다른 PC에서는 실제 경로를 확인합니다.
 `Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `Muse`의 접근 범위가 다를 수 있습니다.
 
-| 저장소 | 로컬 경로 | GitHub |
-| --- | --- | --- |
-| Windows-MCP | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP` | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) |
-| rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log` | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
-| Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes` | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes) |
+| 저장소               | 로컬 경로                                                | GitHub                                                                              |
+| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
+| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
+| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
+| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
 
 ## 구조
 
