@@ -36,6 +36,7 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 | rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| 목표 작업 | 목표 폴더의 `hidden_files/checkpoint.md` |
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` |
 
 체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.ko.md`의 작업 연속성 체크포인트 절이다.

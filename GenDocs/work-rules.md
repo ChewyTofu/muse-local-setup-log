@@ -110,15 +110,6 @@ Multi-file transfer is also a separate transfer method.
 Decide explicitly before the call whether to continue past a failure and whether an overall time limit is needed.
 Do not copy detailed usage such as step-result checks, stopping behavior, or limit arguments into documents, per [Common documentation rules](../AGENTS.md#common-documentation-rules).
 
-## Starting work
-
-- Follow the reading order in [Purpose and reading order in the agent rules](../AGENTS.md#purpose-and-reading-order).
-- Check `git status` for the user's uncommitted changes.
-- Do not overwrite or revert the user's changes.
-- When changing a running server or plugin, first confirm which account, instance, and project will be touched.
-- Do not rewrite a live config wholesale.
-- Change only the items being changed and preserve everything else as is.
-- Check a backup and the diff before saving.
 
 ## Polling for status
 

@@ -37,6 +37,13 @@ The muse-local-setup-log local folder on the user's Windows PC is the original a
 - muse-local-setup-log/GenDocs/soul.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.md`
 - muse-local-setup-log/GenDocs/memory.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md`
 - muse-local-setup-log/GenDocs/work-rules.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.md`
+- muse-local-setup-log/GenDocs/local-connection-log.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/local-connection-log.md`
+- muse-local-setup-log/GenDocs/verification-checklist.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/verification-checklist.md`
+- Windows-MCP/AGENTS.md: `https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.md`
+- rider-mcp-bridge/AGENTS.md: `https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.md`
+- Unreal-Notes/AGENTS.md: `https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.md`
+
+Without the local folders, checking whether `checkpoint.md` exists and comparing it with `git status` is impossible, so do not claim there is no work to take over; report that fact and do not start work on the user's Windows PC.
 
 1. Read muse-local-setup-log/AGENTS.md to the end.
 2. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
@@ -141,26 +148,13 @@ flowchart TD
 
 ## Choosing tools
 
-| Task                                         | First tool                     | How to decide                                                         |
-| -------------------------------------------- | ------------------------------ | --------------------------------------------------------------------- |
-| PC files, commands, screen checks            | Windows-MCP                    | It runs inside the limited-account boundary.                          |
-| Several PC steps in order                    | Windows-MCP `Batch`            | Batch only when steps can be decided in advance.                      |
-| Long commands, kept folder and environment   | Windows-MCP `Terminal`         | Open a session only when state must persist.                          |
-| Several files at once                        | Bundled file transfer          | Do not call once per file; verify integrity by hash after transfer.   |
-| Rider projects, builds, configurations       | Rider tools and `batch_call`   | Distinguish account, instance, and project first.                     |
-| Markdown problem checks                      | Rider Problems window          | An empty result alone does not prove no problems.                     |
-| Document formatting                          | Manual alignment               | `reformat_file` cannot handle Solution Items documents.               |
-
-- `Batch` and `batch_call` are independent.
-  Neither batch can contain the other side's tools.
-- Decide explicitly before the call whether to continue past a failure.
-  Do not rely on the default behavior.
-- Do not impose a result size limit without instruction.
-  When a limit is needed, the caller decides it after stating the reason.
-- Do not guess tool argument names.
-  Follow the [Common documentation rules section of muse-local-setup-log/AGENTS.md](#common-documentation-rules) for where the tool description and argument schema source is.
-- Do not hardcode ports or paths.
-  Read the Rider relay port from the instance state file.
+The original for choosing tools and judging efficiency is [the Choosing tools and judging efficiency section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#choosing-tools-and-judging-efficiency).
+Do not copy the same criteria into muse-local-setup-log/AGENTS.md.
+Check Markdown problems in the Rider Problems window, and do not judge that there are no problems from an empty result alone.
+Format documents by manual alignment.
+`reformat_file` does not handle Solution Items documents.
+Do not hardcode ports or paths.
+Read the Rider relay port from the instance state file.
 
 ## Rule authority hierarchy
 

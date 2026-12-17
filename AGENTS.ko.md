@@ -37,6 +37,13 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 - muse-local-setup-log/GenDocs/soul.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.ko.md`
 - muse-local-setup-log/GenDocs/memory.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md`
 - muse-local-setup-log/GenDocs/work-rules.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md`
+- muse-local-setup-log/GenDocs/local-connection-log.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/local-connection-log.ko.md`
+- muse-local-setup-log/GenDocs/verification-checklist.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/verification-checklist.ko.md`
+- Windows-MCP/AGENTS.ko.md: `https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.ko.md`
+- rider-mcp-bridge/AGENTS.ko.md: `https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md`
+- Unreal-Notes/AGENTS.ko.md: `https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md`
+
+로컬 폴더가 없으면 `checkpoint.md` 존재 확인과 `git status` 대조를 할 수 없으므로, 이어받을 작업이 없다고 단정하지 않고 그 사실을 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
 
 1. muse-local-setup-log/AGENTS.ko.md를 끝까지 읽습니다.
 2. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
@@ -141,26 +148,13 @@ flowchart TD
 
 ## 도구 선택 판단
 
-| 하려는 일                                     | 먼저 쓸 도구                     | 판단 기준                                                              |
-| ----------------------------------------- | --------------------------- | ------------------------------------------------------------------ |
-| PC 파일 읽기·쓰기, 명령 실행, 화면 확인                 | Windows-MCP                 | 제한 계정 경계 안에서 실행됩니다.                                                |
-| 여러 PC 작업을 순서대로 실행                         | Windows-MCP `Batch`         | 앞 결과를 보지 않고 정할 수 있을 때만 묶습니다.                                       |
-| 오래 도는 명령, 폴더·환경변수 유지                      | Windows-MCP `Terminal`      | 상태 유지가 필요할 때만 세션을 엽니다.                                             |
-| 파일 여러 개를 한 번에 주고받기                        | 묶음 파일 전송                    | 파일마다 따로 호출하지 않고, 전송 뒤 해시로 온전한지 확인합니다.                              |
-| Rider 프로젝트 조회·빌드·구성 변경                    | Rider 도구와 `batch_call`      | 계정·인스턴스·프로젝트를 먼저 구분합니다.                                            |
-| Markdown 문제 검사                            | Rider Problems 창            | 빈 결과만으로 문제 없다고 판단하지 않습니다.                                          |
-| 문서 서식 적용                                  | 수동 정렬                       | `reformat_file`은 Solution Items 문서를 다루지 못합니다.                      |
-
-- `Batch`와 `batch_call`은 서로 독립입니다.
-  한쪽 묶음 안에 다른 쪽 도구를 넣을 수 없습니다.
-- 실패해도 계속할지는 호출 전에 명시적으로 정합니다.
-  기본 동작에 기대지 않습니다.
-- 결과 크기 제한을 임의로 걸지 않습니다.
-  제한이 필요하면 그 이유를 정한 뒤 호출자가 정합니다.
-- 도구 인자 이름은 추측하지 않습니다.
-  도구 설명과 인자 스키마 원본 확인 방법은 muse-local-setup-log/AGENTS.ko.md의 [공통 문서 규칙 절](#공통-문서-규칙)을 따릅니다.
-- 포트와 경로는 하드코딩하지 않습니다.
-  Rider 중계 포트는 인스턴스 상태 파일에서 읽습니다.
+도구 선택과 효율 판단의 원본은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 도구 선택과 효율 판단 절](GenDocs/work-rules.ko.md#도구-선택과-효율-판단)입니다.
+muse-local-setup-log/AGENTS.ko.md에 같은 판단 기준을 복사하지 않습니다.
+Markdown 문제 검사는 Rider Problems 창을 쓰고, 빈 결과만으로 문제 없다고 판단하지 않습니다.
+문서 서식은 수동 정렬을 씁니다.
+`reformat_file`은 Solution Items 문서를 다루지 못합니다.
+포트와 경로는 하드코딩하지 않습니다.
+Rider 중계 포트는 인스턴스 상태 파일에서 읽습니다.
 
 ## 규칙 권한 위계
 

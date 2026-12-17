@@ -36,6 +36,7 @@ For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-lo
 | rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| Goal work | `hidden_files/checkpoint.md` in the goal folder |
 | Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace |
 
 The original for checkpoint format, update timing, and deletion timing is the Work-continuity checkpoint section of `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.md`.
