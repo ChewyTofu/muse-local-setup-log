@@ -26,7 +26,7 @@ When a context-compaction summary and `~/MEMORY.md` in the Muse home folder diff
 
 ## Always follow
 
-- Before work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, actually read `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`), muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, and create or edit nothing before reading the three documents.
+- Before work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, actually read `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`), muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, and before reading the three documents make no tool calls other than reading documents and checking the connection, and stop and report if they cannot be read.
 - Batch calls that do not depend on earlier results with Windows-MCP `Batch` or rider-mcp-bridge `batch_call`, and poll at 2,3,5,8,12,18,25,35,50,60 seconds, then back to 2.
 - Never hardcode paths, ports, or addresses, and set no limit that was not instructed.
 - Push, plugin installation, and server restart are the user's job.
@@ -61,6 +61,8 @@ An item goes into `~/MEMORY.md` in the Muse home folder only when at least one o
 - A user preference that sits in no document and cannot be guessed
 
 Rules needed only for a specific task, and already present in a document read before that task, stay out.
+But `~/MEMORY.md` in the Muse home folder loads first in every conversation, so a rule that must hold from the first tool call, before any document is read, stays in `~/MEMORY.md` in the Muse home folder even when muse-local-setup-log/GenDocs/work-rules.md also states it.
+For example, the rule against loading long content onto a command line stays, because even the document-reading call itself can break it.
 For example, Korean-original with English synchronization and explicit add in document commits live in the Common documentation rules section and the Git section of muse-local-setup-log/AGENTS.md, screen-capture and screen-manipulation-tool judgment lives in muse-local-setup-log/GenDocs/work-rules.md, and Rider Problems window interpretation lives in muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md.
 Per-task links are reached through the Purpose and reading order section of muse-local-setup-log/AGENTS.md alone, so only the muse-local-setup-log/AGENTS.md address stays in `~/MEMORY.md` in the Muse home folder instead of a copied link table.
 

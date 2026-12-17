@@ -26,7 +26,7 @@ Muse 홈 폴더의 `~/MEMORY.md`가 평소 쓰는 메모리다.
 
 ## 항상 지킬 것
 
-- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 전에는 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md`, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 실제로 읽고, 세 문서를 읽기 전에는 만들거나 고치지 않는다.
+- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 전에는 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md`, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 실제로 읽고, 세 문서를 읽기 전에는 문서 읽기와 연결 확인 외의 도구 호출을 하지 않으며, 읽을 수 없으면 멈추고 보고한다.
 - 앞 결과와 무관한 호출은 Windows-MCP `Batch` 또는 rider-mcp-bridge `batch_call`로 묶고, 폴링 간격은 2,3,5,8,12,18,25,35,50,60초 뒤 다시 2부터다.
 - 경로, 포트, 주소를 하드코딩하지 않고, 지시받지 않은 제한을 걸지 않는다.
 - push, 플러그인 설치, 서버 재시작은 사용자가 한다.
@@ -61,6 +61,8 @@ Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에 실리므로 항목마다 토�
 - 어느 문서에도 없고 사용자 선호라서 추측할 수 없는 규칙
 
 특정 작업에서만 필요하고 그 작업 전에 읽는 문서에 이미 있는 규칙은 넣지 않습니다.
+다만 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 가장 먼저 실리므로, 문서를 읽기 전 첫 도구 호출부터 지켜야 하는 규칙은 muse-local-setup-log/GenDocs/work-rules.ko.md에 있어도 Muse 홈 폴더의 `~/MEMORY.md`에 남깁니다.
+예를 들어 긴 내용을 명령줄에 싣지 않는 규칙은 문서 읽기 호출 자체에서 어길 수 있어 남깁니다.
 예를 들어 한국어 원본과 영어 동기화, 문서 커밋의 명시적 add는 muse-local-setup-log/AGENTS.ko.md의 공통 문서 규칙 절과 Git 절에 있고, 화면 캡처와 화면 조작 도구 판단은 muse-local-setup-log/GenDocs/work-rules.ko.md에 있으며, Rider Problems 창 해석은 muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.ko.md에 있습니다.
 할 일별 링크도 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절 하나로 도달하므로, 링크 표를 Muse 홈 폴더의 `~/MEMORY.md`에 복사하지 않고 muse-local-setup-log/AGENTS.ko.md 주소만 둡니다.
 

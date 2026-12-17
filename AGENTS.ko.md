@@ -12,7 +12,10 @@
 - 이어서 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
 - muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 AGENTS.ko.md 세 문서를 읽기 전에는 파일을 만들거나 고치지 않습니다.
 - 문서 작성도 마찬가지입니다.
-- 기억, 요약, 이전 대화만으로 공통 문서 규칙을 대신하지 않습니다.
+- Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 먼저 실리므로, `~/MEMORY.md`의 첫 규칙이 이 읽기 순서를 강제하는 관문입니다.
+- muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 AGENTS.ko.md 세 문서를 읽기 전에는 그 문서들을 읽는 호출과 연결 확인 외의 도구 호출을 하지 않습니다.
+- 세 문서를 읽을 수 없으면 작업을 시작하지 않고 멈춰서 보고합니다.
+- 기억, 요약, 이전 대화만으로 세 문서를 대신하지 않습니다.
 - 작업을 다른 에이전트에게 맡길 때는 지시문에 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 AGENTS.ko.md 세 문서를 먼저 읽으라고 명시합니다.
 - 지시문에 읽기 순서가 없어도 맡은 에이전트는 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙대로 먼저 읽습니다.
 - 읽지 않은 상태에서는 문서 규칙을 지켰다고 말하지 않습니다.
@@ -212,16 +215,19 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 문서 역할은 다음과 같이 나눕니다.
 같은 내용을 두 문서에 적지 않고, 원본 문서 하나에만 적고 나머지는 링크합니다.
 
-| 문서                                                                                        | 담을 것                                                        | 담지 않을 것                                            | 편집 주체                                     |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------- |
-| 각 로컬 폴더 루트의 `README.ko.md`와 `README.md`                                                   | 사용자용 소개와 전체 문서 목록                                           | 에이전트 규칙, 절차, 체크리스트 항목                              | 에이전트, 한국어 원본 뒤 영어 동기화                     |
-| 각 로컬 폴더 루트의 `AGENTS.ko.md`와 `AGENTS.md`                                                   | 에이전트용 진입점, 읽기 순서, 권한 위계, 구조와 작업 경계                          | 사용자용 소개, 주제별 상세 절차, 체크리스트 항목                       | 에이전트, 한국어 원본 뒤 영어 동기화                     |
-| 각 로컬 폴더의 `GenDocs/` 주제 문서                                                                 | 단일 주제의 설명, 기록, 절차                                           | 다른 주제, 규칙 원본의 복사본                                  | 에이전트, 확인한 사실만 기록                          |
-| 각 로컬 폴더의 `GenDocs/verification.ko.md`와 `GenDocs/verification.md`                          | 검증 절차와 그 결과의 해석                                             | 커밋 전 항목 목록, 문제 원인과 우회                              | 에이전트, 실제 검증 뒤 갱신                          |
-| 각 로컬 폴더의 `GenDocs/verification-checklist.ko.md`와 `GenDocs/verification-checklist.md`      | 커밋 전에 확인할 항목                                                | 작업 규칙, 검증 절차의 상세 설명                                | 에이전트, 한국어 원본 뒤 영어 동기화                     |
-| 각 로컬 폴더의 `GenDocs/troubleshooting/` 문서                                                    | 확인된 문제의 원인과 우회 방법                                           | 일반 사용법, 업데이트 기준, 변환 범위                             | 에이전트, 재현하거나 확인한 문제만 기록                    |
-| 각 로컬 폴더의 `GenDocs/upstream-log.ko.md`와 `GenDocs/upstream-log.md`                          | upstream 반영 여부와 그 이유                                        | upstream 코드 설명, 결정 전 반영 계획                         | 에이전트, 반영 결정이 난 뒤 기록                       |
-| muse-local-setup-log/GenDocs/work-rules.ko.md와 muse-local-setup-log/GenDocs/work-rules.md | 모든 저장소의 최상위 실행·검증·보고 규칙                                     | 사용자용 소개, 저장소 고유 규칙                                 | 에이전트, 최상위 규칙이 바뀔 때만 수정                    |
+| 문서                                                                                        | 담을 것                                                                              | 담지 않을 것                                     | 편집 주체                                                              |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------ | ---------------------------------------------------------------------- |
+| Muse 홈 폴더의 `~/MEMORY.md`                                                                | 매 대화 가장 먼저 실리는 읽기 강제 관문과, 문서를 읽기 전부터 지켜야 하는 한 줄 규칙 | 절차 상세, 주제 설명, 작업 상태                  | 에이전트, muse-local-setup-log/GenDocs/memory.ko.md 코드 블록과 동기화 |
+| Muse 홈 폴더의 `~/SOUL.md`                                                                  | 성격과 말투                                                                          | 작업 규칙, 사실, 절차                            | 에이전트, muse-local-setup-log/GenDocs/soul.ko.md 코드 블록과 동기화   |
+| 작업 중인 로컬 폴더 루트의 `checkpoint.md`                                                  | 진행 중인 작업의 현재 상태와 다음 할 일                                              | 오래가는 규칙, 끝난 작업 기록                    | 에이전트, 작업이 끝나면 삭제하고 git에 add하지 않음                    |
+| 각 로컬 폴더 루트의 `README.ko.md`와 `README.md`                                            | 사용자용 소개와 전체 문서 목록                                                       | 에이전트 규칙, 절차, 체크리스트 항목             | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
+| 각 로컬 폴더 루트의 `AGENTS.ko.md`와 `AGENTS.md`                                            | 에이전트용 진입점, 읽기 순서, 권한 위계, 구조와 작업 경계                            | 사용자용 소개, 주제별 상세 절차, 체크리스트 항목 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
+| 각 로컬 폴더의 `GenDocs/` 주제 문서                                                         | 단일 주제의 설명, 기록, 절차                                                         | 다른 주제, 규칙 원본의 복사본                    | 에이전트, 확인한 사실만 기록                                           |
+| 각 로컬 폴더의 `GenDocs/verification.ko.md`와 `GenDocs/verification.md`                     | 검증 절차와 그 결과의 해석                                                           | 커밋 전 항목 목록, 문제 원인과 우회              | 에이전트, 실제 검증 뒤 갱신                                            |
+| 각 로컬 폴더의 `GenDocs/verification-checklist.ko.md`와 `GenDocs/verification-checklist.md` | 커밋 전에 확인할 항목                                                                | 작업 규칙, 검증 절차의 상세 설명                 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
+| 각 로컬 폴더의 `GenDocs/troubleshooting/` 문서                                              | 확인된 문제의 원인과 우회 방법                                                       | 일반 사용법, 업데이트 기준, 변환 범위            | 에이전트, 재현하거나 확인한 문제만 기록                                |
+| 각 로컬 폴더의 `GenDocs/upstream-log.ko.md`와 `GenDocs/upstream-log.md`                     | upstream 반영 여부와 그 이유                                                         | upstream 코드 설명, 결정 전 반영 계획            | 에이전트, 반영 결정이 난 뒤 기록                                       |
+| muse-local-setup-log/GenDocs/work-rules.ko.md와 muse-local-setup-log/GenDocs/work-rules.md  | 모든 저장소의 최상위 실행·검증·보고 규칙                                             | 사용자용 소개, 저장소 고유 규칙                  | 에이전트, 최상위 규칙이 바뀔 때만 수정                                 |
 
 - muse-local-setup-log/AGENTS.ko.md의 문서 역할 표는 문서가 있을 때의 역할 구분입니다.
 - Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 모두에 모든 종류의 문서가 있는 것은 아닙니다.
