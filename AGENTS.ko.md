@@ -6,7 +6,7 @@
 
 > 대상: 에이전트용 문서입니다.
 
-이 문서는 기억이 초기화된 에이전트가 GitHub 링크 하나로 받아, 링크된 문서들을 따라 읽으며 네 로컬 폴더 작업을 준비하는 진입점입니다.
+이 문서는 기억이 초기화된 에이전트가 GitHub 링크 하나로 받아, 링크된 문서들을 따라 읽으며 여섯 로컬 폴더 작업을 준비하는 진입점입니다.
 문서가 나뉘어 있는 것은 링크로 연결되기 때문이며, 이 문서 하나에 모든 내용을 복사하지 않습니다.
 
 ## 작업 시작 강제 규칙
@@ -15,7 +15,7 @@
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 먼저 실리므로, 문서 분리와 읽기는 Muse 홈 폴더의 `~/MEMORY.md`가 강제합니다.
 muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서입니다.
 
-- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는, 아래 세 문서를 최소 읽기 경로의 절까지 읽고 작업할 로컬 폴더의 `checkpoint.md` 존재를 확인하기 전에는, 그 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않습니다.
+- Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더 중 어느 곳에서든 작업할 때는, 아래 세 문서를 최소 읽기 경로의 절까지 읽고 작업할 로컬 폴더의 `checkpoint.md` 존재를 확인하기 전에는, 그 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않습니다.
   1. muse-local-setup-log 저장소 루트의 `AGENTS.ko.md`
   2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)
   3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`
@@ -47,8 +47,8 @@ VM 홈 폴더의 파일(`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`와 도구 호출
 인자 JSON 파일은 VM 홈 폴더 아래 임시 위치에 만들고, GitHub 폴백 문서는 에이전트의 기본 웹 읽기 도구로 엽니다.
 아래 순서를 끝내면 성격과 말투, 읽기 강제 관문, 실행 규칙, 이어받을 작업이 정해집니다.
 연결이 없거나, 합치기에서 충돌이 있거나, 작업 폴더가 정해지지 않았으면 그 지점에서 멈추고 보고하며, 정해지지 않은 항목을 보고에 적습니다.
-이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
-네 로컬 폴더 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
+이 부트스트랩은 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더 작업 준비용입니다.
+여섯 로컬 폴더 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
 
 이 문서에서 처음 나오는 용어는 다음 뜻입니다.
 MCP는 에이전트가 외부 프로그램의 도구를 호출하는 규약입니다.
@@ -195,11 +195,11 @@ B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어,
    남긴 내용에 중복 제목(`# SOUL.md`, `# MEMORY.md`)이나 옛 작업 시작 관문 절이 있으면, 지우기 전에 보고하고 사용자 확인을 받습니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
 B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 첫 절만 읽습니다.
-   첫 절 제목은 Windows-MCP는 `공통 규칙`, rider-mcp-bridge는 `이 문서만으로 시작하기`, muse-local-setup-log는 `작업 시작 강제 규칙`, Unreal-Notes는 `공통 규칙과 이 문서의 범위`입니다.
+   첫 절 제목은 Windows-MCP, WindowsMcpCs, HashId는 `공통 규칙`, rider-mcp-bridge는 `이 문서만으로 시작하기`, muse-local-setup-log는 `작업 시작 강제 규칙`, Unreal-Notes는 `공통 규칙과 이 문서의 범위`입니다.
    작업할 로컬 폴더가 아직 정해지지 않았으면 임의로 고르지 않습니다.
-   muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
+   muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 여섯 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
    폴더가 정해지기 전에는 특정 폴더의 파일을 만들거나 고치지 않습니다.
-   답을 받아 폴더가 정해지면 그 폴더 루트 `AGENTS.ko.md`의 해당 절을 읽고 B-7부터 이어가며, 이미 확인한 네 폴더의 `checkpoint.md` 존재는 다시 확인하지 않습니다.
+   답을 받아 폴더가 정해지면 그 폴더 루트 `AGENTS.ko.md`의 해당 절을 읽고 B-7부터 이어가며, 이미 확인한 여섯 폴더의 `checkpoint.md` 존재는 다시 확인하지 않습니다.
    할 일별 원본 문서는 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절을 따릅니다.
 B-7. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
    체크포인트 경로는 B-6에서 이미 읽은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 위치 표](GenDocs/work-rules.ko.md#위치)를 따릅니다.
@@ -258,8 +258,8 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
 준비 완료 여부는 위 최소 읽기 경로와 B 단계로 판단합니다.
 문서를 만들거나 고칠 때만 공통 문서 규칙 절을 추가로 읽습니다.
 
-1. muse-local-setup-log/AGENTS.ko.md에서 공통 문서 규칙과 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 전체 구조를 확인합니다.
-2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)에서 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더에 적용되는 최상위 작업 규칙을 확인합니다.
+1. muse-local-setup-log/AGENTS.ko.md에서 공통 문서 규칙과 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더의 전체 구조를 확인합니다.
+2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)에서 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더에 적용되는 최상위 작업 규칙을 확인합니다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`에서 작업할 로컬 폴더 고유 규칙을 확인합니다.
 4. 주제에 맞는 muse-local-setup-log/GenDocs/ 문서를 읽습니다.
    사용자 Windows PC 연결은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)를 읽습니다.
@@ -284,7 +284,7 @@ flowchart LR
     Muse -->|"인스턴스별 중계"| Rider["Rider + rider-mcp-bridge<br/>(계정별 인스턴스)"]
     Rider --> Proj["열린 프로젝트<br/>솔루션·문서·코드"]
     Muse --> Docs["muse-local-setup-log/AGENTS.ko.md<br/>공통 문서 규칙 진입점"]
-    Docs --> Repos["네 로컬 폴더<br/>Windows-MCP · rider-mcp-bridge<br/>muse-local-setup-log · Unreal-Notes"]
+    Docs --> Repos["여섯 로컬 폴더<br/>Windows-MCP · rider-mcp-bridge<br/>muse-local-setup-log · Unreal-Notes"]
 ```
 
 ## 왜 이렇게 만들었는가
@@ -293,7 +293,7 @@ flowchart LR
 - PC 작업은 제한 계정 `muse`로 실행해, 폴더 ACL이 안전 경계가 되게 했습니다.
 - 도구마다 허용·승인·거부를 정할 수 있게 Windows-MCP 안에 인가 계층을 뒀습니다.
 - Rider는 계정과 프로젝트가 여러 개 열리므로, 인스턴스별 중계와 프로젝트별 로그로 구분했습니다.
-- 공통 문서 규칙은 muse-local-setup-log/AGENTS.ko.md 한 곳에만 두고, Windows-MCP, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/AGENTS.ko.md로 링크만 하게 했습니다.
+- 공통 문서 규칙은 muse-local-setup-log/AGENTS.ko.md 한 곳에만 두고, Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/AGENTS.ko.md로 링크만 하게 했습니다.
   그래야 규칙이 복사본마다 어긋나지 않습니다.
 - 한국어 문서(`*.ko.md`)를 원본으로 하고 영어 문서(`*.md`)를 같은 내용으로 맞춥니다.
 - push와 플러그인 설치, 서버 재시작은 사용자가 직접 합니다.
@@ -350,15 +350,15 @@ Rider 중계 포트는 인스턴스 상태 파일에서 읽습니다.
 사용자가 지금 직접 지시한 내용이 문서 규칙과 충돌하면, 사용자 지시를 우선하고 충돌 사실을 보고합니다.
 문서 규칙끼리 충돌하면 아래 순서에서 위에 있는 규칙을 우선합니다.
 
-1. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)가 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 최상위 실행·검증·보고 규칙입니다.
+1. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)가 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더의 최상위 실행·검증·보고 규칙입니다.
 2. muse-local-setup-log/AGENTS.ko.md의 공통 문서 규칙 절과 Git 절이 그다음입니다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`에 적힌 작업할 로컬 폴더 고유 규칙이 그다음입니다.
 
 muse-local-setup-log/GenDocs/work-rules.ko.md가 공통 git 규칙을 muse-local-setup-log/AGENTS.ko.md의 Git 절로 위임한 것은 충돌이 아닙니다.
 그 경우 muse-local-setup-log/AGENTS.ko.md의 Git 절을 2번 규칙으로 적용합니다.
-Windows-MCP, rider-mcp-bridge, Unreal-Notes 로컬 폴더 루트의 `AGENTS.ko.md`는 위 1번 규칙인 muse-local-setup-log/GenDocs/work-rules.ko.md와 2번 규칙인 muse-local-setup-log/AGENTS.ko.md를 링크하고, 각 로컬 폴더 고유 규칙만 추가로 적습니다.
-공통 문서 규칙을 Windows-MCP, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에 복사해 중복시키지 않습니다.
-Windows-MCP, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에서 muse-local-setup-log/AGENTS.ko.md로 링크할 한국어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`입니다.
+Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, Unreal-Notes 로컬 폴더 루트의 `AGENTS.ko.md`는 위 1번 규칙인 muse-local-setup-log/GenDocs/work-rules.ko.md와 2번 규칙인 muse-local-setup-log/AGENTS.ko.md를 링크하고, 각 로컬 폴더 고유 규칙만 추가로 적습니다.
+공통 문서 규칙을 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에 복사해 중복시키지 않습니다.
+Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에서 muse-local-setup-log/AGENTS.ko.md로 링크할 한국어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`입니다.
 muse-local-setup-log/AGENTS.md 영어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`입니다.
 muse-local-setup-log GitHub 저장소나 기본 브랜치가 바뀌면 위 두 주소가 실제 GitHub 원격 저장소와 맞는지 먼저 확인합니다.
 
@@ -382,10 +382,14 @@ Windows-MCP와 작업용 Rider는 제한 계정 `muse`로 실행하는 것이 �
 다만 화면을 직접 조작하는 GUI 도구는 주 계정으로 실행 중인 앱도 조작할 수 있으므로, 계정 경계만으로 모든 동작이 제한된다고 단정하지 않습니다.
 auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 
-관리 대상 로컬 폴더는 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더입니다.
+관리 대상 로컬 폴더는 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더입니다.
 각 로컬 폴더의 자세한 구조와 고유 규칙은 각 로컬 폴더 루트의 `AGENTS.ko.md`와, 있는 경우 그 폴더의 README를 읽습니다.
 
 - `Windows-MCP`: PC 데스크톱 도구, 명령 실행, 파일 전송, 도구별 인가와 config GUI를 제공하는 포크입니다.
+- `WindowsMcpCs`: Python 포크를 C#으로 교체한 서버입니다.
+  config GUI와 해시 도구 모듈이 이 저장소에 있습니다.
+- `HashId`: 에이전트용 문서의 절과 반복 문자열을 해시로 가리키는 C# 도구입니다.
+  등록 파일은 muse-local-setup-log의 `hash-registry` 폴더에 둡니다.
 - `rider-mcp-bridge`: Rider 내장 MCP Server를 확장하는 플러그인입니다.
   인스턴스별 중계, 빌드 진단, 솔루션·실행 구성, `batch_call`과 호출 로그를 제공합니다.
 - `muse-local-setup-log`: muse-local-setup-log/AGENTS.ko.md가 있는 로컬 폴더입니다.
@@ -405,7 +409,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으�
 
 ## 공통 문서 규칙
 
-- muse-local-setup-log/AGENTS.ko.md가 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 공통 문서 규칙 원본입니다.
+- muse-local-setup-log/AGENTS.ko.md가 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더의 공통 문서 규칙 원본입니다.
 - 권한 위계와 충돌 시 우선순위는 muse-local-setup-log/AGENTS.ko.md의 규칙 권한 위계 절을 따릅니다.
 
 문서 역할은 다음과 같이 나눕니다.
@@ -426,7 +430,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으�
 | muse-local-setup-log/GenDocs/work-rules.ko.md와 muse-local-setup-log/GenDocs/work-rules.md  | 모든 저장소의 최상위 실행·검증·보고 규칙                                             | 사용자용 소개, 저장소 고유 규칙                  | 에이전트, 최상위 규칙이 바뀔 때만 수정                                 |
 
 - muse-local-setup-log/AGENTS.ko.md의 문서 역할 표는 문서가 있을 때의 역할 구분입니다.
-- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 모두에 모든 종류의 문서가 있는 것은 아닙니다.
+- Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더 모두에 모든 종류의 문서가 있는 것은 아닙니다.
 - 예를 들어 muse-local-setup-log 로컬 폴더에는 `GenDocs/verification.ko.md`와 `GenDocs/upstream-log.ko.md`가 없습니다.
 - 관련 Markdown 문서에는 `> 이 프로젝트는 100% AI가 만들었습니다.` 문구를 넣습니다.
 - 모든 관리 문서에는 AI 문구 다음에 대상을 명시합니다.
@@ -468,9 +472,10 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으�
 - 검증 체크리스트 항목은 각 로컬 폴더 루트의 `AGENTS.ko.md` 본문에 나열하지 않습니다.
 - 검증 체크리스트는 각 로컬 폴더의 `GenDocs/verification-checklist.ko.md`로 분리하고, 각 로컬 폴더 루트의 `AGENTS.ko.md`에는 `GenDocs/verification-checklist.ko.md` 링크만 둡니다.
 - Windows-MCP 포크에서는 검증 체크리스트도 `.github/GenDocs/verification-checklist.ko.md` 아래에 둡니다.
+- WindowsMcpCs에서는 검증 체크리스트를 `GenDocs/verification-checklist.ko.md` 아래에 둡니다.
 - 검증 체크리스트 항목을 고칠 때는 `GenDocs/verification-checklist.ko.md`를 먼저 고치고 `GenDocs/verification-checklist.md`를 맞춥니다.
 - 상태 확인 폴링 간격 같은 공통 작업 규칙은 muse-local-setup-log/GenDocs/work-rules.ko.md와 muse-local-setup-log/GenDocs/work-rules.md에 둡니다.
-- Windows-MCP, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/GenDocs/work-rules.ko.md의 규칙을 복사하지 않고 링크합니다.
+- Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/GenDocs/work-rules.ko.md의 규칙을 복사하지 않고 링크합니다.
 
 ## 저장소 위치
 
@@ -480,11 +485,13 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으�
 사용하기 전에는 표의 로컬 경로와 각 로컬 경로 루트의 `AGENTS.ko.md`가 실제로 있는지 확인합니다.
 `Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `muse`의 접근 범위가 다를 수 있습니다.
 표의 `AGENTS.ko.md` 링크는 GitHub 주소이며, 로컬 폴더가 읽히면 그 링크를 열지 않고 로컬 경로 루트의 `AGENTS.ko.md`를 읽습니다.
-표의 경로에 폴더가 없거나 실제 루트가 다르면, 네 폴더 모두 파일명 검색으로 찾은 루트 `AGENTS.ko.md`의 제목과 링크가 해당 저장소와 맞는지로 확인하고, 하나로 정해지지 않으면 추측하지 말고 보고합니다.
+표의 경로에 폴더가 없거나 실제 루트가 다르면, 여섯 폴더 모두 파일명 검색으로 찾은 루트 `AGENTS.ko.md`의 제목과 링크가 해당 저장소와 맞는지로 확인하고, 하나로 정해지지 않으면 추측하지 말고 보고합니다.
 
 | 저장소                    | 로컬 경로                                                      | AGENTS.ko.md                                                                               | GitHub                                                                                |
 | ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | Windows-MCP            | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`              | [AGENTS.ko.md](https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.ko.md)            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                     |
+| WindowsMcpCs           | `C:\Users\Muse\Desktop\Muse Work\WindowsMcpCs`            | [AGENTS.ko.md](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/AGENTS.ko.md)            | [ChewyTofu/WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs)                     |
+| HashId                 | `C:\Users\Muse\Desktop\Muse Work\HashId`                  | `HashId/AGENTS.ko.md` (로컬만)                                                              | 없음                                                                                    |
 | rider-mcp-bridge       | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge`   | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)       | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)           |
 | muse-local-setup-log   | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`     | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md)   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log)   |
 | Unreal-Notes           | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`                 | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)           | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                   |
@@ -565,7 +572,7 @@ tools/hash_id/hash_id.py / test_hash_id.py
 
 ## Git
 
-muse-local-setup-log/AGENTS.ko.md의 Git 절이 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 공통 git 규칙입니다.
+muse-local-setup-log/AGENTS.ko.md의 Git 절이 Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 여섯 로컬 폴더의 공통 git 규칙입니다.
 권한 위계는 muse-local-setup-log/AGENTS.ko.md의 규칙 권한 위계 절을 따릅니다.
 
 - 비밀값을 문서, 채팅, 로그에 넣지 않습니다.
@@ -594,11 +601,13 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 Windows-MCP, rider-mcp-bridge, m
 
 - 프로젝트 맞춤법 사전 도입은 사용자가 아직 결정하지 않았습니다.
   Rider Problems의 맞춤법 경고는 `slnx`, `tailnet` 같은 기술 용어 오탐입니다.
-  프로젝트 사전을 커밋하려면 네 로컬 폴더의 `.gitignore`가 무시하는 `.idea/`에 예외를 둬야 하므로, 결정 전에는 `.gitignore`를 바꾸거나 사전을 커밋하지 않습니다.
+  프로젝트 사전을 커밋하려면 여섯 로컬 폴더의 `.gitignore`가 무시하는 `.idea/`에 예외를 둬야 하므로, 결정 전에는 `.gitignore`를 바꾸거나 사전을 커밋하지 않습니다.
 
-네 로컬 폴더 전체 미결은 각 로컬 폴더 루트 `AGENTS.ko.md`의 미결 절이 원본이며, 현재 목록은 다음과 같습니다.
+여섯 로컬 폴더 전체 미결은 각 로컬 폴더 루트 `AGENTS.ko.md`의 미결 절이 원본이며, 현재 목록은 다음과 같습니다.
 - muse-local-setup-log: 프로젝트 맞춤법 사전 도입 (위 항목)
 - Windows-MCP: `config.toml`을 제한 계정 `muse`에게 읽기 전용으로 만들지
+- WindowsMcpCs: 같은 config ACL 결정과 `[hash_id] registry_root`를 config에 넣을지
+- HashId: GitHub 원격을 만들지, WindowsMcpCs 모듈만으로 합칠지
 - rider-mcp-bridge: 중계 프록시 인증 구조, 옛 태그와 릴리스 정리, 미등록 액션 삭제 여부
 - Unreal-Notes: 미결 없음
 결정이 내려졌을 때 미결을 지우고 반영하는 절차와 보고 방법은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 미결 관리 절](GenDocs/work-rules.ko.md#미결-관리)을 따릅니다.

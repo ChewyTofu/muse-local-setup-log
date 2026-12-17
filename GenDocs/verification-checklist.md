@@ -16,7 +16,7 @@ Check the following before committing.
 - [ ] Every relative link and heading anchor points to a target that exists.
 - [ ] No local absolute path such as `/opt/...` or `C:\...` is used as a link target.
 - [ ] In a repository that has a README, the README links every `GenDocs/` document and AGENTS, with none missing.
-  For Windows-MCP that README is `.github/README.md`, and Unreal-Notes intentionally has no README, so this item does not apply there.
+  For Windows-MCP that README is `.github/README.md`, for WindowsMcpCs and HashId it is the root `README.md`, and Unreal-Notes intentionally has no README, so this item does not apply there.
 - [ ] If I added a new document, I also updated its README description and the AGENTS structure list.
 - [ ] Every managed Markdown document is registered exactly once in the `.slnx`.
   Markdown that is not a managed document, such as the upstream translations at the Windows-MCP root, is outside this item whether registered or not.

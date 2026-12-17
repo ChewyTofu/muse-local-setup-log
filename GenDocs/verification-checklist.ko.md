@@ -16,7 +16,7 @@
 - [ ] 상대 링크와 제목 앵커가 실제로 존재하는 대상을 가리킵니다.
 - [ ] `/opt/...`나 `C:\...` 같은 로컬 절대 경로를 링크 대상으로 쓰지 않았습니다.
 - [ ] README가 있는 저장소에서는 README가 `GenDocs/` 문서와 AGENTS를 빠짐없이 링크합니다.
-  Windows-MCP는 `.github/README.ko.md`가 그 README이고, Unreal-Notes는 README가 없는 것이 의도라 이 항목이 해당하지 않습니다.
+  Windows-MCP는 `.github/README.ko.md`가 그 README이고, WindowsMcpCs와 HashId는 루트 `README.ko.md`가 그 README이며, Unreal-Notes는 README가 없는 것이 의도라 이 항목이 해당하지 않습니다.
 - [ ] 새 문서를 추가했다면 README 설명과 AGENTS 구조 목록도 함께 맞췄습니다.
 - [ ] `.slnx`에 모든 관리 Markdown 문서가 정확히 한 번씩 등록되어 있습니다.
   Windows-MCP 루트 upstream 번역 문서처럼 관리 문서가 아닌 Markdown은 등록 여부와 무관합니다.
