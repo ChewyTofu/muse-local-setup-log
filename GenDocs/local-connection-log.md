@@ -155,6 +155,11 @@ In the 2026-12-16 check, the connection was verified from the VM by sending MCP 
 In the 2026-12-17 live check, the new Windows-MCP tool descriptions were reflected in `tools/list` and `Batch` worked.
 Desktop control was released as soon as the outer call ended.
 rider-mcp-bridge 1.0.1 also returned 133 tools live and `batch_call` worked.
+The Windows-MCP `Terminal` visible window was also checked live the same day.
+`window_mode` `mirror` is a one-way display window, while `interactive` is the real cmd.exe window, so the person can type directly and agent commands, output, and errors appear in both the window and the session buffer.
+`whoami` in the session confirmed it runs as the restricted `muse` account.
+Permissions were also checked for a start folder of `C:\Windows\System32`.
+That account has read and execute only, so creating a file was denied and it cannot modify or delete existing system files.
 The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
 After connecting, verify with a tool list lookup that it actually responds.
 If the session expires, do not reuse the old session and connect again from the start.
