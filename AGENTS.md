@@ -6,6 +6,9 @@
 
 > Audience: this document is for agents.
 
+This document is the entry point an agent with reset memory receives as a single GitHub link, then follows the linked documents to prepare work in the four local folders.
+The documents are split because links connect them, and not everything is copied into this one document.
+
 ## Mandatory rule before starting work
 
 The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
@@ -22,6 +25,9 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
 - When delegating work to another agent, state the absolute paths of the three documents, the absolute path of the checkpoint file, and the batch and polling rules in the instruction.
   Even if the instruction omits the reading order, the delegated agent still reads first, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
 - Do not claim the documentation rules were followed if they were not read.
+- Stages A and B of the bootstrap after a memory reset are an exception to this mandatory rule.
+  During bootstrap, copying `~/SOUL.md` and `~/MEMORY.md` and checking the connection come before all three documents are read.
+  That copying is preparation, and once bootstrap ends this mandatory rule applies as written.
 - When starting work, check that `~/MEMORY.md` in the Muse home folder actually contains the Work-start gate section.
   If the gate section is missing, treat it as an omission rather than a conflict, insert the gate section from the code block in muse-local-setup-log/GenDocs/memory.md at the top of `~/MEMORY.md` in the Muse home folder without deleting existing content, and report that.
   If `~/MEMORY.md` in the Muse home folder cannot be edited, report that and follow the gate order directly in the current conversation.
@@ -43,6 +49,14 @@ MCP is the protocol by which an agent calls tools in an external program.
 A checkpoint (`checkpoint.md`) is a file recording the current state and next steps of work in progress.
 An ACL is the Windows access list stating which accounts may read and write each folder.
 Ahead means how many local commits are in front of the remote repository.
+A tailnet is the private network of devices connected through Tailscale.
+Tailscale Serve exposes a server on the PC at a tailnet address.
+A relay is the passage in front of Rider's internal MCP server that forwards outside calls.
+An instance is one running Rider process.
+A solution is the project bundle file Rider opens.
+`.slnx` is the file that registers documents and projects in a solution.
+Solution Items is the place where files alone are registered in a solution.
+A VM is the virtual computer Muse runs in.
 The restricted account name is lowercase `muse`, and that account's user folder path is `C:\Users\Muse` starting with a capital M.
 They are the same account; Windows paths are case-insensitive, but copy paths exactly as written in the documents.
 
@@ -245,7 +259,8 @@ Read the Rider relay port from the instance state file.
 
 ## Rule authority hierarchy
 
-When rules conflict, the rule higher in the following order wins.
+When what the user directly instructs now conflicts with a document rule, follow the user instruction and report the conflict.
+When document rules conflict with each other, the rule higher in the following order wins.
 
 1. [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) holds the top-level execution, verification, and reporting rules for the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 2. The Common documentation rules section and the Git section of muse-local-setup-log/AGENTS.md come next.
@@ -482,3 +497,11 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
 - Adopting a project spellcheck dictionary is still undecided by the user.
   The Rider Problems spelling warnings are false positives on technical terms such as `slnx` and `tailnet`.
   Committing a project dictionary needs an exception in the `.gitignore` files that ignore `.idea/` in all four local folders, so until decided, do not change `.gitignore` or commit a dictionary.
+
+The open-decisions section of each local folder's root `AGENTS.md` is the original for all open decisions in the four local folders, and the current list is as follows.
+- muse-local-setup-log: adopting a project spellcheck dictionary (the item above)
+- Windows-MCP: whether to make `config.toml` read-only to the restricted account `muse`
+- rider-mcp-bridge: relay proxy authentication structure, old tag and release cleanup, whether to delete the unregistered actions
+- Unreal-Notes: no open decisions
+The procedure and reporting for removing and reflecting an open decision once decided follow [the Open-decision management section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#open-decision-management).
+If this list differs from a folder's original, that folder's original wins and this list is corrected.
