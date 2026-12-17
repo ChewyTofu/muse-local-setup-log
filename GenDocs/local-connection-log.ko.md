@@ -66,6 +66,8 @@ dotnet build client\RiderMcpClient.csproj -c Release
 ```
 
 실행 파일은 각 저장소의 `client\bin\Release\net10.0\` 아래에 생깁니다.
+아래 실행 예시는 각 저장소 루트에서 그 실행 파일 경로로 부르는 형태입니다.
+실행 파일 폴더가 PATH에 있다고 전제하지 않으므로, 이름만으로 부르지 않습니다.
 Windows가 아닌 곳에서는 같은 폴더의 `.dll`을 `dotnet`으로 실행합니다.
 제한 시간은 두 클라이언트 모두 요청마다 기본 300초이며,
 `--timeout-seconds <초>`로 바꿉니다.
@@ -88,13 +90,13 @@ Windows가 아닌 곳에서는 같은 폴더의 `.dll`을 `dotnet`으로 실행�
 [WindowsMcpCs README 클라이언트 절](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.ko.md#클라이언트)에 있습니다.
 
 ```cmd
-WindowsMcpClient --endpoint https://<호스트>/mcp list-tools
-WindowsMcpClient --endpoint https://<호스트>/mcp call-tool --name <도구> --arguments-file <인자.json>
-WindowsMcpClient --endpoint https://<호스트>/mcp batch --calls-file <호출.json>
-WindowsMcpClient --endpoint https://<호스트>/mcp upload --local-path <파일> --remote-path <경로> [--overwrite]
-WindowsMcpClient --endpoint https://<호스트>/mcp download --remote-path <경로> --local-path <파일>
-WindowsMcpClient --endpoint https://<호스트>/mcp upload-many --manifest-file <목록.json> [--overwrite]
-WindowsMcpClient --endpoint https://<호스트>/mcp download-many --manifest-file <목록.json>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp list-tools
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp call-tool --name <도구> --arguments-file <인자.json>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp batch --calls-file <호출.json>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp upload --local-path <파일> --remote-path <경로> [--overwrite]
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp download --remote-path <경로> --local-path <파일>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp upload-many --manifest-file <목록.json> [--overwrite]
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/mcp download-many --manifest-file <목록.json>
 ```
 
 `batch`는 서버의 `Batch` 도구를 호출하며, 호출 파일은 호출 배열이거나
@@ -127,9 +129,9 @@ MCP Bridge tool window에서 지정한 Signal folder에 생기며, 없으면 작
 호스트 이름을 추측하지 말고 Tailscale 상태나 등록된 연결 정보로 확인합니다.
 
 ```cmd
-RiderMcpClient --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> list-tools
-RiderMcpClient --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> call-tool --name <도구> --arguments-file <인자.json>
-RiderMcpClient --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> batch-call --calls-file <호출.json>
+client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> list-tools
+client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> call-tool --name <도구> --arguments-file <인자.json>
+client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> batch-call --calls-file <호출.json>
 ```
 
 클라이언트는 상태 파일에서 릴레이 포트와 열린 프로젝트를 읽습니다.

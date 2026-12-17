@@ -71,6 +71,8 @@ dotnet build client\RiderMcpClient.csproj -c Release
 ```
 
 The executable lands in each repository's `client\bin\Release\net10.0\`.
+The run examples below call it by that path from each repository root.
+Do not call it by bare name, since its folder is not assumed to be on PATH.
 Off Windows, run the `.dll` in the same folder with `dotnet`.
 Both clients default to a 300-second timeout per request; change it with
 `--timeout-seconds <seconds>`.
@@ -95,13 +97,13 @@ The verification record for all authenticated commands, and its scope, is in
 the [WindowsMcpCs README client section](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.md#client).
 
 ```cmd
-WindowsMcpClient --endpoint https://<host>/mcp list-tools
-WindowsMcpClient --endpoint https://<host>/mcp call-tool --name <tool> --arguments-file <arguments.json>
-WindowsMcpClient --endpoint https://<host>/mcp batch --calls-file <calls.json>
-WindowsMcpClient --endpoint https://<host>/mcp upload --local-path <file> --remote-path <path> [--overwrite]
-WindowsMcpClient --endpoint https://<host>/mcp download --remote-path <path> --local-path <file>
-WindowsMcpClient --endpoint https://<host>/mcp upload-many --manifest-file <manifest.json> [--overwrite]
-WindowsMcpClient --endpoint https://<host>/mcp download-many --manifest-file <manifest.json>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp list-tools
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp call-tool --name <tool> --arguments-file <arguments.json>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp batch --calls-file <calls.json>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp upload --local-path <file> --remote-path <path> [--overwrite]
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp download --remote-path <path> --local-path <file>
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp upload-many --manifest-file <manifest.json> [--overwrite]
+client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<host>/mcp download-many --manifest-file <manifest.json>
 ```
 
 `batch` calls the server's `Batch` tool; the calls file is a calls array or a
@@ -144,9 +146,9 @@ Do not guess the host name; confirm it from Tailscale status or the registered
 connection information.
 
 ```cmd
-RiderMcpClient --state-file <state file> --host <host> --project <project path> list-tools
-RiderMcpClient --state-file <state file> --host <host> --project <project path> call-tool --name <tool> --arguments-file <arguments.json>
-RiderMcpClient --state-file <state file> --host <host> --project <project path> batch-call --calls-file <calls.json>
+client\bin\Release\net10.0\RiderMcpClient.exe --state-file <state file> --host <host> --project <project path> list-tools
+client\bin\Release\net10.0\RiderMcpClient.exe --state-file <state file> --host <host> --project <project path> call-tool --name <tool> --arguments-file <arguments.json>
+client\bin\Release\net10.0\RiderMcpClient.exe --state-file <state file> --host <host> --project <project path> batch-call --calls-file <calls.json>
 ```
 
 The client reads the relay port and open projects from the state file.
