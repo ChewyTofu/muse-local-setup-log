@@ -8,28 +8,31 @@
 
 ## 작업 시작 강제 규칙
 
-- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업을 시작하기 전에 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md`를 먼저 읽습니다.
-- 이어서 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
-- muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 AGENTS.ko.md 세 문서를 읽기 전에는 파일을 만들거나 고치지 않습니다.
-- 문서 작성도 마찬가지입니다.
-- Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 먼저 실리므로, `~/MEMORY.md`의 첫 규칙이 이 읽기 순서를 강제하는 관문입니다.
-- muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 AGENTS.ko.md 세 문서를 읽기 전에는 그 문서들을 읽는 호출과 연결 확인 외의 도구 호출을 하지 않습니다.
-- 세 문서를 읽을 수 없으면 작업을 시작하지 않고 멈춰서 보고합니다.
-- 기억, 요약, 이전 대화만으로 세 문서를 대신하지 않습니다.
-- 작업을 다른 에이전트에게 맡길 때는 지시문에 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 AGENTS.ko.md 세 문서를 먼저 읽으라고 명시합니다.
-- 지시문에 읽기 순서가 없어도 맡은 에이전트는 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙대로 먼저 읽습니다.
+읽기 강제의 첫 관문은 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절입니다.
+Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 먼저 실리므로, 문서 분리와 읽기는 Muse 홈 폴더의 `~/MEMORY.md`가 강제합니다.
+muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서입니다.
+
+- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는, 아래 세 문서를 읽고 작업할 로컬 폴더의 `checkpoint.md` 존재를 확인하기 전에는, 그 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않습니다.
+  1. muse-local-setup-log/AGENTS.ko.md
+  2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)
+  3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`
+- 세 문서 중 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 절대 경로를 적어 멈추고 보고합니다.
+- 기억, 맥락 압축 요약, 이전 대화로 세 문서를 대신하지 않습니다.
+- 문서 작성도 같은 규칙을 따릅니다.
+- 작업을 다른 에이전트에게 맡길 때는 지시문에 세 문서의 절대 경로, 체크포인트 파일 절대 경로, 배치와 폴링 규칙을 명시합니다.
+  지시문에 읽기 순서가 없어도 맡은 에이전트는 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절대로 먼저 읽습니다.
 - 읽지 않은 상태에서는 문서 규칙을 지켰다고 말하지 않습니다.
 
 ## 기억 초기화 뒤 부트스트랩
 
 기억이 초기화된 에이전트는 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md` 하나로 시작합니다.
-다음 순서로 자신을 정의하고 작업 준비를 마칩니다.
+아래 순서를 끝내면 성격과 말투, 읽기 강제 관문, 실행 규칙, 이어받을 작업이 모두 정해집니다.
 이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
-Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
+네 로컬 폴더 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
 
 muse-local-setup-log/AGENTS.ko.md 안의 상대 링크는 muse-local-setup-log 로컬 폴더 안에서만 열립니다.
 muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같은 이름의 문서를 가져옵니다.
-다만 사용자 Windows PC의 muse-local-setup-log 로컬 폴더가 원본이고 GitHub의 muse-local-setup-log 저장소는 사용자가 push하기 전까지 낡을 수 있으므로, muse-local-setup-log 로컬 폴더가 있으면 로컬 폴더를 우선합니다.
+사용자 Windows PC의 muse-local-setup-log 로컬 폴더가 원본이고 GitHub의 muse-local-setup-log 저장소는 사용자가 push하기 전까지 낡을 수 있으므로, muse-local-setup-log 로컬 폴더가 있으면 로컬 폴더를 우선합니다.
 
 - muse-local-setup-log/GenDocs/soul.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.ko.md`
 - muse-local-setup-log/GenDocs/memory.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md`
@@ -40,18 +43,21 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
    muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
 3. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
    muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
+   복사한 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절이 다음 대화부터 읽기 순서를 강제합니다.
 4. 기존 Muse 홈 폴더의 `~/SOUL.md`나 `~/MEMORY.md`에 내용이 있으면 덮어쓰지 않습니다.
-   muse-local-setup-log/GenDocs/soul.ko.md 또는 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록과의 차이를 먼저 보고하고, 사용자 확인 뒤에 합칩니다.
-   `~/SOUL.md`나 `~/MEMORY.md`가 비어 있거나 기본 템플릿뿐이면 그대로 교체합니다.
-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어 muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록과 같은지 확인합니다.
-   `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
+   코드 블록과의 차이를 먼저 보고하고, 사용자 확인 뒤에 합칩니다.
+   비어 있거나 기본 템플릿뿐이면 그대로 교체합니다.
+5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어 코드 블록과 같은지 확인합니다.
+   Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
 6. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
    할 일별 원본 문서는 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절을 따릅니다.
-7. 이어받을 작업이 있으면 작업 중인 로컬 폴더 루트의 `checkpoint.md`와 작업 중인 로컬 폴더에서 실행한 `git status` 결과를 대조합니다.
+7. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
+   위치 표와 형식은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절](GenDocs/work-rules.ko.md#작업-연속성-체크포인트)을 따릅니다.
+   `checkpoint.md`가 있으면 끝까지 읽고 작업할 로컬 폴더에서 실행한 `git status` 결과와 대조합니다.
+   `checkpoint.md`가 없으면 이어받을 기록이 없다고 보고합니다.
    사용자의 미커밋 변경은 덮어쓰거나 되돌리지 않습니다.
-   구성과 형식은 [muse-local-setup-log/GenDocs/memory.ko.md의 작업 연속성 기록 절](GenDocs/memory.ko.md#작업-연속성-기록)을 따릅니다.
 8. 준비 완료를 보고합니다.
-   보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 절대 경로, 사용자 Windows PC의 Windows-MCP와 Rider 연결 확인 여부, 이어받을 작업을 적습니다.
+   보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 절대 경로, 확인한 `checkpoint.md` 절대 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP와 Rider 연결 확인 여부, 이어받을 작업을 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
 
 ## muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서
@@ -219,7 +225,7 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------ | ---------------------------------------------------------------------- |
 | Muse 홈 폴더의 `~/MEMORY.md`                                                                | 매 대화 가장 먼저 실리는 읽기 강제 관문과, 문서를 읽기 전부터 지켜야 하는 한 줄 규칙 | 절차 상세, 주제 설명, 작업 상태                  | 에이전트, muse-local-setup-log/GenDocs/memory.ko.md 코드 블록과 동기화 |
 | Muse 홈 폴더의 `~/SOUL.md`                                                                  | 성격과 말투                                                                          | 작업 규칙, 사실, 절차                            | 에이전트, muse-local-setup-log/GenDocs/soul.ko.md 코드 블록과 동기화   |
-| 작업 중인 로컬 폴더 루트의 `checkpoint.md`                                                  | 진행 중인 작업의 현재 상태와 다음 할 일                                              | 오래가는 규칙, 끝난 작업 기록                    | 에이전트, 작업이 끝나면 삭제하고 git에 add하지 않음                    |
+| 작업할 로컬 폴더 루트의 `checkpoint.md`                                                  | 진행 중인 작업의 현재 상태와 다음 할 일                                              | 오래가는 규칙, 끝난 작업 기록                    | 에이전트, 작업이 끝나면 삭제하고 git에 add하지 않음                    |
 | 각 로컬 폴더 루트의 `README.ko.md`와 `README.md`                                            | 사용자용 소개와 전체 문서 목록                                                       | 에이전트 규칙, 절차, 체크리스트 항목             | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더 루트의 `AGENTS.ko.md`와 `AGENTS.md`                                            | 에이전트용 진입점, 읽기 순서, 권한 위계, 구조와 작업 경계                            | 사용자용 소개, 주제별 상세 절차, 체크리스트 항목 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더의 `GenDocs/` 주제 문서                                                         | 단일 주제의 설명, 기록, 절차                                                         | 다른 주제, 규칙 원본의 복사본                    | 에이전트, 확인한 사실만 기록                                           |

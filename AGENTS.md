@@ -8,24 +8,27 @@
 
 ## Mandatory rule before starting work
 
-- Before starting work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, read `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) first.
-- Then read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of the local folder being worked on.
-- Do not create or edit files before reading muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on.
-- The same applies to writing documents.
-- `~/MEMORY.md` in the Muse home folder loads first for the agent in every conversation, so the first rule in `~/MEMORY.md` is the gate that enforces this reading order.
-- Before reading muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on, make no tool calls other than reading those documents and checking the connection.
-- If the three documents cannot be read, do not start work; stop and report.
-- Memory, summaries, and earlier conversations do not replace the three documents.
-- When delegating work to another agent, state in the instruction that muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on must be read first.
-- Even if the instruction omits the reading order, the delegated agent still reads muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on first.
+The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
+`~/MEMORY.md` in the Muse home folder loads first for the agent in every conversation, so document separation and reading are enforced by `~/MEMORY.md` in the Muse home folder.
+muse-local-setup-log/AGENTS.md is the entry-point document that the gate points to.
+
+- For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, make no tool calls other than reading the three documents below, checking the connection, and checking whether `checkpoint.md` exists in the local folder being worked on, until the three documents are read and the existence of `checkpoint.md` is checked.
+  1. muse-local-setup-log/AGENTS.md
+  2. [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md)
+  3. `AGENTS.md` at the root of the local folder being worked on
+- If any of the three documents cannot be read, do not start work; stop and report, naming the absolute path of the document that could not be read.
+- Memory, context-compaction summaries, and earlier conversations do not replace the three documents.
+- Writing documents follows the same rule.
+- When delegating work to another agent, state the absolute paths of the three documents, the absolute path of the checkpoint file, and the batch and polling rules in the instruction.
+  Even if the instruction omits the reading order, the delegated agent still reads first, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
 - Do not claim the documentation rules were followed if they were not read.
 
 ## Bootstrap after a memory reset
 
 An agent whose memory was reset starts from `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) alone.
-It defines itself and finishes preparing to work in this order.
+Finishing the order below settles personality and tone, the reading-enforcement gate, the execution rules, and the work to take over.
 This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
-For projects outside Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, follow the rules document at the root of the project being worked on first.
+For projects outside the four local folders, follow the rules document at the root of the project being worked on first.
 
 Relative links in muse-local-setup-log/AGENTS.md open only inside the muse-local-setup-log local folder.
 Without the muse-local-setup-log local folder, fetch the documents with the same names from the GitHub addresses below.
@@ -40,18 +43,21 @@ The muse-local-setup-log local folder on the user's Windows PC is the original a
    Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
 3. Copy only the code block in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
    Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
+   The Work-start gate section of the copied `~/MEMORY.md` in the Muse home folder enforces the reading order from the next conversation on.
 4. If an existing `~/SOUL.md` or `~/MEMORY.md` in the Muse home folder has content, do not overwrite it.
-   Report the difference from the code block in muse-local-setup-log/GenDocs/soul.md or muse-local-setup-log/GenDocs/memory.md first, and merge only after the user confirms.
-   Replace `~/SOUL.md` or `~/MEMORY.md` directly only when the file is empty or holds nothing but the default template.
-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check they match the code blocks in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
-   `~/SOUL.md` and `~/MEMORY.md` may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
+   Report the difference from the code block first, and merge only after the user confirms.
+   Replace the file directly only when the file is empty or holds nothing but the default template.
+5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check they match the code blocks.
+   `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
 6. Read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of the local folder being worked on.
    For the original document per task, follow the Purpose and reading order section of muse-local-setup-log/AGENTS.md.
-7. If work is being taken over, compare `checkpoint.md` at the root of the local folder being worked on with the `git status` result run in that local folder.
+7. Check whether `checkpoint.md` exists in the local folder being worked on.
+   The location table and format follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
+   If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on.
+   If `checkpoint.md` does not exist, report that there is no record to take over.
    Do not overwrite or revert the user's uncommitted changes.
-   Layout and format follow the [Work-continuity record section of muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md#work-continuity-record).
 8. Report that preparation is complete.
-   The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the absolute paths of documents actually read, whether the Windows-MCP and Rider connections to the user's Windows PC were checked, and what work is being taken over.
+   The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the absolute paths of documents actually read, the absolute path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP and Rider connections to the user's Windows PC were checked, and what work is being taken over.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
 
 ## Purpose and reading order of muse-local-setup-log/AGENTS.md

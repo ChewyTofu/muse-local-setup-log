@@ -6,18 +6,95 @@
 
 > Audience: this document is for agents.
 
-This document is for agents.
-It is not a user-facing introduction, and its README link is only a document-list link.
-This document is the top-level work rules for every repository.
-Follow [Rule authority hierarchy in the agent rules](../AGENTS.md#rule-authority-hierarchy) for authority and conflict precedence.
+muse-local-setup-log/GenDocs/work-rules.md is the original for the top-level execution, verification, and reporting rules for the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+Follow the [Rule authority hierarchy section of muse-local-setup-log/AGENTS.md](../AGENTS.md#rule-authority-hierarchy) for authority and conflict precedence.
+The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder, and muse-local-setup-log/GenDocs/work-rules.md is the execution rules read next.
 
-## Polling for status
+## Work-start order
 
-When there is no direct completion signal and a file or build status must be checked repeatedly, do not start with a long wait.
-Increase the interval between checks in this order: 2, 3, 5, 8, 12, 18, 25, 35, 50, and 60 seconds.
-After 60 seconds, repeat the same sequence again from 2 seconds.
+1. Read muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
+2. Check whether `checkpoint.md` exists in the local folder being worked on.
+   If it exists, read and compare it following the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md.
+3. Run `git status` in the local folder being worked on and check for the user's uncommitted changes.
+   Do not overwrite or revert the user's uncommitted changes.
+4. When changing a running server or plugin, first confirm which Windows account, which Rider instance, and which project will be touched.
+5. Do not rewrite a live config file wholesale.
+   Change only the items being changed, preserve everything else as is, and check a backup and the diff before saving.
 
-This avoids making a job that finishes in a few seconds look slow, while reducing the number of checks for a long-running job.
+## Work-continuity checkpoint
+
+Do not keep long-running work state only in the conversation.
+When a turn ends or the context is compacted, a plan that was not written to a file can disappear.
+The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
+
+### Location
+
+| Work | Absolute path of the checkpoint file |
+| --- | --- |
+| Windows-MCP local folder work | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md` |
+| rider-mcp-bridge local folder work | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
+| muse-local-setup-log local folder work | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
+| Unreal-Notes local folder work | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| Goal work | `hidden_files/checkpoint.md` in the goal folder |
+| Other work | `~/workspace/checkpoint.md` in the Muse workspace |
+
+- Never add `checkpoint.md` to git and never commit `checkpoint.md`.
+- Never create a checkpoint under a different name.
+  A different name means the next agent cannot find the checkpoint.
+
+### Format
+
+Use the headings and order below as-is.
+Write `none` instead of leaving an item empty.
+
+```markdown
+# checkpoint.md — <work name>
+
+- Updated at: <YYYY-MM-DD HH:MM KST>
+- Work folder: <absolute path of the work folder>
+- Last commit: <commit hash or none>
+
+## Current state
+
+- <finished steps and the point reached now>
+
+## Next steps
+
+- <what to run next, in order>
+
+## Unverified scope
+
+- <what was not verified and why>
+
+## User's job
+
+- <push, installation, restart, or other work the user must do, or none>
+```
+
+### When to read
+
+- When starting work, first check whether `checkpoint.md` exists in the local folder being worked on.
+  If the local folder being worked on is not decided yet, check all four paths in the location table.
+- If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on and with the actual file state.
+  If `checkpoint.md` and the actual state differ, take the actual files and the `git status` result as the evidence, report the difference, and then correct `checkpoint.md` to the actual state.
+- If `checkpoint.md` does not exist, report that there is no record to take over, and create `checkpoint.md` before starting long work.
+- When delegating work to another agent, state the absolute path of the checkpoint file in the instruction.
+  The delegated agent reads `checkpoint.md` at that path when starting work and updates `checkpoint.md` whenever a step finishes.
+
+### When to update
+
+- Create `checkpoint.md` before starting long work.
+- Whenever a step finishes or the direction changes, update the current state, next steps, unverified scope, user's job, updated-at time, and last commit.
+- Update `checkpoint.md` one last time before ending a turn and before handing work to another agent.
+- Do not put checkpoint content into `~/MEMORY.md` in the Muse home folder.
+  `~/MEMORY.md` in the Muse home folder is the place for long-lived rules, and `checkpoint.md` is the place for the work in progress.
+
+### When to delete
+
+- Delete `checkpoint.md` after the work is finished and the completion report is done.
+- Leaving a finished `checkpoint.md` behind makes the next agent read stale state as current state.
+- Do not delete `checkpoint.md` while the work is unfinished.
+  In the `checkpoint.md` of stopped work, write the reason for stopping and the condition for resuming under Current state.
 
 ## Batched calls
 
@@ -42,6 +119,12 @@ Do not copy detailed usage such as step-result checks, stopping behavior, or lim
 - Do not rewrite a live config wholesale.
 - Change only the items being changed and preserve everything else as is.
 - Check a backup and the diff before saving.
+
+## Polling for status
+
+When there is no direct completion signal and status must be checked repeatedly, increase the interval between checks in this order: 2, 3, 5, 8, 12, 18, 25, 35, 50, and 60 seconds.
+After 60 seconds, repeat the same sequence again from 2 seconds.
+Starting with a long wait makes a job that finishes in a few seconds look slow.
 
 ## Choosing tools and judging efficiency
 

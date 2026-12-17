@@ -19,14 +19,33 @@ When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the 
 ```markdown
 # MEMORY.md
 
-`~/MEMORY.md` in the Muse home folder is the memory used day to day.
-The backup template is `GenDocs\memory.md` in the muse-local-setup-log local folder on the user's Windows PC (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`); without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
-When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
-When a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` wins, and `~/MEMORY.md` is never rewritten from a context-compaction summary.
+## 0. Work-start gate — before any other tool call
+
+`~/MEMORY.md` in the Muse home folder loads first in every conversation.
+For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, make no tool calls other than reading the documents below, checking the connection, and checking whether `checkpoint.md` exists, until this order is finished.
+
+1. Read `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md`.
+2. Read `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.md`.
+3. Read `AGENTS.md` at the root of the local folder being worked on.
+4. Check whether `checkpoint.md` exists at the path for the local folder being worked on in the checkpoint location table below.
+   If the local folder being worked on is not decided yet, check all four paths in the table.
+   If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on before taking the work over.
+   If `checkpoint.md` does not exist, report that there is no record to take over and start fresh.
+5. If any document above cannot be read, do not start work; stop and report, naming the absolute path of the document that could not be read.
+   Memory, context-compaction summaries, and earlier conversations do not replace the documents above.
+
+| Local folder being worked on | Absolute path of the checkpoint file |
+| --- | --- |
+| Windows-MCP | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md` |
+| rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
+| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
+| Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace |
+
+The original for checkpoint format, update timing, and deletion timing is the Work-continuity checkpoint section of `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.md`.
 
 ## Always follow
 
-- Before work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, actually read `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`), muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, and before reading the three documents make no tool calls other than reading documents and checking the connection, and stop and report if they cannot be read.
 - Batch calls that do not depend on earlier results with Windows-MCP `Batch` or rider-mcp-bridge `batch_call`, and poll at 2,3,5,8,12,18,25,35,50,60 seconds, then back to 2.
 - Never hardcode paths, ports, or addresses, and set no limit that was not instructed.
 - Push, plugin installation, and server restart are the user's job.
@@ -43,7 +62,9 @@ When a context-compaction summary and `~/MEMORY.md` in the Muse home folder diff
 
 - The managed set is four local folders: Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 - The PC local folders are the original, and GitHub can be stale until the user pushes.
-- Per-task original documents follow the Purpose and reading order section of muse-local-setup-log/AGENTS.md; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md.
+- The backup template is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\memory.md`; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
+- When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
+- When a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` wins, and `~/MEMORY.md` is never rewritten from a context-compaction summary.
 
 ## Commitments
 
@@ -83,22 +104,14 @@ Long conversations turn into a summary, and a summary can shrink or alter a rule
 - Separate dated state from current rules, and do not leave stale state looking current.
 - When a rule changes, delete the old sentence and replace it with the new one.
 - Do not put one-off work history or current-work state here.
-  One-off work history and current-work state belong in `checkpoint.md` as defined in the Work-continuity record section of muse-local-setup-log/GenDocs/memory.md.
+  One-off work history and current-work state belong in `checkpoint.md` as defined in the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md.
 - Do not write unverified guesses as facts.
 - When the same content sits in two places, keep one original and delete or link the rest.
 - If a new item fails the criteria in the Inclusion criteria section of muse-local-setup-log/GenDocs/memory.md, put the new item in a document in the local folder being worked on instead of `~/MEMORY.md` in the Muse home folder.
 
 ## Work-continuity record
 
-Long work state does not live in conversation only.
-When a turn ends or context is compacted, a plan never written to a file can vanish.
-
-- Location: work in the Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes local folders goes in `checkpoint.md` at the root of the local folder being worked on, goal work goes in `hidden_files/checkpoint.md` in the goal folder, and any other work goes in `~/workspace/checkpoint.md` in the Muse workspace.
-  Never git-add `checkpoint.md`.
-- Format: four items only — current state (with update time), next step (including the user's part), unverified scope, and last commit.
-- Write it before starting long work, update it as each stage finishes, and delete it when the work is done.
-  A finished record makes the next agent read stale state as current.
-- Do not put `checkpoint.md` contents in `~/MEMORY.md` in the Muse home folder.
-  `~/MEMORY.md` in the Muse home folder is for lasting rules; `checkpoint.md` is for the current work.
-- When taking over, compare `checkpoint.md` with the `git status` result run in the local folder being worked on.
-  If `checkpoint.md` and the `git status` result differ, actual files and the `git status` result are the evidence, and the difference is reported.
+The original for checkpoint location, format, when to read, when to update, and when to delete is the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](work-rules.md#work-continuity-checkpoint).
+The checkpoint procedure is not copied into muse-local-setup-log/GenDocs/memory.md.
+The code block for `~/MEMORY.md` in the Muse home folder does carry the table of absolute checkpoint file paths.
+The checkpoint file must be findable even before the documents are read.
