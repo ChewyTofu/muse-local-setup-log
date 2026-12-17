@@ -20,6 +20,8 @@ The documents split into three kinds.
 - Documents in the muse-local-setup-log local folder hold the originals for procedures and explanation.
   The agent reads them before work.
 
+When the agent name has not been decided yet, that state is written as it is on the name line of `~/SOUL.md` in the Muse home folder.
+When a name is decided, only that line changes to the decided name.
 Personality and rules are separate because changing tone and changing work rules are different jobs.
 Mixed in one file, editing tone would shake the rules and editing rules would shake the tone.
 

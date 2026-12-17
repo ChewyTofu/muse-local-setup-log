@@ -77,19 +77,25 @@ Do not re-read in B-1 what was already read in A-1; reuse it.
 Read the remaining sections when doing the work they cover.
 Do not read everything at once.
 To find a section, search for its heading line and read only that section.
+Search heading lines with the Windows-MCP `PowerShell` tool in the form `Select-String -Path "<verified document absolute path>" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }`, receiving only headings and line numbers.
 Use the file-reading tool's line-range arguments (`offset` and `limit`) to read only that section's range; when the range is unknown, read from the heading's line number to just before the next heading.
+Headings inside a code block are not section boundaries.
+For example, the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md is read through the headings inside its format code block, up to just before the next real section, Batched calls.
 
 The first-access order is stage A, and the preparation order after it is stage B.
 
 A-1. First list the tools (`tools/list`) through the Windows-MCP connection.
    The agent-side connection is named `custom.windows-mcp`, called through the helper `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py` in the VM home folder.
    The first call is the single command `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`.
+   When the tool list was already listed in the same conversation, do not list it again; reuse that result.
    When it responds, check with one read-only call whether `AGENTS.md` at the muse-local-setup-log root can be read.
 Take the actual absolute path for the call from the current-PC verified values in the repository location table; when it is not there, confirm the actual root location first.
    Individual tool calls write the arguments into a JSON file and send them with `call-tool --name <tool name> --arguments-file <JSON file path>`; follow the listed tool descriptions and schemas for arguments and do not guess them.
    A file-reading example follows.
-   Write `{"mode": "read", "path": "<verified muse-local-setup-log root absolute path>\\AGENTS.md", "offset": 1, "limit": 200}` into a JSON file and call `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <path to the JSON file above>`.
+   Write `{"mode": "read", "path": "<verified muse-local-setup-log root absolute path>\\AGENTS.md", "offset": 1, "limit": <the starting line number of the Purpose and reading order section minus 1>}` into a JSON file and call `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <path to the JSON file above>`.
    `offset` is the first line to read and `limit` is how many lines to read; narrow the range with these values when reading only the minimum-reading-path sections.
+   Do not fix a line count in the document.
+   When the document changes, set the range from line numbers confirmed again by heading search.
    The auth key value is not written in documents; the registered connection attaches the key.
    When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and proceed only as far as copying from the GitHub fallback.
 A-2. When the local folder can be read, use the local folder as the original.
@@ -208,9 +214,13 @@ B-9. User information lives in `~/USER.md` in the Muse home folder.
    Write only verified facts.
    This user speaks Korean and the time zone is Asia/Seoul; add other information only when the user says it.
    An empty name, form of address, agent name, or character is not a gap; it is a state that has not been decided yet.
-   Ask once in the preparation-complete report, work with them left empty when there is no answer, and do not ask again in the next conversation.
+   Before asking, first check whether `~/USER.md` in the Muse home folder already records that the question was asked; when the record exists, do not ask again.
+   When there is no record, ask once in the preparation-complete report, work with them left empty when there is no answer, and do not ask again in the next conversation.
    Record the date asked in the notes section of `~/USER.md` in the Muse home folder in the form `- Name/address question: asked on <YYYY-MM-DD>, no answer`, so the next agent does not ask again.
-   When the user decides, write it into the name and form-of-address entries in `~/USER.md` and as one line `- Name: <decided name>` under the first section of `~/SOUL.md` in the Muse home folder at that time.
+   When there is no notes section, leave the existing structure unchanged and create a notes section at the end of the file, recording it there.
+   When the user decides, write it into the name and form-of-address entries in `~/USER.md` at that time; when those entries do not exist, write `- Name: <decided name>` and `- Form of address: <decided form of address>` in the notes section.
+   Write the agent name by replacing the `- Name: not decided yet` line in `~/SOUL.md` in the Muse home folder with `- Name: <decided name>`.
+   Add character and emoji one line each under that name line only when the user decides them.
 
 ## Purpose and reading order of muse-local-setup-log/AGENTS.md
 

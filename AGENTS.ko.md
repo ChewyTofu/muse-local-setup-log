@@ -77,19 +77,25 @@ A-1에서 읽은 범위는 B-1에서 다시 읽지 않고 재사용합니다.
 나머지 절은 해당 작업을 할 때 읽습니다.
 전체를 한 번에 읽지 않습니다.
 절을 찾을 때는 제목 줄을 검색해 그 절만 읽습니다.
+제목 줄 검색은 Windows-MCP `PowerShell` 도구로 `Select-String -Path "<확인한 문서 절대 경로>" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }` 형태를 실행해 제목과 줄 번호만 받습니다.
 파일 읽기 도구의 줄 범위 인자(`offset`과 `limit`)로 해당 절 범위만 읽고, 줄 범위를 모르면 제목 검색 결과의 줄 번호부터 다음 제목 전까지 읽습니다.
+코드 블록 안의 제목은 절 경계로 보지 않습니다.
+예를 들어 muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절은 형식 코드 블록 안 제목까지 포함해 다음 실제 절인 묶음 호출 절 전까지 읽습니다.
 
 첫 접근 순서는 A 단계, 이어지는 준비 순서는 B 단계로 구분합니다.
 
 A-1. 먼저 Windows-MCP 연결로 도구 목록(`tools/list`)을 조회합니다.
    에이전트 쪽 연결 이름은 `custom.windows-mcp`이며, VM 홈 폴더의 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`로 호출합니다.
    첫 호출은 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools` 하나입니다.
+   같은 대화에서 이미 도구 목록을 조회했으면 다시 조회하지 않고 그 결과를 재사용합니다.
    응답이 오면 읽기 전용 호출 하나로 muse-local-setup-log 루트의 `AGENTS.ko.md`가 읽히는지 확인합니다.
    호출에 넣는 실제 절대 경로는 저장소 위치 표의 현재 PC 확인 값에서 가져오고, 없으면 실제 루트 위치를 먼저 확인합니다.
    개별 도구 호출은 인자를 JSON 파일에 적어 `call-tool --name <도구 이름> --arguments-file <JSON 파일 경로>`로 보내며, 도구 인자는 조회한 도구 설명과 스키마를 따르고 추측하지 않습니다.
    파일 읽기 예시는 다음과 같습니다.
-   JSON 파일에 `{"mode": "read", "path": "<확인한 muse-local-setup-log 루트 절대 경로>\\AGENTS.ko.md", "offset": 1, "limit": 200}`을 적고, `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <위 JSON을 적은 파일 경로>`로 호출합니다.
+   JSON 파일에 `{"mode": "read", "path": "<확인한 muse-local-setup-log 루트 절대 경로>\\AGENTS.ko.md", "offset": 1, "limit": <목적과 읽는 순서 절 시작 줄 번호에서 1을 뺀 값>}`을 적고, `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <위 JSON을 적은 파일 경로>`로 호출합니다.
    `offset`은 읽기 시작 줄, `limit`은 읽을 줄 수이며, 최소 읽기 경로의 절만 읽을 때 이 값으로 범위를 좁힙니다.
+   줄 수를 문서에 고정해 적지 않습니다.
+   문서가 바뀌면 제목 검색으로 다시 확인한 줄 번호로 범위를 정합니다.
    인증 키 값은 문서에 적지 않으며, 등록된 연결이 키를 붙입니다.
    도우미 파일이나 등록된 연결이 없으면 연결을 임의로 만들지 말고, 없는 전제 조건을 보고한 뒤 GitHub 폴백으로 복사까지만 진행합니다.
 A-2. 로컬 폴더가 읽히면 로컬 폴더를 원본으로 씁니다.
@@ -208,9 +214,13 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    확인된 사실만 적습니다.
    이 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 그 밖의 정보는 사용자가 말할 때만 추가합니다.
    이름, 호칭, 에이전트 이름과 캐릭터가 비어 있는 것은 누락이 아니라 아직 정해지지 않은 상태입니다.
-   준비 완료 보고에서 한 번만 묻고, 답이 없으면 비워 둔 채로 작업하며, 다음 대화에서 다시 묻지 않습니다.
+   묻기 전에 Muse 홈 폴더의 `~/USER.md`에 이미 물었다는 기록이 있는지 먼저 확인하고, 기록이 있으면 다시 묻지 않습니다.
+   기록이 없으면 준비 완료 보고에서 한 번만 묻고, 답이 없으면 비워 둔 채로 작업하며, 다음 대화에서 다시 묻지 않습니다.
    물은 날짜는 Muse 홈 폴더의 `~/USER.md` 메모 절에 `- 이름·호칭 질문: <YYYY-MM-DD>에 물었고 답 없음` 형식으로 적어 다음 에이전트가 다시 묻지 않게 합니다.
-   사용자가 정하면 그때 `~/USER.md`의 이름·호칭 항목과 Muse 홈 폴더의 `~/SOUL.md` 첫 절 아래 `- 이름: <정해진 이름>` 한 줄로 적습니다.
+   메모 절이 없으면 기존 구조를 바꾸지 않고 파일 끝에 메모 절을 만들어 그 아래에 적습니다.
+   사용자가 정하면 그때 `~/USER.md`의 이름·호칭 항목에 적고, 항목이 없으면 메모 절에 `- 이름: <정해진 이름>`과 `- 부를 이름: <정해진 호칭>`으로 적습니다.
+   에이전트 이름은 Muse 홈 폴더의 `~/SOUL.md`의 `- 이름: 아직 정해지지 않음` 줄을 `- 이름: <정해진 이름>`으로 바꿔 적습니다.
+   캐릭터와 이모지는 사용자가 정할 때만 그 이름 줄 아래에 한 줄씩 추가합니다.
 
 ## muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서
 
