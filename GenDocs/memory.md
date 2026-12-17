@@ -6,24 +6,23 @@
 
 > Audience: this document is for agents.
 
-This document is where an agent whose memory was reset finishes preparing to work.
-Copy only the code block below into `MEMORY.md` in the Muse home as-is.
+An agent whose memory was reset copies only the code block below into `MEMORY.md` in the Muse home.
 Do not copy this whole document.
 Personality and tone belong to the [SOUL.md template](soul.md).
-Procedure and judgment originals live in documents inside the PC local folder `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; this place keeps only what must load into every conversation.
+
+The home `MEMORY.md` is the file used day to day.
+This document is the template copied at reset and a backup.
+When a rule changes, edit the home file and reflect the same change in this template.
 
 ## Template to copy
 
 ```markdown
 # MEMORY.md
 
-The original is the `GenDocs\memory.md` document inside the PC local folder `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`.
-Here, repository means that local folder, not GitHub.
-Without a local copy, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
-This `MEMORY.md` in the home is a copy of that original document.
-To change a rule, fix the original in that local folder and commit it in that folder first, then copy the changed content into this file again.
-When a context-compaction summary and this file differ, the original file wins.
-Never rewrite this file from a summary.
+This file is the memory used day to day.
+The backup template is `GenDocs\memory.md` in the PC local folder `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; without a local copy, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
+When a rule changes, edit this file and reflect the same change in the backup template.
+When a context-compaction summary and this file differ, this file wins, and this file is never rewritten from a summary.
 
 ## Always follow
 
@@ -51,9 +50,9 @@ Never rewrite this file from a summary.
 - (One line per open commitment; delete when done.)
 ```
 
-## What goes in and what stays out
+## Inclusion criteria
 
-`MEMORY.md` loads into every conversation automatically, so every item repeats its token cost every time.
+`MEMORY.md` loads into every conversation, so every item repeats its token cost.
 An item goes in only when at least one of these holds.
 
 - A rule that must hold even before the local folder documents are read
@@ -63,57 +62,41 @@ An item goes in only when at least one of these holds.
 
 Rules needed only for a specific task, and already present in a document read before that task, stay out.
 For example, Korean-original with English synchronization and explicit add in document commits live in the common documentation rules and the Git section, capture and GUI judgment lives in the work rules, and Rider Problems interpretation lives in the troubleshooting document.
-The reading-order rule alone reaches all of these, so they were removed from the template.
-Per-task links are the same.
-The setup-log AGENTS alone carries the reading order and links to topic documents, so only its entry address stays instead of a copied link table.
+Per-task links are reached through the setup-log AGENTS reading order alone, so only its entry address stays instead of a copied link table.
 
-## When compaction damages it
+## Context compaction
 
-Long conversations turn into a compaction summary.
-A summary can shrink or alter a rule's numbers and conditions, so never judge a rule from the summary alone.
-Damage is prevented and recovered as follows.
+Long conversations turn into a summary, and a summary can shrink or alter a rule's numbers and conditions.
 
-- The original is the template in this document, and `MEMORY.md` in the Muse home is a copy.
-- The template header states where the original lives, so the recovery path survives even if the copy is damaged.
-- To change a rule, fix the original document inside the PC local folder `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log` and commit it in that folder first, then copy the changed content into the home copy again.
-  Here, repository means that local folder, not GitHub, and the commit records the document change in that folder; it does not commit the home `MEMORY.md` itself.
-  Editing only the copy vanishes at the next copy and drifts from the original meanwhile.
-- When a summary and the copy differ, re-read the original file and compare.
-  On a difference, replace the copy wholesale from the original and report the difference.
+- Never judge a rule from the summary alone.
+- When a summary and the home `MEMORY.md` differ, the home file wins.
+- If the home file itself is damaged, compare it with the backup template, restore it, and report the difference.
 - Each rule is one sentence.
   Splitting a condition onto the next line lets compaction drop the condition alone.
-- Keeping the template short is itself a safeguard.
-  Fewer items leave less room for a summary to drop or mix them.
+- Keeping it short is itself a safeguard.
 
 ## Writing rules
 
 - Put only rules and facts that fit in one sentence.
-- Separate dated state records from current rules.
-  Do not leave stale state looking current.
+- Separate dated state from current rules, and do not leave stale state looking current.
 - When a rule changes, delete the old sentence and replace it with the new one.
-  Do not keep both.
-- Do not put one-off work history or transient state here.
-  The work-continuity record below carries that.
+- Do not put one-off work history or current-work state here.
+  The checkpoint below carries that.
 - Do not write unverified guesses as facts.
 - When the same content sits in two places, keep one original and delete or link the rest.
-- Before adding an item, check it against the inclusion criteria above.
-  If it does not qualify, put it in a document inside the PC local folder `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log` instead.
+- If a new item fails the criteria above, put it in a local folder document instead.
 
 ## Work-continuity record
 
 Long work state does not live in conversation only.
-When a turn ends or context is compacted, a plan that was never written to a file can vanish.
-So work state stays in a checkpoint file.
+When a turn ends or context is compacted, a plan never written to a file can vanish.
 
-- Put it where the work belongs.
-  Local-folder work goes in `checkpoint.md` at that folder's root, goal work in the goal's hidden-files folder, anything else in a workspace checkpoint file.
-  Never git-add the checkpoint file.
-- Use four items only.
-  Current state (with update time), next step (including the user's part), unverified scope, and last commit.
-- Write it before starting long work, and update it as each stage finishes.
-- Delete it when the work is done.
-  A finished work record makes the next agent read stale state as current.
+- Location: local-folder work goes in `checkpoint.md` at that folder's root, goal work in the goal's hidden-files folder, anything else in a workspace checkpoint file.
+  Never git-add the checkpoint.
+- Format: four items only — current state (with update time), next step (including the user's part), unverified scope, and last commit.
+- Write it before starting long work, update it as each stage finishes, and delete it when the work is done.
+  A finished record makes the next agent read stale state as current.
 - Do not put checkpoints in `MEMORY.md`.
-  `MEMORY.md` is for lasting rules; a checkpoint is for the current work.
-- An agent taking over compares the checkpoint with git state first.
+  Memory is for lasting rules; a checkpoint is for the current work.
+- When taking over, compare the checkpoint with git state.
   If they differ, actual files and git state are the evidence, and the difference is reported.
