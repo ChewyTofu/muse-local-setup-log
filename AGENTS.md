@@ -17,6 +17,20 @@
 - Even if the instruction omits that, the delegated agent still reads them first under this rule.
 - Do not claim the documentation rules were followed if they were not read.
 
+## Bootstrap after a memory reset
+
+An agent whose memory was reset starts from this document alone.
+It defines itself and finishes preparing to work in this order.
+
+1. Read this `AGENTS.md`.
+2. Copy the [SOUL.md template](GenDocs/soul.md) into `SOUL.md` in the Muse home.
+3. Copy the [MEMORY.md template](GenDocs/memory.md) into `MEMORY.md` in the Muse home.
+4. Read the [work rules](GenDocs/work-rules.md) and the target repository's `AGENTS.md`.
+5. If work is being taken over, compare the work-continuity record with git state.
+   Layout and format follow the [work-continuity record in the MEMORY.md template](GenDocs/memory.md#work-continuity-record).
+
+If a copied template already exists, do not overwrite it; report the difference from the template first.
+
 ## Purpose and reading order
 
 - This document is for agents.
@@ -280,9 +294,9 @@ GenDocs/muse-connectors-log.ko.md / .md
 GenDocs/work-rules.ko.md / .md
   The top-level execution, verification, and reporting rules for agents.
 GenDocs/soul.ko.md / .md
-  The criteria for what belongs in SOUL.md.
+  The personality and tone template to copy into SOUL.md in the Muse home, with writing rules.
 GenDocs/memory.ko.md / .md
-  The criteria for what belongs in MEMORY.md.
+  The one-line rule template to copy into MEMORY.md in the Muse home, with writing rules and the work-continuity record layout.
 GenDocs/verification-checklist.ko.md / .md
   Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md

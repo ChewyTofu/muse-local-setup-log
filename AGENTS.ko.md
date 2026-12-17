@@ -17,6 +17,20 @@
 - 지시문에 그 말이 없어도 맡은 에이전트는 이 규칙대로 먼저 읽습니다.
 - 읽지 않은 상태에서는 문서 규칙을 지켰다고 말하지 않습니다.
 
+## 기억 초기화 뒤 부트스트랩
+
+기억이 초기화된 에이전트는 이 문서 하나로 시작합니다.
+다음 순서로 자신을 정의하고 작업 준비를 마칩니다.
+
+1. 이 `AGENTS.ko.md`를 읽습니다.
+2. [SOUL.md 템플릿](GenDocs/soul.ko.md)을 Muse 홈의 `SOUL.md`에 복사합니다.
+3. [MEMORY.md 템플릿](GenDocs/memory.ko.md)을 Muse 홈의 `MEMORY.md`에 복사합니다.
+4. [작업 규칙](GenDocs/work-rules.ko.md)과 작업할 저장소의 `AGENTS.ko.md`를 읽습니다.
+5. 이어받을 작업이 있으면 작업 연속성 기록과 git 상태를 대조합니다.
+   구성과 형식은 [MEMORY.md 템플릿의 작업 연속성 기록](GenDocs/memory.ko.md#작업-연속성-기록)을 따릅니다.
+
+복사한 템플릿이 이미 있으면 덮어쓰지 않고, 현재 내용과 템플릿의 차이를 먼저 보고합니다.
+
 ## 이 문서의 목적과 읽는 순서
 
 - 이 문서는 에이전트용입니다.
@@ -277,9 +291,9 @@ GenDocs/muse-connectors-log.ko.md / .md
 GenDocs/work-rules.ko.md / .md
   에이전트용 최상위 실행·검증·보고 규칙입니다.
 GenDocs/soul.ko.md / .md
-  SOUL.md에 무엇을 넣는지의 판단 기준입니다.
+  Muse 홈 SOUL.md에 복사할 성격·말투 템플릿과 작성 규칙입니다.
 GenDocs/memory.ko.md / .md
-  MEMORY.md에 무엇을 넣는지의 판단 기준입니다.
+  Muse 홈 MEMORY.md에 복사할 한 줄 규칙 템플릿, 작성 규칙, 작업 연속성 기록 구성입니다.
 GenDocs/verification-checklist.ko.md / .md
   커밋 전에 확인할 항목만 둡니다.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
