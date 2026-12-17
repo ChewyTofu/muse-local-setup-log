@@ -167,9 +167,11 @@ Do not quietly shrink the checked scope because of a connection failure, and do 
 
 ### When to keep a Terminal session open
 
-When commands will run two or more times in the same working folder, open a Windows-MCP `Terminal` session and keep it until the work ends.
+In effect, once the server starts, the agent starts a Windows-MCP `Terminal` session and begins work there.
+This is the default behavior, so the user does not have to say it each time.
+When running the first PC command after the server has newly started, check `list` for an already open session and open one if there is none.
 A session keeps the current folder and environment variables, so folder changes and environment setup are not repeated for every command.
-Open a session by default in these cases.
+Open a session by default in these cases as well.
 
 - Commands continue in the same local folder, such as `git status`, edits, tests, `git diff`, and a commit
 - Output from a long-running command, such as a build or a test run, must be read while it runs
@@ -178,8 +180,9 @@ Open a session by default in these cases.
 - A failed command may be fixed and rerun in the same folder and environment
 
 Name the session after the work, and before opening a new one, check `list` for an existing session for the same work and reuse it.
-Close the session when the work ends.
-A session left open leaves the next agent unable to tell which session belongs to which work.
+Do not close a session unless there is a reason to close it; reuse it instead.
+Do not close it merely because the work ended.
+Close it only when the session is broken, a different folder or environment is needed, or the user says to close it.
 
 Once a session is confirmed open, later work reuses that session.
 That saves the cost of connecting and preparing again, and the current folder (cwd) and environment stay as they are.
@@ -192,7 +195,7 @@ Use a one-shot Windows-MCP `PowerShell` call in these cases.
 - PowerShell syntax itself is required
 
 If one-shot calls keep repeating the same folder change and the same environment setup, switch to a `Terminal` session at that point.
-Conversely, if a session was opened but one command finished the job, close it and use one-shot calls from then on.
+Even if one command finished the job, leave the session open and reuse it for later work.
 
 When a problem occurs in a session, do not look for the cause only inside the session.
 Run the same command or a status check through the original one-shot `PowerShell` call, and separate whether the problem comes from the session state or from the command itself.
