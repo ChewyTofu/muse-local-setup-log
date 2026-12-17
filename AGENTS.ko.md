@@ -22,6 +22,9 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 - 작업을 다른 에이전트에게 맡길 때는 지시문에 세 문서의 절대 경로, 체크포인트 파일 절대 경로, 배치와 폴링 규칙을 명시합니다.
   지시문에 읽기 순서가 없어도 맡은 에이전트는 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절대로 먼저 읽습니다.
 - 읽지 않은 상태에서는 문서 규칙을 지켰다고 말하지 않습니다.
+- 작업을 시작할 때 Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 실제로 있는지 확인합니다.
+  관문 절이 없으면 충돌이 아니라 누락으로 보고, 기존 내용을 지우지 않은 채 muse-local-setup-log/GenDocs/memory.ko.md 코드 블록의 관문 절을 Muse 홈 폴더의 `~/MEMORY.md` 맨 앞에 넣고 그 사실을 보고합니다.
+  Muse 홈 폴더의 `~/MEMORY.md`를 고칠 수 없으면 그 사실을 보고하고, 현재 대화에서는 관문 순서를 직접 따라 읽습니다.
 
 ## 기억 초기화 뒤 부트스트랩
 
@@ -50,8 +53,12 @@ Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로
    GitHub 폴백은 열지 않습니다.
 3. 도구 목록 조회가 실패하거나 로컬 폴더가 읽히지 않으면, 아래 GitHub 주소에서 같은 이름의 문서를 읽어 성격·말투와 읽기 관문 복사까지만 진행합니다.
    이 경우 `checkpoint.md` 확인과 `git status` 대조를 할 수 없으므로 이어받을 작업이 없다고 단정하지 않고, 연결 실패 사실과 읽은 GitHub 문서를 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
+   GitHub 폴백은 사용자가 push하지 않은 로컬 커밋만큼 낡을 수 있고, GitHub만 봐서는 몇 커밋 뒤인지 알 수 없습니다.
+   GitHub에서 복사한 내용은 임시본으로 취급하고, 현재 규칙이라고 단정하지 않습니다.
+   읽은 날짜와 GitHub에서 확인한 커밋이 보이면 함께 보고합니다.
+   폴백을 최신으로 만드는 방법은 사용자가 push하는 것뿐이며, 에이전트가 대신 push하지 않습니다.
 4. 연결이 복구되면 로컬 폴더 문서로 다시 대조합니다.
-   GitHub에서 복사한 내용이 로컬 폴더와 다르면 로컬 폴더를 우선하고 차이를 보고합니다.
+   GitHub에서 복사한 내용이 로컬 폴더와 다르면 로컬 폴더를 우선하고, 다른 부분을 로컬 폴더 기준으로 다시 복사한 뒤 차이를 보고합니다.
 
 읽을 양은 단계로 나눕니다.
 부트스트랩에서는 이 절과 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`만 먼저 읽습니다.
@@ -74,7 +81,8 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 
 로컬 폴더가 없으면 `checkpoint.md` 존재 확인과 `git status` 대조를 할 수 없으므로, 이어받을 작업이 없다고 단정하지 않고 그 사실을 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
 
-1. muse-local-setup-log/AGENTS.ko.md를 끝까지 읽습니다.
+1. muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙 절과 이 부트스트랩 절을 먼저 읽습니다.
+   나머지 절은 최소 읽기 경로대로 해당 작업을 할 때 읽고, 전체를 한 번에 읽지 않습니다.
 2. 복사하기 전에 기존 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 먼저 읽고 아래 합치기 기준으로 판단합니다.
    파일이 없거나 비어 있거나 제목과 기본 템플릿 문장만 있으면 사용자 내용이 없는 것으로 보고 그대로 교체합니다.
    사용자가 정한 이름, 말투, 규칙, 약속처럼 템플릿에 없는 내용이 있으면 그 내용을 지우지 않습니다.
@@ -84,6 +92,8 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
    사용자 내용의 예: 사용자가 정한 이름과 호칭은 템플릿에 없어도 지우지 않고 남깁니다.
    같은 뜻인지 확신할 수 없으면 같은 뜻으로 보지 않고 충돌로 취급해 사용자 확인을 받습니다.
    확인 전에는 기존 파일을 덮어쓰지 않습니다.
+   다만 Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 없는 것은 충돌이 아니라 누락입니다.
+   기존 내용을 지우지 않고 관문 절을 맨 앞에 넣습니다.
 3. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
    muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
 4. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
@@ -106,6 +116,7 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
    Rider 연결 확인은 상태 파일(`C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge-<instance>.txt`, 2026-12-17 확인 기준 폴더) 찾기, `account=`와 `pid=`와 `port=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
    세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.
+   상태 파일이 없으면 Rider가 실행 중이 아니거나 플러그인이 실리지 않은 것으로 보고, 중계 포트를 추측하지 않습니다.
 9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    `~/USER.md`가 비어 있으면 이름, 부를 이름, 시간대를 추측해 채우지 않습니다.
    확인된 사실만 적습니다.

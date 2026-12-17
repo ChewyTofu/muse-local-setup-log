@@ -13,6 +13,7 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 ## 작업 시작 순서
 
 1. Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절대로 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
+   Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 없으면 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙대로 관문 절을 먼저 넣고 보고합니다.
 2. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
    있으면 muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절대로 읽고 대조합니다.
 3. 작업할 로컬 폴더에서 `git status`를 실행해 사용자의 미커밋 변경이 있는지 확인합니다.

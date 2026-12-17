@@ -22,6 +22,9 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
 - When delegating work to another agent, state the absolute paths of the three documents, the absolute path of the checkpoint file, and the batch and polling rules in the instruction.
   Even if the instruction omits the reading order, the delegated agent still reads first, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
 - Do not claim the documentation rules were followed if they were not read.
+- When starting work, check that `~/MEMORY.md` in the Muse home folder actually contains the Work-start gate section.
+  If the gate section is missing, treat it as an omission rather than a conflict, insert the gate section from the code block in muse-local-setup-log/GenDocs/memory.md at the top of `~/MEMORY.md` in the Muse home folder without deleting existing content, and report that.
+  If `~/MEMORY.md` in the Muse home folder cannot be edited, report that and follow the gate order directly in the current conversation.
 
 ## Bootstrap after a memory reset
 
@@ -50,8 +53,12 @@ The first-access order is fixed as follows.
    Do not open the GitHub fallback.
 3. When the tool listing fails or the local folder cannot be read, read the documents with the same names from the GitHub addresses below and proceed only as far as copying personality, tone, and the reading gate.
    In that case `checkpoint.md` checking and `git status` comparison are impossible, so do not claim there is no work to take over; report the connection failure and the GitHub documents read, and do not start work on the user's Windows PC.
+   The GitHub fallback can be stale by as many local commits as the user has not pushed, and GitHub alone does not show how many commits behind it is.
+   Treat what was copied from GitHub as provisional and do not state it as the current rules.
+   Report the date read and, when visible, the GitHub commit checked.
+   Only the user pushing makes the fallback current; the agent does not push in the user's place.
 4. When the connection recovers, compare again against the local folder documents.
-   When what was copied from GitHub differs from the local folder, prefer the local folder and report the difference.
+   When what was copied from GitHub differs from the local folder, prefer the local folder, copy the differing parts again from the local folder, and report the difference.
 
 Reading is staged to limit the amount read.
 During bootstrap, first read only this section and the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on.
@@ -74,7 +81,8 @@ The muse-local-setup-log local folder on the user's Windows PC is the original a
 
 Without the local folders, checking whether `checkpoint.md` exists and comparing it with `git status` is impossible, so do not claim there is no work to take over; report that fact and do not start work on the user's Windows PC.
 
-1. Read muse-local-setup-log/AGENTS.md to the end.
+1. First read the Mandatory rule before starting work section and this bootstrap section of muse-local-setup-log/AGENTS.md.
+   Read the remaining sections when doing the work they cover, following the minimum reading path, and do not read everything at once.
 2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder and judge them by the merge criteria below.
    If a file is missing, empty, or holds only a title and default template sentences, treat it as having no user content and replace it directly.
    If it holds content that is not in the template, such as a name, tone, rule, or commitment the user set, do not delete that content.
@@ -84,6 +92,8 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
    User-content example: a name and form of address the user set stay even when they are not in the template.
    When it cannot be established with confidence that the meaning is the same, treat it as a conflict and get the user's confirmation.
    Do not overwrite an existing file before that confirmation.
+   A missing Work-start gate section in `~/MEMORY.md` in the Muse home folder is an omission, not a conflict.
+   Insert the gate section at the top without deleting existing content.
 3. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
    Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
 4. Copy only the code block in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
@@ -106,6 +116,7 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
    Checking the Rider connection means finding the state file (`C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge-<instance>.txt`, folder as verified on 2026-12-17), reading `account=`, `pid=`, and `port=`, then sending MCP `initialize` and a tool listing to that relay port.
    The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).
+   If there is no state file, report that Rider is not running or the plugin is not loaded, and do not guess the relay port.
 9. User information lives in `~/USER.md` in the Muse home folder.
    If `~/USER.md` is empty, do not guess a name, a form of address, or a time zone to fill it in.
    Write only verified facts.
