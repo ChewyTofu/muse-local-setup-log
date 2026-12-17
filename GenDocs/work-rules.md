@@ -197,18 +197,15 @@ Conversely, if a session was opened but one command finished the job, close it a
 When a problem occurs in a session, do not look for the cause only inside the session.
 Run the same command or a status check through the original one-shot `PowerShell` call, and separate whether the problem comes from the session state or from the command itself.
 
-Decide whether to show a window by these criteria.
+When opening a session, open it with `visible=true` and `window_mode="interactive"` by default.
+That lets the user type into the same shell midway.
+This is an agent usage rule, not a change to the tool code's own defaults.
+If the server needs a restart, tell the user; the user restarts it.
 
-- No window is the default.
-  When only the agent runs commands and receives results as text, no window is needed.
-- `visible=true` with `window_mode="mirror"` is for when the user must watch commands, output, and errors.
-  A mirror window only displays; the user cannot type into it.
-  A mirror window is only a display, not the session itself.
+- Use `window_mode="mirror"` only when display alone is enough.
+  A mirror window is only a display, not the session itself, and the user cannot type into it.
   Whether a window is visible and whether a session is open are checked separately.
-- `visible=true` with `window_mode="interactive"` is for when the user must type commands into the same shell.
-  A real shell window opens, and agent commands and user input run in the same shell.
-- If the user did not ask for a window and does not need to watch, do not open one.
-  A window taking screen space interferes with the user's work by itself.
+- Open without a window only when the user says so.
 
 ### How much to read
 
