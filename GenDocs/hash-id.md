@@ -43,7 +43,7 @@ hash-registry/
 
 - `config.json` is editable configuration mapping repository names to actual root paths.
   Paths are not baked into code; they come from this file.
-  When a folder moves, only this file changes.
+  When a folder moves, update the repository location table in muse-local-setup-log/AGENTS.md and this file together.
 - The registry `define` table maps a hash to a string.
   Repeated long names are referenced by hash instead of copied as strings.
 - The registry `section` table maps a hash to repository, document, line, line count, and character count.

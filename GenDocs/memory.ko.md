@@ -21,12 +21,13 @@ Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 가장 먼저 실린다.
 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는 아래 순서를 끝내기 전에는, 아래 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않는다.
 기억 초기화 뒤 부트스트랩 중에는 muse-local-setup-log/AGENTS.ko.md의 A 단계와 B 단계 순서를 따르고, 이 관문 순서는 부트스트랩이 끝난 뒤부터 적용한다.
 
-1. 첫 호출은 VM 홈 폴더 도우미 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`로 Windows-MCP 도구 목록을 조회하는 것이며, 응답이 오면 muse-local-setup-log 루트의 `AGENTS.ko.md`를 읽는다.
+1. 첫 호출은 VM 홈 폴더 도우미 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`로 Windows-MCP 도구 목록을 조회하는 것이며, 응답이 오면 muse-local-setup-log 루트의 `AGENTS.ko.md`를 최소 읽기 경로의 절까지 읽는다.
    2026-12-17 확인 값인 루트 위치는 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`이며, 그 위치에 없으면 실제 루트 위치를 확인해 보고한다.
+   이 루트 값은 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 의도적 복사본이며, 표와 다르면 표를 우선하고 복사본을 고친다.
    도우미 파일이나 등록된 연결이 없으면 연결을 임의로 만들지 말고 없는 전제 조건을 보고하고 멈춘다.
 2. muse-local-setup-log 루트 기준 `GenDocs/work-rules.ko.md`를 최소 읽기 경로의 절까지 읽는다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 최소 읽기 경로의 절까지 읽는다.
-   최소 읽기 경로는 muse-local-setup-log/AGENTS.ko.md 부트스트랩 절이 정하며, 문서 전체를 읽으라는 뜻이 아니다.
+   최소 읽기 경로는 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙 절이 정하며, 문서 전체를 읽으라는 뜻이 아니다.
 4. 아래 체크포인트 위치 표에서 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인한다.
    작업할 로컬 폴더를 아직 정하지 않았으면 표의 네 경로를 모두 확인한다.
    `checkpoint.md`가 있으면 끝까지 읽고, 작업할 로컬 폴더에서 실행한 `git status` 결과와 대조한 뒤에야 작업을 이어받는다.
@@ -69,7 +70,7 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
 - `~`는 Muse가 실행되는 VM 안의 Muse 홈 폴더이며, 문서 안 경로는 각 저장소 루트 기준 상대 경로로 적고, 현재 PC 확인 값인 루트 절대 경로는 날짜 있는 기록으로만 구분한다.
 - 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 이름과 그 밖의 사용자 정보는 `~/USER.md`에 확인된 사실만 적는다.
 - 관리 대상은 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더다.
-- PC 로컬 폴더가 원본이고, GitHub는 사용자가 push하기 전까지 낡을 수 있다.
+- PC 로컬 폴더가 원본이고, GitHub는 사용자가 push하기 전까지 낡을 수 있으나, GitHub에만 있는 커밋이 있으면 로컬이 최신이라고 단정하지 않고 최신성 비교 뒤 보고한다.
 - 백업 템플릿은 muse-local-setup-log 루트 기준 `GenDocs/memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
 - 규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록에도 반영한다.
 - 맥락 압축 요약과 Muse 홈 폴더의 `~/MEMORY.md`가 다르면 `~/MEMORY.md`가 우선하며, 맥락 압축 요약으로 `~/MEMORY.md`를 다시 쓰지 않는다.

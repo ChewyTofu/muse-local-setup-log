@@ -13,7 +13,8 @@ The first gate that enforces reading is the Work-start gate section of `~/MEMORY
 ## Work-start order
 
 1. Read muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
-   The minimum reading path is set by the bootstrap section of muse-local-setup-log/AGENTS.md, and it does not mean reading all three documents in full.
+   The minimum reading path is set by the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md, and it does not mean reading all three documents in full.
+   The extra range read during bootstrap follows that definition as well.
    If `~/MEMORY.md` in the Muse home folder has no Work-start gate section, insert the gate section first and report that, following the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md.
 2. Check whether `checkpoint.md` exists in the local folder being worked on.
    If it exists, read and compare it following the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md.
@@ -41,6 +42,7 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 | Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
 
 For the absolute root paths verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
+This table lists relative paths only, so it is not the source for absolute root paths; that repository location table is the source.
 This table is intentionally copied into the gate in muse-local-setup-log/GenDocs/memory.md as well.
 That is because checkpoints must be findable before the documents are read; when copies disagree, treat this table as the original and fix the copies.
 

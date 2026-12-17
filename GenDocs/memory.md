@@ -21,12 +21,13 @@ The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](so
 For work in any of the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, make no tool calls other than reading the documents below, checking the connection, and checking whether `checkpoint.md` exists, until this order is finished.
 During bootstrap after a memory reset, follow the step A and step B order in muse-local-setup-log/AGENTS.md; this gate order applies only after bootstrap ends.
 
-1. The first call lists the Windows-MCP tools with the VM home folder helper `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`; when it responds, read `AGENTS.md` at the muse-local-setup-log root.
+1. The first call lists the Windows-MCP tools with the VM home folder helper `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`; when it responds, read `AGENTS.md` at the muse-local-setup-log root up to the minimum-reading-path sections.
    The root location verified on 2026-12-17 is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; when it is not there, confirm the actual root location and report it.
+   This root value is an intentional copy of the repository location table in muse-local-setup-log/AGENTS.md; when it differs from the table, the table wins and the copy is corrected.
    When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and stop.
 2. Read `GenDocs/work-rules.md` relative to the muse-local-setup-log root, up to the minimum-reading-path sections.
 3. Read `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections.
-   The minimum reading path is set by the bootstrap section of muse-local-setup-log/AGENTS.md, and it does not mean reading the documents in full.
+   The minimum reading path is set by the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md, and it does not mean reading the documents in full.
 4. Check whether `checkpoint.md` exists at the path for the local folder being worked on in the checkpoint location table below.
    If the local folder being worked on is not decided yet, check all six paths in the table.
    If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on before taking the work over.
@@ -69,7 +70,7 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 - `~` is the Muse home folder inside the VM where Muse runs, paths inside documents are written relative to each repository root, and absolute root paths verified on the current PC are distinguished only as dated records.
 - The user speaks Korean and the time zone is Asia/Seoul, and the name and other user information go in `~/USER.md` as verified facts only.
 - The managed set is four local folders: WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
-- The PC local folders are the original, and GitHub can be stale until the user pushes.
+- The PC local folders are the original, and GitHub can be stale until the user pushes, but when a commit exists only on GitHub, do not state that the local folder is current; report it after a freshness comparison.
 - The backup template is `GenDocs/memory.md` relative to the muse-local-setup-log root; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
 - When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
 - When a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` wins, and `~/MEMORY.md` is never rewritten from a context-compaction summary.

@@ -6,7 +6,11 @@
 
 > Audience: this document is for agents.
 
-Check the following before committing.
+This checklist applies to commits that change managed documents in the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+Repository-specific items are set additionally by that local folder's checklist.
+For a code-only commit, do not apply the document items below; follow the secret, status-check, and explicit-add rules in the Git section of muse-local-setup-log/AGENTS.md.
+Skip items that do not apply, and state them as not applicable in the completion report.
+Check the following before a commit that changes managed documents.
 
 - [ ] I edited the Korean document first and matched the English headings, sections, counts, and links to it.
 - [ ] Every Markdown document starts with a title, the other-language link, and the exact AI note, separated by blank lines.
@@ -24,7 +28,8 @@ Check the following before committing.
 - [ ] No old filename, moved path, or deleted document name remains anywhere in the documents.
 - [ ] The same content is written in only one source document, and other documents link to it.
 - [ ] The intentionally copied checkpoint path table matches across work-rules and the memory code block, and the polling interval numbers match across the entry document, work-rules, and the memory code block.
-- [ ] MCP tool usage, call examples, and argument descriptions are not copied into documents, and the source is pointed to as the tool descriptions and argument schemas from MCP `tools/list`.
+- [ ] Root paths match across the repository location table in muse-local-setup-log/AGENTS.md as the source, the entry copy in the memory code block, and the machine-readable copies in `hash-registry/config.json` and `linked-solutions.txt`.
+- [ ] Per-tool usage, call examples, and argument descriptions obtainable from MCP `tools/list` are not copied into documents, and only the minimum call form before a connection exists and value names needed for project-specific judgment remain as exceptions.
 - [ ] The tools and connectors snapshot documents were not partially updated, and any stale marking was reflected in both Korean and English.
 - [ ] The README contains only the introduction and document list, the checklist only pre-commit items, and troubleshooting only causes and workarounds.
 - [ ] The dates, total counts, and per-group count sums in the tools and connectors documents match in Korean and English.

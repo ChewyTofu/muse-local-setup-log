@@ -21,6 +21,10 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
   3. `AGENTS.md` at the root of the local folder being worked on
   Document paths are written relative to each repository root folder.
   Absolute root paths verified on the current PC appear in the repository location table below as dated verified values; on another PC, confirm the actual root locations first.
+  The minimum reading path is this section, the repository location table below, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and the first section of `AGENTS.md` at the root of the local folder being worked on.
+  During bootstrap after a memory reset, add this bootstrap section and the code blocks to copy in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
+  Add the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md only when Rider verification is needed.
+  For ordinary work that is not bootstrap, do not put the bootstrap section or the code blocks to copy in the minimum reading path.
 - If any of the three documents cannot be read, do not start work; stop and report, naming the repository-root-relative path of the document that could not be read and the actual absolute path checked.
 - Memory, context-compaction summaries, and earlier conversations do not replace the three documents.
 - Writing documents follows the same rule.
@@ -72,12 +76,13 @@ The connection itself is a prerequisite outside the documents.
 Without a registered Windows-MCP connection, an agent cannot create the connection from documents alone.
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
 The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
+For checking and recovery when the connection itself is missing, follow the [When the connection itself is missing section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#when-the-connection-itself-is-missing).
 
-The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, the minimum section of `AGENTS.md` at the root of the local folder being worked on, named in B-6, the repository location table below, and the code blocks to copy in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
-Add the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md to the minimum reading path only when Rider verification is needed.
+The definition of the minimum reading path lives in the Mandatory rule before starting work section, and this section does not restate that definition.
+Follow that definition for the extra range read during bootstrap.
 The repository location table is in the minimum reading path because steps A-1 and B-7 need the actual values from it.
 The state file folder value is written directly in B-8 as a dated verified value, so the Background section need not be read on the minimum path.
-Preparation is judged by this minimum reading path; it does not mean reading all three documents in full.
+Preparation is judged by the minimum reading path and stage B below; it does not mean reading all three documents in full.
 Do not re-read in B-1 what was already read in A-1; reuse it.
 Read the remaining sections when doing the work they cover.
 Do not read everything at once.
@@ -85,7 +90,7 @@ To find a section, search for its heading line and read only that section.
 The order is: list tools, verify the root location, search heading lines, then read the section.
 Search heading lines with the Windows-MCP `PowerShell` tool, excluding headings inside code blocks.
 Example form: `$in=$false; $n=0; Get-Content "<verified document absolute path>" | ForEach-Object { $n++; if ($_ -match '^```') { $in=-not $in } elseif (-not $in -and $_ -match '^## ') { "$n`: $_" } }`, receiving only headings and line numbers.
-Use the file-reading tool's line-range arguments (`offset` and `limit`) to read only that section's range; when the range is unknown, read from the heading's line number to just before the next heading.
+Use the file-reading tool's line-range selection to read only that section's range; when the range is unknown, read from the heading's line number to just before the next heading.
 Headings inside a code block are not section boundaries.
 For example, the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md is read through the headings inside its format code block, up to just before the next real section, Batched calls.
 
@@ -101,9 +106,7 @@ A-1. First list the tools (`tools/list`) through the Windows-MCP connection.
    Example file-name search: run `Get-ChildItem -Path "<search start folder>" -Recurse -Filter "AGENTS.md" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
    When several paths are found, confirm the muse-local-setup-log root by title and links; when it cannot be narrowed to one, do not guess, report instead.
    Individual tool calls write the arguments into a JSON file and send them with `call-tool --name <tool name> --arguments-file <JSON file path>`; follow the listed tool descriptions and schemas for arguments and do not guess them.
-   A file-reading example follows.
-   Write `{"mode": "read", "path": "<verified muse-local-setup-log root absolute path>\\AGENTS.md", "offset": 1, "limit": <the starting line number of the Purpose and reading order section minus 1>}` into a JSON file and call `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <path to the JSON file above>`.
-   `offset` is the first line to read and `limit` is how many lines to read; narrow the range with these values when reading only the minimum-reading-path sections.
+   Send file reads the same way, writing the verified absolute path of the file to read and the line range set by heading search as arguments matching the tool description and schema.
    Do not fix a line count in the document.
    When the document changes, set the range from line numbers confirmed again by heading search.
    The auth key value is not written in documents; the registered connection attaches the key.
@@ -111,6 +114,10 @@ A-1. First list the tools (`tools/list`) through the Windows-MCP connection.
 A-2. When the local folder can be read, use the local folder as the original.
    Read this document received through a GitHub link only as entry guidance, and re-verify the copy source in the local folder documents.
    The GitHub document already read as entry guidance need not be discarded, but when it differs from the local document, the local document wins.
+   Local priority does not mean skipping a freshness comparison.
+   Compare the local folder's current commit and uncommitted changes with the default-branch commit visible on GitHub.
+   When the GitHub commit is not in the local folder, the local folder may be behind, so do not settle it as the copy source; report the difference and get the user's confirmation.
+   The agent does not pull or push on its own.
    Do not open the GitHub fallback list.
 A-3. When the tool listing fails or the local folder cannot be read, read the documents with the same names from the GitHub addresses below and proceed only as far as copying personality, tone, and the reading gate.
    In that case `checkpoint.md` checking and `git status` comparison are impossible, so do not claim there is no work to take over; report the connection failure and the GitHub documents read, and do not start work on the user's Windows PC.
@@ -122,6 +129,7 @@ A-3. When the tool listing fails or the local folder cannot be read, read the do
    Also check that the document title, AI statement, and audience label match the expected document, and when any of them differs, do not copy; report it instead.
    This check only prevents copying the wrong document; it is not evidence that the GitHub content is current.
 A-4. When the connection recovers, compare again against the local folder documents.
+   Do the freshness comparison in A-2 first here as well, and when a commit exists only on GitHub, report it before overwriting with local content.
    When what was copied from GitHub differs from the local folder, prefer the local folder, copy the differing parts again from the local folder, and report the difference.
 
 Read the common documentation rules and structure sections before creating or editing documents, and the connection log when the connection fails or Rider work is needed.
@@ -131,6 +139,7 @@ When the local folder can be read, skip the GitHub address list below and go to 
 Relative links in muse-local-setup-log/AGENTS.md open only inside the muse-local-setup-log local folder.
 Without the muse-local-setup-log local folder, fetch the documents with the same names from the GitHub addresses below.
 The muse-local-setup-log local folder on the user's Windows PC is the original and the muse-local-setup-log GitHub repository can be stale until the user pushes, so prefer the muse-local-setup-log local folder when it exists.
+When a commit exists only on GitHub, however, follow the freshness comparison in A-2 and do not state that the local folder is current.
 
 - muse-local-setup-log/AGENTS.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`
 - muse-local-setup-log/GenDocs/soul.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.md`
@@ -196,6 +205,7 @@ B-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check t
    `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
 B-6. If the local folder being worked on is decided, read the Work-start order and Work-continuity checkpoint sections of [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and only the first section of `AGENTS.md` at the root of that local folder.
    The first-section titles are `Common rules` for WindowsMcpCs, `Starting from this document alone` for rider-mcp-bridge, `Mandatory rule before starting work` for muse-local-setup-log, and `Common rules and this document's scope` for Unreal-Notes.
+   When the first-section title differs from the above, read the first section and report that the title changed.
    If the local folder being worked on is not decided yet, do not choose one on your own.
    Read only as far as the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, check whether `checkpoint.md` exists in all four local folders, report that, and ask the user which folder to work in.
    Do not create or edit files in a specific folder before the folder is decided.
@@ -207,8 +217,7 @@ B-7. Check whether `checkpoint.md` exists in the local folder being worked on.
    The location table is intentionally copied into the gate table in muse-local-setup-log/GenDocs/memory.md as well, because checkpoints must be findable before the documents are read.
    When copies disagree, treat the location table in muse-local-setup-log/GenDocs/work-rules.md as the original and fix the copies.
    The format and update and deletion timing follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
-   Check existence by querying the verified actual absolute path with the `info` mode of the Windows-MCP `FileSystem` tool.
-   Example arguments: `{"mode": "info", "path": "<verified work folder root absolute path>\\checkpoint.md"}`.
+   Check existence by querying the verified actual absolute path with the Windows-MCP file tool, following the tool description and schema for arguments.
    Even when the call returns with a success status, report it as absent when the body starts with `Error: Path not found:`.
    When any other error wording clearly means the path does not exist or cannot be found, report it as absent too.
    For permission, access-denied, or any other error, do not claim absence; report the error wording as it is.
@@ -265,7 +274,8 @@ Read the common documentation rules section additionally only when creating or e
    For the connection to the user's Windows PC, read [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
    For Rider inspections, read [muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md](GenDocs/troubleshooting/rider-troubleshooting.md).
    Read muse-local-setup-log/GenDocs/muse-tools-log.md and muse-local-setup-log/GenDocs/muse-connectors-log.md only as dated snapshots, and only when a tool or connector list is needed.
-5. Before committing, check [muse-local-setup-log/GenDocs/verification-checklist.md](GenDocs/verification-checklist.md).
+5. Before a commit that changes managed documents, check [muse-local-setup-log/GenDocs/verification-checklist.md](GenDocs/verification-checklist.md).
+   For a code-only commit, do not apply those document items; follow the secret, status-check, and explicit-add rules in the Git section.
 
 If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
@@ -405,8 +415,8 @@ Two accounts or two Riders can open the same project, so state which account, in
 Distinguish instances by the rider-mcp-bridge per-instance state file `rider-mcp-bridge-<instance>.txt`.
 Do not guess the account, instance, or project without reading the state file.
 Follow the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection) for what each state file line means and for the relay connection method.
-On 2026-12-17 the state files were in the `C:\Users\Muse\Desktop\Muse Work` folder, named `rider-mcp-bridge-<instance>.txt`.
-The location changes when the Signal folder setting changes, so when no state file is in that folder, search by the file-name pattern and report the absolute path found.
+The dated value for the state file check folder lives in bootstrap step B-8 and in the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md, and is not copied again here.
+The location changes when the Signal folder setting changes, so when no state file is in the check folder, search by the file-name pattern and report the absolute path found.
 
 ## Common documentation rules
 
@@ -440,8 +450,10 @@ Write it in one source document and link to it from the others.
 - The Korean edition says `> 대상: 사용자용 문서입니다.` or `> 대상: 에이전트용 문서입니다.`
 - Each document picks one primary audience, users or agents.
 - Content the other audience needs is linked to its source document, not copied.
-- Do not copy MCP tool usage, call examples, or argument descriptions into documents.
+- Do not copy per-tool usage, call examples, or argument descriptions that can be obtained from MCP `tools/list` into documents.
   The tool descriptions and argument schemas from MCP `tools/list` are the source.
+  The only exceptions are the minimum call form for a stage before the connection exists, when `tools/list` cannot be called, and value names needed for project-specific judgment.
+  When an exception call form differs from the actual tool description, the actual description wins and the document is corrected.
   Documents keep why something was built, boundaries, reading order, rule hierarchy, recovery steps, project-specific judgment, and verification steps.
 - Korean documents are the source of truth.
 - `AGENTS.ko.md` is the source and `AGENTS.md` is the English version.
@@ -479,6 +491,10 @@ Write it in one source document and link to it from the others.
 ## Repository locations
 
 The local paths in the table below are the root locations of each repository as verified on the current PC on 2026-12-17; they are dated verified values, not rules.
+This table is the single source for absolute root paths.
+The muse-local-setup-log root value in the gate in muse-local-setup-log/GenDocs/memory.md is an intentional copy for entry before the documents are read; when it differs from this table, this table wins and the copy is corrected.
+The relative paths in `hash-registry/config.json` and `linked-solutions.txt` are machine-readable copies read by tools; when a root changes, update them together with this table.
+Do not copy absolute root paths into other documents again; link to this table instead.
 Read other paths in documents as relative to these roots.
 Check the actual path on another Windows PC.
 Before using a local path in the table, verify that the local path and `AGENTS.ko.md` at the root of that local path actually exist.

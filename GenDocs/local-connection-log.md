@@ -9,6 +9,8 @@
 A log of how [Muse](https://muse.ai) (Meta's personal AI agent) was connected to a local Windows PC for development collaboration.
 The ports and executable names below are the current values confirmed on this PC.
 On another PC or a later version, check the actual config and install paths first.
+A sentence with a date is a record from when it was checked, not the current procedure.
+Commands and procedures without a date are the current procedure, and when they differ from a dated record, the side verified against the actual config and running state wins.
 
 ## Overview
 
@@ -40,6 +42,23 @@ All of the state below must exist; if any item is missing, the agent does not cr
    Installing the plugin is the user's job.
 
 Once those prerequisites exist, follow the sections below for checks and recovery.
+
+## When the connection itself is missing
+
+When the connection itself is missing, the agent cannot check the PC-side state in the user's place.
+Classify first which stage is blocked, and do not state PC-side state that was not checked as if it had been checked.
+
+1. Without the VM home folder helper or a registered connection, the agent cannot create the connection from documents alone.
+   Report the missing prerequisites, and the user registers the Serve address and auth key through secure entry.
+   Before registration, proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback, and do not start PC work.
+2. When tailnet joining or Tailscale Serve is off, the PC cannot be reached, so checking from the main account is the user's job.
+   The agent reports only that it could not reach the PC and which stage is blocked.
+3. When the Windows-MCP server is off, restarting it as the restricted account `muse` is the user's job.
+   The agent does not start or restart the server on its own.
+4. An authentication error can mean a mismatched key, and reissuing it and updating the secure entry are the user's job.
+   Never write the key value in chat or in a file.
+5. After recovery, verify with a tool listing and one read-only call.
+   Before settling the local documents as the copy source, do the freshness comparison in A-2 of muse-local-setup-log/AGENTS.md.
 
 ## Windows MCP with limited permissions
 
@@ -128,11 +147,12 @@ Follow [Troubleshooting](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/Gen
 
 Tool usage and call examples come from the tool descriptions and argument schemas returned by MCP `tools/list`.
 This section only records what to check, and in what order, when the connection drops.
+Items 2 through 5 below are checked by the user on the PC, and when the connection itself is missing the agent cannot check them in the user's place.
 
 1. List the tools (`tools/list`) from the agent side and classify the result.
    The first-call example is that single tool listing; when it responds, check with one read-only call whether the local folder documents can be read.
    Follow the listed tool descriptions and schemas for arguments and do not guess them.
-   When the local folder can be read, use it as the original; when it fails, proceed only as far as copying from the GitHub fallback and do not start PC work.
+   When the local folder can be read, use it as the original after a freshness comparison; when it fails, proceed only as far as copying from the GitHub fallback and do not start PC work.
    No response points first to the server or the relay being off, and an authentication error points first to a mismatched key.
    Do not settle the cause from a single lookup.
 2. Check on the PC whether the Windows-MCP server window is up.
@@ -218,6 +238,10 @@ The `port=` line is the relay port, and `port=stopped` means the relay is off.
 The relay port can change between runs, so fetch the actual value from the state file instead of hardcoding it.
 The internal MCP endpoint is also fetched from Rider by the plugin instead of being hardcoded.
 
+### Dated live-check records
+
+The records below are the state at check time, not the current procedure.
+
 In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` with the tailnet host name confirmed from Tailscale status and the relay port from the state file.
 In the 2026-12-17 live check, the new Windows-MCP tool descriptions were reflected in `tools/list` and `Batch` worked.
 Desktop control was released as soon as the outer call ended.
@@ -227,6 +251,9 @@ The Windows-MCP `Terminal` visible window was also checked live the same day.
 `whoami` in the session confirmed it runs as the restricted `muse` account.
 Permissions were also checked for a start folder of `C:\Windows\System32`.
 That account has read and execute only, so creating a file was denied and it cannot modify or delete existing system files.
+
+### Read as current procedure
+
 The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
 After connecting, verify with a tool list lookup that it actually responds.
 If the session expires, do not reuse the old session and connect again from the start.
