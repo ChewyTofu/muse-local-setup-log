@@ -179,6 +179,10 @@ Name the session after the work, and before opening a new one, check `list` for 
 Close the session when the work ends.
 A session left open leaves the next agent unable to tell which session belongs to which work.
 
+Once a session is confirmed open, later work reuses that session.
+That saves the cost of connecting and preparing again, and the current folder (cwd) and environment stay as they are.
+Open a new session for the same work only when no session is open, the session has closed, or a different folder or environment is needed.
+
 Use a one-shot Windows-MCP `PowerShell` call in these cases.
 
 - One command finishes the job and no folder or environment state needs to persist
@@ -188,12 +192,17 @@ Use a one-shot Windows-MCP `PowerShell` call in these cases.
 If one-shot calls keep repeating the same folder change and the same environment setup, switch to a `Terminal` session at that point.
 Conversely, if a session was opened but one command finished the job, close it and use one-shot calls from then on.
 
+When a problem occurs in a session, do not look for the cause only inside the session.
+Run the same command or a status check through the original one-shot `PowerShell` call, and separate whether the problem comes from the session state or from the command itself.
+
 Decide whether to show a window by these criteria.
 
 - No window is the default.
   When only the agent runs commands and receives results as text, no window is needed.
 - `visible=true` with `window_mode="mirror"` is for when the user must watch commands, output, and errors.
   A mirror window only displays; the user cannot type into it.
+  A mirror window is only a display, not the session itself.
+  Whether a window is visible and whether a session is open are checked separately.
 - `visible=true` with `window_mode="interactive"` is for when the user must type commands into the same shell.
   A real shell window opens, and agent commands and user input run in the same shell.
 - If the user did not ask for a window and does not need to watch, do not open one.
