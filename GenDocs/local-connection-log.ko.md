@@ -17,7 +17,8 @@ Muse는 자체 VM에서 실행됩니다.
 
 1. **Tailscale** — Muse 내장 Tailscale 커넥터가 VM을 사용자의 tailnet에 연결합니다.
    그래서 공개 인터넷에 아무것도 노출하지 않고 PC의 서비스에 접근할 수 있습니다.
-2. **Windows MCP** — [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)가 PC에서 실행되며 Muse에 데스크톱 도구를 제공합니다.
+2. **Windows MCP** — [WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs) 서버가 PC에서 실행되며 Muse에 데스크톱 도구를 제공합니다.
+   Windows-MCP는 연결과 서버의 이름이고, 구현 저장소는 WindowsMcpCs입니다.
    Tailscale Serve를 통해 HTTPS로 노출됩니다.
 3. **Rider MCP** — JetBrains Rider 내장 MCP Server를 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)로 확장했습니다.
    빌드 진단과 외부 중계를 제공합니다.
@@ -69,16 +70,16 @@ runas /user:muse cmd
 Windows MCP 시작:
 
 ```cmd
-windows-mcp.exe serve
+windows-mcp-cs serve
 ```
 
 이 명령은 제한 계정 `muse`의 터미널에서 실행합니다.
 주 계정에서 실행하면 서버가 주 계정 권한으로 돌므로 안전 경계가 깨집니다.
-2026-12-17 확인에서는 `muse` 계정으로 연 `cmd`에서 실행된 서버 프로세스의 소유자가 `muse`였고, 명령줄은 `windows-mcp.exe serve`였습니다.
-실행 파일은 PATH에 들어 있는 `C:\Users\Muse\Desktop\Muse Work\.venv-windows-mcp\Scripts\windows-mcp.exe`로 풀렸습니다.
-PATH에 그 폴더가 없으면 명령을 찾지 못하므로, 실행 전에 `where windows-mcp`로 실제 경로를 확인합니다.
+2026-12-18 확인에서는 제한 계정 `muse`로 실행된 서버가 `windows-mcp-cs serve`로 떠 있었습니다.
+실행 파일은 `muse` 계정 PATH에 등록된 WindowsMcpCs Release 빌드 폴더의 `windows-mcp-cs.exe`로 풀립니다.
+PATH에 그 폴더가 없으면 명령을 찾지 못하므로, 실행 전에 `where windows-mcp-cs`로 실제 경로를 확인합니다.
 서버가 떠 있으면 config의 포트에서 수신을 기다립니다.
-2026-12-17 확인에서는 `0.0.0.0:8000`에서 수신 중이었습니다.
+2026-12-18 확인에서는 `0.0.0.0:8000`에서 수신 중이었습니다.
 
 주의할 점은 화면을 직접 조작하는 GUI 도구가 주 사용자로 실행 중인 앱도 조작할 수 있다는 것입니다.
 그래서 예상 권한을 넘어서는 동작이 가능합니다.
@@ -100,16 +101,16 @@ auth key를 발급하여 보안 입력으로 에이전트 쪽 연결에 맞춥�
 Serve 주소는 `tailscale serve status`로 확인하며, 키 값은 문서와 채팅에 적지 않습니다.
 등록한 뒤에는 도구 목록 조회로 연결을 확인합니다.
 config는 제한 계정 폴더의 `C:\Users\Muse\.windows-mcp\config.toml`입니다.
-`windows-mcp auth`는 실행한 계정의 사용자 폴더 아래 `.windows-mcp\config.toml`에 저장하므로, 제한 계정 `muse`의 터미널에서 실행해야 이 config에 씁니다.
+`windows-mcp-cs auth`는 실행한 계정의 사용자 폴더 아래 `.windows-mcp\config.toml`에 저장하므로, 제한 계정 `muse`의 터미널에서 실행해야 이 config에 씁니다.
 주 계정에서 실행하면 주 계정 폴더에 따로 저장되어 서버가 읽는 config와 어긋납니다.
-`windows-mcp.exe serve`도 같은 이유로 제한 계정에서 실행합니다.
+`windows-mcp-cs serve`도 같은 이유로 제한 계정에서 실행합니다.
 기본 config 위치가 실행 계정의 사용자 폴더 기준이기 때문입니다.
 재발급은 `--force`를 붙이며, 키를 바꾸면 에이전트 쪽 연결 키도 보안 입력으로 다시 맞춰야 합니다.
 채팅에 키를 적지 마세요.
 
 ```cmd
-windows-mcp auth
-windows-mcp auth --force
+windows-mcp-cs auth
+windows-mcp-cs auth --force
 ```
 
 서버 기본값은 `streamable-http`, host `0.0.0.0`, 포트 8000입니다.
@@ -118,9 +119,9 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
 2026-12-16 확인 기준 권한은 `도구.모드` leaf 규칙만 씁니다.
 활성 모드 `Development`의 기본값에서는 명령 실행도 `allow`이므로, 실제 config의 활성 모드와 규칙을 작업 전에 확인합니다.
 도구 사용법, 호출 예시, 인자 설명의 원본은 MCP `tools/list`의 도구 설명과 인자 스키마입니다.
-인가 모델과 파일 전송의 경계, 왜 그렇게 만들었는지는 [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) 저장소 문서가 원본입니다.
+인가 모델과 파일 전송의 경계, 왜 그렇게 만들었는지는 [WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs) 저장소 문서가 원본입니다.
 이 문서에는 그 기능 목록을 복사하지 않습니다.
-창 캡처에서 확인된 문제는 Windows-MCP 저장소의 [문제 해결](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.ko.md)을 따릅니다.
+창 캡처에서 확인된 문제는 WindowsMcpCs 저장소의 [문제 해결](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/GenDocs/troubleshooting/windows-mcp.ko.md)을 따릅니다.
 
 ### 연결이 끊겼을 때 확인 순서
 

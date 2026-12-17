@@ -2,7 +2,7 @@
 
 [한국어](hash-id.ko.md)
 
-> 이 프로젝트는 100% AI가 만들었습니다.
+> This project was built 100% by AI.
 
 > Audience: this document is for agents.
 
@@ -31,8 +31,8 @@ Folders are split per repository, then again into agent and user.
 ```text
 hash-registry/
   config.json
-  Windows-MCP/agent/registry.json
-  Windows-MCP/user/registry.json
+  WindowsMcpCs/agent/registry.json
+  WindowsMcpCs/user/registry.json
   rider-mcp-bridge/agent/registry.json
   rider-mcp-bridge/user/registry.json
   muse-local-setup-log/agent/registry.json
@@ -54,8 +54,13 @@ hash-registry/
 
 ## Order of Use [8df298]
 
-The tool source is `tools/hash_id/hash_id.py` and its tests are `tools/hash_id/test_hash_id.py`.
-The tool's own help is the original for command details.
+The tool original is the `src/HashId` module in the WindowsMcpCs repository, called as the server tool `HashId`.
+The commands are `update`, `check`, `new-id`, `get`, `define`, `expand`, `substitute`, and `assign`.
+Read commands (`check`, `get`, `expand`, `new-id`) need no permission setting, and write commands follow `HashId.<command>` authorization rules.
+The registry location is given with the `registry_root` call argument.
+Whether to put `[hash_id] registry_root` in the config is not decided yet, so do not add it to the live config before that decision.
+The tool's own description is the original for command details.
+`tools/hash_id/hash_id.py` in muse-local-setup-log is a Python version doing the same work, and whether to delete it is not decided yet.
 
 1. When a new hash is needed, the tool checks all existing `define` and `section` entries and picks a non-duplicate value.
 2. For agent documents whose headings lack hashes, the tool attaches visible hashes.

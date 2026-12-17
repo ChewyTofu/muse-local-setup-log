@@ -31,8 +31,8 @@
 ```text
 hash-registry/
   config.json
-  Windows-MCP/agent/registry.json
-  Windows-MCP/user/registry.json
+  WindowsMcpCs/agent/registry.json
+  WindowsMcpCs/user/registry.json
   rider-mcp-bridge/agent/registry.json
   rider-mcp-bridge/user/registry.json
   muse-local-setup-log/agent/registry.json
@@ -54,8 +54,13 @@ hash-registry/
 
 ## 사용 순서 [8df298]
 
-도구 원본은 `tools/hash_id/hash_id.py`이고, 테스트는 `tools/hash_id/test_hash_id.py`입니다.
-명령 세부 사용법은 도구 자체 도움말이 원본입니다.
+도구 원본은 WindowsMcpCs 저장소의 `src/HashId` 모듈이며, 서버 도구 `HashId`로 호출합니다.
+명령은 `update`, `check`, `new-id`, `get`, `define`, `expand`, `substitute`, `assign`입니다.
+읽기 명령(`check`, `get`, `expand`, `new-id`)은 권한 설정이 필요 없고, 쓰기 명령은 `HashId.<명령>` 인가 규칙을 따릅니다.
+등록 위치는 호출 인자 `registry_root`로 지정합니다.
+config에 `[hash_id] registry_root`를 넣을지는 아직 결정하지 않았으므로, 결정 전에는 라이브 config에 임의로 추가하지 않습니다.
+명령 세부 사용법은 도구 자체 설명이 원본입니다.
+muse-local-setup-log의 `tools/hash_id/hash_id.py`는 같은 일을 하는 Python판이며, 지울지는 아직 결정하지 않았습니다.
 
 1. 새 해시가 필요하면 도구가 기존 `define`과 `section` 전체와 대조해 중복 없는 값을 뽑습니다.
 2. 제목에 해시가 없는 에이전트용 문서는 도구가 보이는 해시를 붙입니다.
@@ -78,6 +83,6 @@ hash-registry/
 ## 검증 [54dd18]
 
 - 테스트는 중복 회피, 등록 생성, 절 조회, 정의 조회, 문자열 대체와 복원, 동기화 누락 검출, 사용자용 문서 해시 검출, 중복 검출, 제목 해시 부여를 확인합니다.
-- 실제 네 저장소에 대해 등록 생성과 검사를 실행한 결과가 현재 상태입니다.
+- 실제 관리 저장소에 대해 등록 생성과 검사를 실행한 결과가 현재 상태입니다.
 - 검사에서 대상 표시가 없는 문서는 건너뛰고 그 개수를 보고합니다.
   건너뛴 문서는 해시 적용 대상이 아닙니다.

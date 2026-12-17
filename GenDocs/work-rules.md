@@ -6,7 +6,7 @@
 
 > Audience: this document is for agents.
 
-muse-local-setup-log/GenDocs/work-rules.md is the original for the top-level execution, verification, and reporting rules for the six local folders Windows-MCP, WindowsMcpCs, HashId, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+muse-local-setup-log/GenDocs/work-rules.md is the original for the top-level execution, verification, and reporting rules for the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 Follow the [Rule authority hierarchy section of muse-local-setup-log/AGENTS.md](../AGENTS.md#rule-authority-hierarchy) for authority and conflict precedence.
 The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder, and muse-local-setup-log/GenDocs/work-rules.md is the execution rules read next.
 
@@ -33,21 +33,19 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 
 | Work | Checkpoint file path (relative to each repository root) |
 | --- | --- |
-| Windows-MCP local folder work | `checkpoint.md` at the Windows-MCP root |
 | WindowsMcpCs local folder work | `checkpoint.md` at the WindowsMcpCs root |
-| HashId local folder work | `checkpoint.md` at the HashId root |
 | rider-mcp-bridge local folder work | `checkpoint.md` at the rider-mcp-bridge root |
 | muse-local-setup-log local folder work | `checkpoint.md` at the muse-local-setup-log root |
 | Unreal-Notes local folder work | `checkpoint.md` at the Unreal-Notes root |
 | Goal work | `~/workspace/goals/<goal folder name>/hidden_files/checkpoint.md` in the Muse workspace (when the goal folder name is unknown, find and check all matches of `~/workspace/goals/*/hidden_files/checkpoint.md`) |
-| Work outside the six local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
+| Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
 
 For the absolute root paths verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
 This table is intentionally copied into the gate in muse-local-setup-log/GenDocs/memory.md as well.
 That is because checkpoints must be findable before the documents are read; when copies disagree, treat this table as the original and fix the copies.
 
 - Never add `checkpoint.md` to git and never commit `checkpoint.md`.
-  Put `checkpoint.md` in the `.gitignore` of the six local folders so it is not added by mistake.
+  Put `checkpoint.md` in the `.gitignore` of the four local folders so it is not added by mistake.
   Replace the angle-bracket parts in the format below, such as `<task name>` and `<YYYY-MM-DD HH:MM KST>`, with the actual values, and do not leave the angle brackets in place.
 - Never create a checkpoint under a different name.
   A different name means the next agent cannot find the checkpoint.

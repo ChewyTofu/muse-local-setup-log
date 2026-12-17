@@ -17,7 +17,8 @@ To let it work on a local PC, three connections were set up:
 
 1. **Tailscale** — Muse's built-in Tailscale connector joins the VM to the user's tailnet.
    It can therefore reach services on the PC without exposing anything to the public internet.
-2. **Windows MCP** — [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) runs on the PC and gives Muse desktop tools.
+2. **Windows MCP** — the [WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs) server runs on the PC and gives Muse desktop tools.
+   Windows-MCP is the name of the connection and the server, and the implementation repository is WindowsMcpCs.
    It is exposed over HTTPS through Tailscale Serve.
 3. **Rider MCP** — JetBrains Rider's built-in MCP Server is extended by [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge).
    It provides build diagnostics and external relay.
@@ -69,16 +70,16 @@ runas /user:muse cmd
 Start Windows MCP:
 
 ```cmd
-windows-mcp.exe serve
+windows-mcp-cs serve
 ```
 
 Run this command in a terminal of the restricted `muse` account.
 Running it from the main account makes the server run with main-account permissions and breaks the safety boundary.
-In the 2026-12-17 check, the server process started from a `cmd` opened as the `muse` account was owned by `muse`, and its command line was `windows-mcp.exe serve`.
-The executable resolved through PATH to `C:\Users\Muse\Desktop\Muse Work\.venv-windows-mcp\Scripts\windows-mcp.exe`.
-If that folder is not on PATH, the command is not found, so verify the actual path with `where windows-mcp` before running.
+In the 2026-12-18 check, the server running as the restricted `muse` account was up as `windows-mcp-cs serve`.
+The executable resolves to `windows-mcp-cs.exe` in the WindowsMcpCs Release build folder registered on the `muse` account PATH.
+If that folder is not on PATH, the command is not found, so verify the actual path with `where windows-mcp-cs` before running.
 Once the server is up, it listens on the port from the config.
-In the 2026-12-17 check, it was listening on `0.0.0.0:8000`.
+In the 2026-12-18 check, it was listening on `0.0.0.0:8000`.
 
 Note that GUI tools that directly manipulate the screen can also drive apps running as the main user.
 That can exceed the intended permissions.
@@ -101,16 +102,16 @@ The agent-side connection registers the Tailscale Serve HTTPS address as the hos
 Check the Serve address with `tailscale serve status`, and never write the key value in documents or chat.
 After registering, verify the connection by listing the tools.
 The config is `C:\Users\Muse\.windows-mcp\config.toml` in the restricted account's folder.
-`windows-mcp auth` saves to `.windows-mcp\config.toml` under the profile of the account that runs it, so run it in a terminal of the restricted `muse` account to write this config.
+`windows-mcp-cs auth` saves to `.windows-mcp\config.toml` under the profile of the account that runs it, so run it in a terminal of the restricted `muse` account to write this config.
 Running it from the main account saves a separate file in the main account's folder, which does not match the config the server reads.
-Run `windows-mcp.exe serve` from the restricted account for the same reason.
+Run `windows-mcp-cs serve` from the restricted account for the same reason.
 Its default config location is also relative to the running account's profile.
 Reissue with `--force`, and after changing the key, update the agent-side connection key through the secure entry as well.
 Never paste the key in chat.
 
 ```cmd
-windows-mcp auth
-windows-mcp auth --force
+windows-mcp-cs auth
+windows-mcp-cs auth --force
 ```
 
 The server defaults are `streamable-http`, host `0.0.0.0`, port 8000.
@@ -119,9 +120,9 @@ Quotes around the host make startup fail, and `localhost` can make Tailscale-rel
 As of the 2026-12-16 check, authorization uses `Tool.mode` leaf rules only.
 Command execution is also `allow` in the `Development` active mode default, so verify the actual config's active mode and rules before working.
 The source for tool usage, call examples, and argument descriptions is the tool descriptions and argument schemas from MCP `tools/list`.
-The [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) repository documentation is the source for the authorization model, the file-transfer boundary, and why they are built that way.
+The [WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs) repository documentation is the source for the authorization model, the file-transfer boundary, and why they are built that way.
 This document does not copy that feature list.
-Follow [Troubleshooting](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.md) in the Windows-MCP repository for verified window-capture problems.
+Follow [Troubleshooting](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/GenDocs/troubleshooting/windows-mcp.md) in the WindowsMcpCs repository for verified window-capture problems.
 
 ### When the connection drops: check order
 
