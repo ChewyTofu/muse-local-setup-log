@@ -4,6 +4,7 @@
     <File Path="AGENTS.md" />
     <File Path="README.ko.md" />
     <File Path="README.md" />
+    <File Path="linked-solutions.txt" />
   </Folder>
   <Folder Name="/GenDocs/">
     <File Path="GenDocs/local-connection-log.ko.md" />
