@@ -175,8 +175,14 @@ The Rider connection procedure is as follows.
 3. Verify that the process in the `pid=` line is actually alive.
    Treat a state file whose process is dead as stale and do not use it to connect.
 4. Send MCP `initialize` to `http://<tailnet host name>:<relay port>/stream` using the tailnet host name and the `port=` value.
+   Ordinary VM networking does not reach the tailnet directly, so from the VM send through the runtime HTTP proxy.
+   Proxy form: `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` then `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet host name>:<relay port>/stream"`.
+   The first request to an address may wait for approval; while approval is pending, do not claim a timeout or retry.
    Replace `<tailnet host name>` and `<relay port>` with the actual values.
-   Read the host name from the PC device line by running `tailscale status` in the VM terminal, verify the relay port from the state file, and hardcode neither.
+   Read the host name by running `tailscale status` in the VM terminal.
+   Device lines have the form `<name>\t<IP>`, and the PC device line is the one whose name matches the work-target PC.
+   When the name alone does not settle it, report with the IP and do not guess.
+   Verify the relay port from the state file, and hardcode neither.
    When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
    The request is an HTTP POST with headers `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
    An example body is `{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "muse", "version": "1.0"}}}`.

@@ -73,14 +73,17 @@ Without a registered Windows-MCP connection, an agent cannot create the connecti
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
 The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 
-The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, `AGENTS.md` at the root of the local folder being worked on, the repository location table below, and the state file location record line in the Background section below.
-The repository location table and the state file location record line are in the minimum reading path because steps A-1, B-7, and B-8 need the actual values from them.
+The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, the forced-rules and bootstrap sections of `AGENTS.md` at the root of the local folder being worked on, and the repository location table below.
+The repository location table is in the minimum reading path because steps A-1 and B-7 need the actual values from it.
+The state file folder value is written directly in B-8 as a dated verified value, so the Background section need not be read on the minimum path.
 Preparation is judged by this minimum reading path; it does not mean reading all three documents in full.
 Do not re-read in B-1 what was already read in A-1; reuse it.
 Read the remaining sections when doing the work they cover.
 Do not read everything at once.
 To find a section, search for its heading line and read only that section.
-Search heading lines with the Windows-MCP `PowerShell` tool in the form `Select-String -Path "<verified document absolute path>" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }`, receiving only headings and line numbers.
+Search heading lines before the A-1 read.
+Search heading lines with the Windows-MCP `PowerShell` tool, excluding headings inside code blocks.
+Example form: `$in=$false; $n=0; Get-Content "<verified document absolute path>" | ForEach-Object { $n++; if ($_ -match '^```') { $in=-not $in } elseif (-not $in -and $_ -match '^## ') { "$n`: $_" } }`, receiving only headings and line numbers.
 Use the file-reading tool's line-range arguments (`offset` and `limit`) to read only that section's range; when the range is unknown, read from the heading's line number to just before the next heading.
 Headings inside a code block are not section boundaries.
 For example, the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md is read through the headings inside its format code block, up to just before the next real section, Batched calls.
@@ -92,7 +95,10 @@ A-1. First list the tools (`tools/list`) through the Windows-MCP connection.
    The first call is the single command `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`.
    When the tool list was already listed in the same conversation, do not list it again; reuse that result.
    When it responds, check with one read-only call whether `AGENTS.md` at the muse-local-setup-log root can be read.
-Take the actual absolute path for the call from the current-PC verified values in the repository location table; when it is not there, confirm the actual root location first.
+   When this document was received through a GitHub link, take the actual absolute path from the repository location table in that document.
+   When only a local file was received and the absolute path is unknown, find the root location by file-name search before reading the table.
+   Example file-name search: run `Get-ChildItem -Path "<search start folder>" -Recurse -Filter "AGENTS.md" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
+   When several paths are found, confirm the muse-local-setup-log root by title and links; when it cannot be narrowed to one, do not guess, report instead.
    Individual tool calls write the arguments into a JSON file and send them with `call-tool --name <tool name> --arguments-file <JSON file path>`; follow the listed tool descriptions and schemas for arguments and do not guess them.
    A file-reading example follows.
    Write `{"mode": "read", "path": "<verified muse-local-setup-log root absolute path>\\AGENTS.md", "offset": 1, "limit": <the starting line number of the Purpose and reading order section minus 1>}` into a JSON file and call `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <path to the JSON file above>`.
@@ -157,6 +163,9 @@ B-2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse
    A user rule more specific than the template stays as user content.
    When a dated fact differs from a template rule, do not treat it as a conflict; report that it may be a stale record.
    On the same topic, a user instruction narrower than the template is not a conflict; it stays as specific user content.
+   On the same topic, different scope is not a conflict.
+   For example, the template's concise tone and an existing "explain code in detail" differ in scope, so both stay.
+   When one side states an exception to the other, it stays as an exception, not a conflict.
    Collect only the items where judgment could differ and ask the user about them once; merge the rest by the criteria above.
    The final file form is as follows.
    `~/SOUL.md` in the Muse home folder holds the whole code block first, with kept user content after the code block under a `## Kept existing content` heading.
@@ -179,7 +188,8 @@ B-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check t
    Check that the kept content sits under the `## Kept existing content` heading.
    When the kept content holds a duplicate title (`# SOUL.md`, `# MEMORY.md`) or an old Work-start gate section, report it and get the user's confirmation before deleting anything.
    `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
-B-6. If the local folder being worked on is decided, read the Work-start order and Work-continuity checkpoint sections of [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of that local folder.
+B-6. If the local folder being worked on is decided, read the Work-start order and Work-continuity checkpoint sections of [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and the forced-rules and bootstrap sections of `AGENTS.md` at the root of that local folder.
+   When that folder's document has no such sections, read it in full and state that cost in the preparation report.
    If the local folder being worked on is not decided yet, do not choose one on your own.
    Read only as far as the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, check whether `checkpoint.md` exists in all four local folders, report that, and ask the user which folder to work in.
    Do not create or edit files in a specific folder before the folder is decided.
@@ -206,15 +216,22 @@ B-8. Report that preparation is complete.
    The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the repository-root-relative paths of documents actually read, the root-relative path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP connection to the user's Windows PC was checked, whether the Rider connection was checked (checked, not checked with the reason, or failed), and what work is being taken over.
    When Rider work is not needed, skip the Rider check and state the reason in the report.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
-   Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`; for the folder verified on the current PC, see the dated record in the Background section below), reading `account=`, `pid=`, `port=`, and `project=`, then sending MCP `initialize` and a tool listing to that relay port.
-   An example state file search runs `Get-ChildItem -Path "<verified folder from the Background record>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
+   Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`), reading `account=`, `pid=`, `port=`, and `project=`, then sending MCP `initialize` and a tool listing to that relay port.
+   In the 2026-12-17 check, the state file folder was `C:\Users\Muse\Desktop\Muse Work`.
+   On another PC, verify the actual folder first.
+   An example state file search runs `Get-ChildItem -Path "<verified state file folder>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
    When no file is in that folder, search under the work folder with the same file-name pattern again and report the absolute path found.
    When several state files exist, pick the one whose `account=` and `project=` match the work target, and check that the `pid=` process is alive.
    Example process check: run `Get-Process -Id <pid= value>` with the Windows-MCP `PowerShell` tool; an error means the process is dead.
    Do not use a dead process's state file.
    The address format is `http://<tailnet host name>:<port= value>/stream`.
+   Ordinary VM networking does not reach the tailnet directly, so from the VM send through the runtime HTTP proxy.
+   Proxy form: `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` then `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet host name>:<port= value>/stream"`, with body and headers following the Rider connection section of the connection log.
+   The first request to an address may wait for approval; while approval is pending, do not claim a timeout or retry.
    Confirm the tailnet host name by running `tailscale status` in the VM terminal and use the state file's `port=` value as the relay port; hardcode neither.
-   In the `tailscale status` output, read the host name on the PC device line, and state the confirmed name and how it was queried in the report.
+   Device lines in the `tailscale status` output have the form `<name>\t<IP>`.
+   The PC device line is the one whose name matches the work-target PC; when the name alone does not settle it, report with the IP and do not guess.
+   State the confirmed name and how it was queried in the report.
    When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
    Send `initialize` to that address first, and when it succeeds, list the tools at the same address.
    The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).

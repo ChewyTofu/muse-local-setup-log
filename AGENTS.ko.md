@@ -73,14 +73,17 @@ Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로
 그 경우 아래 GitHub 폴백으로 성격·말투와 읽기 관문 복사까지만 하고, 없는 전제 조건을 적어 보고한 뒤 멈춥니다.
 전제 조건 목록은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
 
-최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`, 아래 저장소 위치 표, 아래 배경 절의 상태 파일 위치 기록 줄입니다.
-저장소 위치 표와 상태 파일 위치 기록 줄은 A-1, B-7, B-8 절차에 필요한 실제 값을 얻기 위해 최소 읽기 경로에 포함합니다.
+최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 중 강제 규칙·부트스트랩에 해당하는 절, 아래 저장소 위치 표입니다.
+저장소 위치 표는 A-1, B-7 절차에 필요한 실제 값을 얻기 위해 최소 읽기 경로에 포함합니다.
+상태 파일 확인 폴더 값은 B-8에 날짜 있는 확인 값으로 직접 적어, 배경 절을 최소 경로에서 읽지 않아도 됩니다.
 준비 완료 판단은 이 최소 읽기 경로를 기준으로 하며, 세 문서 전체를 읽으라는 뜻이 아닙니다.
 A-1에서 읽은 범위는 B-1에서 다시 읽지 않고 재사용합니다.
 나머지 절은 해당 작업을 할 때 읽습니다.
 전체를 한 번에 읽지 않습니다.
 절을 찾을 때는 제목 줄을 검색해 그 절만 읽습니다.
-제목 줄 검색은 Windows-MCP `PowerShell` 도구로 `Select-String -Path "<확인한 문서 절대 경로>" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }` 형태를 실행해 제목과 줄 번호만 받습니다.
+제목 줄 검색은 A-1 읽기보다 먼저 합니다.
+제목 줄 검색은 Windows-MCP `PowerShell` 도구로 코드 블록 안 제목을 제외해 실행합니다.
+예시는 `$in=$false; $n=0; Get-Content "<확인한 문서 절대 경로>" | ForEach-Object { $n++; if ($_ -match '^```') { $in=-not $in } elseif (-not $in -and $_ -match '^## ') { "$n`: $_" } }` 형태이며, 제목과 줄 번호만 받습니다.
 파일 읽기 도구의 줄 범위 인자(`offset`과 `limit`)로 해당 절 범위만 읽고, 줄 범위를 모르면 제목 검색 결과의 줄 번호부터 다음 제목 전까지 읽습니다.
 코드 블록 안의 제목은 절 경계로 보지 않습니다.
 예를 들어 muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절은 형식 코드 블록 안 제목까지 포함해 다음 실제 절인 묶음 호출 절 전까지 읽습니다.
@@ -92,7 +95,10 @@ A-1. 먼저 Windows-MCP 연결로 도구 목록(`tools/list`)을 조회합니다
    첫 호출은 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools` 하나입니다.
    같은 대화에서 이미 도구 목록을 조회했으면 다시 조회하지 않고 그 결과를 재사용합니다.
    응답이 오면 읽기 전용 호출 하나로 muse-local-setup-log 루트의 `AGENTS.ko.md`가 읽히는지 확인합니다.
-   호출에 넣는 실제 절대 경로는 저장소 위치 표의 현재 PC 확인 값에서 가져오고, 없으면 실제 루트 위치를 먼저 확인합니다.
+   GitHub 링크로 이 문서를 이미 받았으면 그 문서 안 저장소 위치 표에서 실제 절대 경로를 가져옵니다.
+   로컬 파일만 받았고 절대 경로를 모르면, 표를 읽기 전에 파일명 검색으로 루트 위치를 먼저 찾습니다.
+   파일명 검색 예시는 Windows-MCP `PowerShell` 도구로 `Get-ChildItem -Path "<검색 시작 폴더>" -Recurse -Filter "AGENTS.ko.md" | Select-Object -ExpandProperty FullName`을 실행하는 것입니다.
+   찾은 경로가 여럿이면 muse-local-setup-log 루트인지 제목과 링크로 확인하고, 하나로 정해지지 않으면 추측하지 말고 보고합니다.
    개별 도구 호출은 인자를 JSON 파일에 적어 `call-tool --name <도구 이름> --arguments-file <JSON 파일 경로>`로 보내며, 도구 인자는 조회한 도구 설명과 스키마를 따르고 추측하지 않습니다.
    파일 읽기 예시는 다음과 같습니다.
    JSON 파일에 `{"mode": "read", "path": "<확인한 muse-local-setup-log 루트 절대 경로>\\AGENTS.ko.md", "offset": 1, "limit": <목적과 읽는 순서 절 시작 줄 번호에서 1을 뺀 값>}`을 적고, `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <위 JSON을 적은 파일 경로>`로 호출합니다.
@@ -157,6 +163,9 @@ B-2. 복사하기 전에 기존 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`�
    템플릿보다 구체적인 사용자 규칙은 사용자 내용으로 남깁니다.
    날짜가 있는 사실과 템플릿 규칙이 다르면 충돌로 보지 않고, 낡은 기록일 수 있다고 보고합니다.
    같은 주제라도 템플릿보다 좁은 범위의 사용자 지시는 충돌이 아니라 구체적인 사용자 내용으로 남깁니다.
+   같은 주제라도 적용 범위가 다르면 충돌이 아닙니다.
+   예를 들어 템플릿의 간결한 말투와 기존 파일의 "코드 설명은 자세히"는 범위가 달라 둘 다 남깁니다.
+   한쪽이 다른 쪽의 예외를 명시하면 충돌이 아니라 예외로 남깁니다.
    판단이 갈리는 항목만 모아 한 번에 사용자 확인을 받고, 나머지는 위 기준으로 합칩니다.
    최종 파일 형태는 다음과 같습니다.
    Muse 홈 폴더의 `~/SOUL.md`는 코드 블록 전체를 먼저 놓고, 남긴 사용자 내용은 코드 블록 뒤에 `## 남긴 기존 내용` 제목 아래에 둡니다.
@@ -179,7 +188,8 @@ B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어,
    남긴 내용은 `## 남긴 기존 내용` 제목 아래에 있는지 확인합니다.
    남긴 내용에 중복 제목(`# SOUL.md`, `# MEMORY.md`)이나 옛 작업 시작 관문 절이 있으면, 지우기 전에 보고하고 사용자 확인을 받습니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
-B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
+B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 중 작업 시작 강제 규칙·부트스트랩에 해당하는 절을 읽습니다.
+   그런 절이 없는 폴더 문서는 전체를 읽되, 그 비용을 준비 완료 보고에 적습니다.
    작업할 로컬 폴더가 아직 정해지지 않았으면 임의로 고르지 않습니다.
    muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
    폴더가 정해지기 전에는 특정 폴더의 파일을 만들거나 고치지 않습니다.
@@ -206,15 +216,22 @@ B-8. 준비 완료를 보고합니다.
    보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 저장소 루트 기준 경로, 확인한 `checkpoint.md`의 루트 기준 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP 연결 확인 여부, Rider 연결 확인 여부(확인함, 확인 안 함과 그 이유, 실패 중 하나), 이어받을 작업을 적습니다.
    Rider 작업이 필요 없으면 Rider 확인을 건너뛰고 그 이유를 보고에 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
-   Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`, 현재 PC 확인 폴더는 아래 배경 절의 날짜 있는 기록 참조) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
-   상태 파일 검색 예시는 Windows-MCP `PowerShell` 도구로 `Get-ChildItem -Path "<배경 절 기록의 확인 폴더>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName`을 실행하는 것입니다.
+   Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
+   2026-12-17 확인에서 상태 파일 확인 폴더는 `C:\Users\Muse\Desktop\Muse Work`였습니다.
+   다른 PC에서는 실제 폴더를 먼저 확인합니다.
+   상태 파일 검색 예시는 Windows-MCP `PowerShell` 도구로 `Get-ChildItem -Path "<확인한 상태 파일 폴더>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName`을 실행하는 것입니다.
    그 폴더에 없으면 작업 폴더 아래를 같은 파일명 패턴으로 다시 찾고, 찾은 절대 경로를 보고합니다.
    상태 파일이 여럿이면 `account=`와 `project=`가 작업 대상과 맞는 것을 고르고, `pid=` 프로세스가 살아 있는지 확인합니다.
    프로세스 확인 예시는 Windows-MCP `PowerShell` 도구로 `Get-Process -Id <pid= 값>`을 실행하는 것이며, 오류가 나면 죽은 프로세스로 봅니다.
    죽은 프로세스의 상태 파일은 쓰지 않습니다.
    접속 주소 형식은 `http://<tailnet 호스트 이름>:<port= 값>/stream`입니다.
+   VM의 일반 네트워크로는 tailnet에 직접 닿지 않으므로, VM에서는 런타임 HTTP 프록시를 거쳐 보냅니다.
+   프록시 형태는 `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` 뒤 `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet 호스트 이름>:<port= 값>/stream"`이며, 본문과 헤더는 연결 기록의 Rider 연결 절을 따릅니다.
+   처음 닿는 주소는 승인 대기가 생길 수 있으며, 승인 중에는 시간 초과로 단정하거나 재시도하지 않습니다.
    tailnet 호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 확인하고, 중계 포트는 상태 파일의 `port=` 값을 쓰며, 둘 다 하드코딩하지 않습니다.
-   `tailscale status` 출력에서 PC 기기 줄의 호스트 이름을 읽고, 확인한 이름과 조회 방법을 보고에 적습니다.
+   `tailscale status` 출력의 기기 줄은 `<이름>\t<IP>` 형태입니다.
+   PC 기기 줄은 이름이 상태 파일과 작업 대상 PC와 맞는 줄이며, 이름만으로 정해지지 않으면 IP와 함께 보고하고 추측하지 않습니다.
+   확인한 이름과 조회 방법을 보고에 적습니다.
    VM에서 그 명령을 쓸 수 없으면 호스트 이름을 추측하지 말고, 확인하지 못한 범위로 보고합니다.
    그 주소로 `initialize`를 먼저 보내고, 성공하면 같은 주소로 도구 목록을 조회합니다.
    세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.

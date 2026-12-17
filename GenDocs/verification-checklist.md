@@ -23,6 +23,7 @@ Check the following before committing.
 - [ ] Each `.slnx` folder matches the actual path, and every registered path exists.
 - [ ] No old filename, moved path, or deleted document name remains anywhere in the documents.
 - [ ] The same content is written in only one source document, and other documents link to it.
+- [ ] The intentionally copied checkpoint path table and polling interval numbers match across the entry document, work-rules, and the memory code block.
 - [ ] MCP tool usage, call examples, and argument descriptions are not copied into documents, and the source is pointed to as the tool descriptions and argument schemas from MCP `tools/list`.
 - [ ] The tools and connectors snapshot documents were not partially updated, and any stale marking was reflected in both Korean and English.
 - [ ] The README contains only the introduction and document list, the checklist only pre-commit items, and troubleshooting only causes and workarounds.

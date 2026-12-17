@@ -174,8 +174,14 @@ Rider 연결 절차는 다음 순서입니다.
 3. `pid=` 줄의 프로세스가 실제로 살아 있는지 확인합니다.
    죽은 프로세스의 상태 파일은 낡은 파일로 보고 연결에 쓰지 않습니다.
 4. tailnet 호스트 이름과 `port=` 값으로 `http://<tailnet 호스트 이름>:<중계 포트>/stream`에 MCP `initialize`를 보냅니다.
+   VM의 일반 네트워크로는 tailnet에 직접 닿지 않으므로, VM에서는 런타임 HTTP 프록시를 거쳐 보냅니다.
+   프록시 형태는 `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` 뒤 `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet 호스트 이름>:<중계 포트>/stream"`입니다.
+   처음 닿는 주소는 승인 대기가 생길 수 있으며, 승인 중에는 시간 초과로 단정하거나 재시도하지 않습니다.
    `<tailnet 호스트 이름>`과 `<중계 포트>`는 실제 값으로 바꿉니다.
-   호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 PC 기기 줄에서 읽고, 중계 포트는 상태 파일로 확인하며 하드코딩하지 않습니다.
+   호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 읽습니다.
+   출력의 기기 줄은 `<이름>\t<IP>` 형태이며, PC 기기 줄은 이름이 작업 대상 PC와 맞는 줄입니다.
+   이름만으로 정해지지 않으면 IP와 함께 보고하고 추측하지 않습니다.
+   중계 포트는 상태 파일로 확인하며 하드코딩하지 않습니다.
    VM에서 그 명령을 쓸 수 없으면 호스트 이름을 추측하지 말고 확인하지 못한 범위로 보고합니다.
    요청은 HTTP POST이며 헤더는 `Content-Type: application/json`과 `Accept: application/json, text/event-stream`입니다.
    본문 예시는 `{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "muse", "version": "1.0"}}}`입니다.
