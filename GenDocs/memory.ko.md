@@ -19,6 +19,7 @@ muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
 
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 가장 먼저 실린다.
 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는 아래 순서를 끝내기 전에는, 아래 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않는다.
+기억 초기화 뒤 부트스트랩 중에는 muse-local-setup-log/AGENTS.ko.md의 A 단계와 B 단계 순서를 따르고, 이 관문 순서는 부트스트랩이 끝난 뒤부터 적용한다.
 
 1. 첫 호출은 VM 홈 폴더 도우미 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`로 Windows-MCP 도구 목록을 조회하는 것이며, 응답이 오면 muse-local-setup-log 루트의 `AGENTS.ko.md`를 읽는다.
    2026-12-17 확인 값인 루트 위치는 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`이며, 그 위치에 없으면 실제 루트 위치를 확인해 보고한다.
@@ -45,7 +46,7 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 현재 PC에서 확인한 각 루트 위치는 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 날짜 있는 확인 값을 쓴다.
 이 표는 문서를 읽기 전에도 체크포인트를 찾아야 해서 의도적으로 복사한 것이며, 원본은 muse-local-setup-log/GenDocs/work-rules.ko.md 위치 표다.
 
-부트스트랩에서는 muse-local-setup-log/AGENTS.ko.md의 부트스트랩 절과 작업 시작 강제 규칙, work-rules의 작업 시작 순서와 체크포인트 절, 작업할 폴더의 `AGENTS.ko.md`를 먼저 읽고, 공통 문서 규칙은 문서를 고치기 전에, 연결 기록은 연결 실패나 Rider 작업 때 읽는다.
+부트스트랩에서는 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙과 부트스트랩 절을 먼저 읽고, `~/SOUL.md`와 `~/MEMORY.md` 복사와 검증을 마친 뒤, work-rules의 작업 시작 순서와 체크포인트 절과 작업할 폴더의 `AGENTS.ko.md`를 읽으며, 공통 문서 규칙은 문서를 고치기 전에, 연결 기록은 연결 실패나 Rider 작업 때 읽는다.
 체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 muse-local-setup-log 루트 기준 `GenDocs/work-rules.ko.md`의 작업 연속성 체크포인트 절이다.
 
 ## 항상 지킬 것

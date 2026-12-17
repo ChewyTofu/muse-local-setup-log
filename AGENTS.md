@@ -199,12 +199,12 @@ B-6. If the local folder being worked on is decided, read the Work-start order a
    If the local folder being worked on is not decided yet, do not choose one on your own.
    Read only as far as the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, check whether `checkpoint.md` exists in all four local folders, report that, and ask the user which folder to work in.
    Do not create or edit files in a specific folder before the folder is decided.
+   When the answer decides the folder, read the relevant sections of `AGENTS.md` at that folder root and continue from B-7, without re-checking the `checkpoint.md` existence already checked for all four folders.
    For the original document per task, follow the Purpose and reading order section of muse-local-setup-log/AGENTS.md.
 B-7. Check whether `checkpoint.md` exists in the local folder being worked on.
-   The checkpoint path is `checkpoint.md` relative to each repository root.
-   For Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes alike, look for `checkpoint.md` directly under each root folder.
+   The checkpoint path follows the [location table in muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#location), already read in B-6.
    Build the actual absolute path from the root location in the current-PC verified values in the repository location table plus `checkpoint.md`; when the root location differs, the actual location wins.
-   This path is intentionally copied into the location table in muse-local-setup-log/GenDocs/work-rules.md and the gate table in muse-local-setup-log/GenDocs/memory.md as well, because it must be findable before the documents are read.
+   The location table is intentionally copied into the gate table in muse-local-setup-log/GenDocs/memory.md as well, because checkpoints must be findable before the documents are read.
    When copies disagree, treat the location table in muse-local-setup-log/GenDocs/work-rules.md as the original and fix the copies.
    The format and update and deletion timing follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
    Check existence by querying the verified actual absolute path with the `info` mode of the Windows-MCP `FileSystem` tool.
@@ -219,6 +219,7 @@ B-7. Check whether `checkpoint.md` exists in the local folder being worked on.
    If `checkpoint.md` does not exist, report that there is no record to take over.
    Do not overwrite or revert the user's uncommitted changes.
 B-8. Report that preparation is complete.
+   When the name and form-of-address question in B-9 is needed, include it in this preparation-complete report, and record the date asked after the report.
    The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the repository-root-relative paths of documents actually read, the root-relative path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP connection to the user's Windows PC was checked, whether the Rider connection was checked (checked, not checked with the reason, or failed), and what work is being taken over.
    When Rider work is not needed, skip the Rider check and state the reason in the report.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
@@ -241,10 +242,13 @@ B-8. Report that preparation is complete.
    The first request to an address may wait for approval.
    The approval-waiting sign is the command stopped with no response while a user approval request is showing.
    In that state, do not claim a timeout or send the same command again; wait until the user approves or declines.
+   Approval waiting has no arbitrarily set time limit, so do not give up or retry merely because it takes long.
    When approval finishes, judge from the response of the stopped command; when it is declined or the response ends in failure, report that result.
    Confirm the tailnet host name by running `tailscale status` in the VM terminal and use the state file's `port=` value as the relay port; hardcode neither.
    Device lines in the `tailscale status` output have the form `<name>\t<IP>`.
    The PC device line is the one whose device name matches the first name part of the registered Windows-MCP connection host.
+   Confirm the registered connection host from the `api_hosts` value in `~/workspace/custom-connectors/custom.windows-mcp/CONNECTOR.md` in the VM home folder.
+   When that file or value is missing, report all device lines from `tailscale status` and do not guess.
    For example, when the connection host has the form `<name>.tail<...>.ts.net`, pick the device line with the same `<name>`.
    When no such line exists or several do, report the names with their IPs and do not guess.
    State the confirmed name and how it was queried in the report.
@@ -256,6 +260,7 @@ B-9. User information lives in `~/USER.md` in the Muse home folder.
    If `~/USER.md` is empty, do not guess a name, a form of address, or a time zone to fill it in.
    Write only verified facts.
    This user speaks Korean and the time zone is Asia/Seoul; add other information only when the user says it.
+   When Korean and Asia/Seoul are not in `~/USER.md`, writing those two verified facts is part of B-9; when they are already there, do not write them again.
    An empty name, form of address, agent name, or character is not a gap; it is a state that has not been decided yet.
    Before asking, first check whether `~/USER.md` in the Muse home folder already records that the question was asked; when the record exists, do not ask again.
    When there is no record, ask once in the preparation-complete report, work with them left empty when there is no answer, and do not ask again in the next conversation.
@@ -506,6 +511,7 @@ Check the actual path on another Windows PC.
 Before using a local path in the table, verify that the local path and `AGENTS.ko.md` at the root of that local path actually exist.
 Only `Unreal-Notes` is under the main account folder, so the restricted `muse` account may have different access to it.
 The `AGENTS.ko.md` links in the table are GitHub addresses; when the local folder can be read, do not open those links, but read `AGENTS.ko.md` at the root of the local path.
+When a folder is not at a table path or the actual root differs, verify all four folders by whether the title and links of the root `AGENTS.ko.md` found by file-name search match the repository, and report instead of guessing when it cannot be narrowed to one.
 
 | Repository             | Local path                                                 | AGENTS.ko.md                                                                               | GitHub                                                                                |
 | ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |

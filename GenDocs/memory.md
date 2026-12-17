@@ -19,6 +19,7 @@ The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](so
 
 `~/MEMORY.md` in the Muse home folder loads first in every conversation.
 For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, make no tool calls other than reading the documents below, checking the connection, and checking whether `checkpoint.md` exists, until this order is finished.
+During bootstrap after a memory reset, follow the step A and step B order in muse-local-setup-log/AGENTS.md; this gate order applies only after bootstrap ends.
 
 1. The first call lists the Windows-MCP tools with the VM home folder helper `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`; when it responds, read `AGENTS.md` at the muse-local-setup-log root.
    The root location verified on 2026-12-17 is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; when it is not there, confirm the actual root location and report it.
@@ -45,7 +46,7 @@ For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-lo
 For each root location verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
 This table is intentionally copied because checkpoints must be findable before the documents are read; the original is the location table in muse-local-setup-log/GenDocs/work-rules.md.
 
-During bootstrap, first read the Bootstrap section and forced work-start rules of muse-local-setup-log/AGENTS.md, the Work-start order and checkpoint sections of work-rules, and `AGENTS.md` of the folder being worked on; read the common documentation rules before editing documents, and the connection log when the connection fails or Rider work is needed.
+During bootstrap, first read the forced work-start rules and Bootstrap section of muse-local-setup-log/AGENTS.md, finish copying and verifying `~/SOUL.md` and `~/MEMORY.md`, then read the Work-start order and checkpoint sections of work-rules and `AGENTS.md` of the folder being worked on; read the common documentation rules before editing documents, and the connection log when the connection fails or Rider work is needed.
 The original for checkpoint format, update timing, and deletion timing is the Work-continuity checkpoint section of `GenDocs/work-rules.md` relative to the muse-local-setup-log root.
 
 ## Always follow

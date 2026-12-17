@@ -184,11 +184,14 @@ The Rider connection procedure is as follows.
    The first request to an address may wait for approval.
    The approval-waiting sign is the command stopped with no response while a user approval request is showing.
    In that state, do not claim a timeout or send the same command again; wait until the user approves or declines.
+   Approval waiting has no arbitrarily set time limit, so do not give up or retry merely because it takes long.
    When approval finishes, judge from the response of the stopped command; when it is declined or the response ends in failure, report that result.
    Replace `<tailnet host name>` and `<relay port>` with the actual values.
    Read the host name by running `tailscale status` in the VM terminal.
    Device lines have the form `<name>\t<IP>`.
    The PC device line is the one whose device name matches the first name part of the registered Windows-MCP connection host.
+   Confirm the registered connection host from the `api_hosts` value in `~/workspace/custom-connectors/custom.windows-mcp/CONNECTOR.md` in the VM home folder.
+   When that file or value is missing, report all device lines from `tailscale status` and do not guess.
    For example, when the connection host has the form `<name>.tail<...>.ts.net`, pick the device line with the same `<name>`.
    When no such line exists or several do, report the names with their IPs and do not guess.
    Verify the relay port from the state file, and hardcode neither.
