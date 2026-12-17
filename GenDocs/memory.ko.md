@@ -36,7 +36,7 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 | rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
-| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (`<목표 폴더 이름>`은 `~/workspace/goals/` 아래 실제 폴더 이름으로 바꾸고, 모르면 목록을 확인해 고릅니다) |
+| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (목표 폴더 이름을 모르면 `~/workspace/goals/*/hidden_files/checkpoint.md` 패턴으로 모두 찾아 확인합니다) |
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 부트스트랩에서는 muse-local-setup-log/AGENTS.ko.md의 부트스트랩 절과 작업 시작 강제 규칙, work-rules의 작업 시작 순서와 체크포인트 절, 작업할 폴더의 `AGENTS.ko.md`를 먼저 읽고, 공통 문서 규칙은 문서를 고치기 전에, 연결 기록은 연결 실패나 Rider 작업 때 읽는다.
@@ -55,7 +55,7 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 - 완료 보고에는 바뀐 로컬 폴더와 문서를 절대 경로로 적고, 목록을 `등`으로 줄이지 않으며, 복사해 쓸 표와 문장은 파일로 준다.
 - 위임 지시에는 범위, 읽기 순서, 배치와 폴링 규칙, 체크포인트 절차를 넣는다.
 - 무료 토큰만 쓰고, 유료 플랜이나 유료 모델 사용을 전제로 하지 않는다.
-  남은 토큰과 플랜은 Muse 구독·사용량 화면이나 사용자에게 확인하고, 확인할 수 없으면 유료 사용이 필요한 작업을 시작하지 않고 확인하지 못했다고 보고한다.
+  남은 토큰을 확인할 화면이 없으면 매번 묻지 않고, 유료 사용이 필요할 수 있는 작업을 시작하기 전에만 사용자에게 확인하며, 그 밖의 작업은 무료 범위라고 전제하지 말고 평소대로 진행한다.
 
 ## 사실
 

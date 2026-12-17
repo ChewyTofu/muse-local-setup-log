@@ -35,7 +35,7 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 | rider-mcp-bridge local folder work | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log local folder work | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes local folder work | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
-| Goal work | `~/workspace/goals/<goal folder name>/hidden_files/checkpoint.md` in the Muse workspace (replace `<goal folder name>` with an actual folder name under `~/workspace/goals/`; when unknown, list that folder and choose) |
+| Goal work | `~/workspace/goals/<goal folder name>/hidden_files/checkpoint.md` in the Muse workspace (when the goal folder name is unknown, find and check all matches of `~/workspace/goals/*/hidden_files/checkpoint.md`) |
 | Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
 
 - Never add `checkpoint.md` to git and never commit `checkpoint.md`.

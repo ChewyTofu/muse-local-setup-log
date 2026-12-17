@@ -35,7 +35,7 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 | rider-mcp-bridge 로컬 폴더 작업 | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log 로컬 폴더 작업 | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes 로컬 폴더 작업 | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
-| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (`<목표 폴더 이름>`은 `~/workspace/goals/` 아래 실제 폴더 이름으로 바꾸고, 모르면 목록을 확인해 고릅니다) |
+| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (목표 폴더 이름을 모르면 `~/workspace/goals/*/hidden_files/checkpoint.md` 패턴으로 모두 찾아 확인합니다) |
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 - `checkpoint.md`는 git에 add하지 않고 커밋하지 않습니다.

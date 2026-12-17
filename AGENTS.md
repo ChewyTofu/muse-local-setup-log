@@ -33,6 +33,15 @@ Finishing the order below settles personality and tone, the reading-enforcement 
 This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 For projects outside the four local folders, follow the rules document at the root of the project being worked on first.
 
+The connection itself is a prerequisite outside the documents.
+Without a registered Windows-MCP connection, an agent cannot create the connection from documents alone.
+In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
+The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
+
+The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on.
+Read the remaining sections when doing the work they cover.
+Do not read everything at once.
+
 The first-access order is fixed as follows.
 1. First list the tools (`tools/list`) through the Windows-MCP connection.
    The first-call example is that single tool listing; when it responds, check with one read-only call whether `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md` can be read.
@@ -73,6 +82,7 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
    Same-meaning example: an existing "answer briefly" and the template's concise-tone rule mean the same, so merge them into the one template sentence.
    Conflict example: an existing "always explain at length" conflicts with the template's concise-tone rule, so get the user's confirmation.
    User-content example: a name and form of address the user set stay even when they are not in the template.
+   When it cannot be established with confidence that the meaning is the same, treat it as a conflict and get the user's confirmation.
    Do not overwrite an existing file before that confirmation.
 3. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
    Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
@@ -94,10 +104,14 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
 8. Report that preparation is complete.
    The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the absolute paths of documents actually read, the absolute path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP and Rider connections to the user's Windows PC were checked, and what work is being taken over.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
+   Checking the Rider connection means finding the state file (`C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge-<instance>.txt`, folder as verified on 2026-12-17), reading `account=`, `pid=`, and `port=`, then sending MCP `initialize` and a tool listing to that relay port.
+   The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).
 9. User information lives in `~/USER.md` in the Muse home folder.
    If `~/USER.md` is empty, do not guess a name, a form of address, or a time zone to fill it in.
    Write only verified facts.
    This user speaks Korean and the time zone is Asia/Seoul; add other information only when the user says it.
+   An empty name, form of address, agent name, or character is not a gap; it is a state that has not been decided yet.
+   Ask once in the preparation-complete report, and work with them left empty when there is no answer.
 
 ## Purpose and reading order of muse-local-setup-log/AGENTS.md
 

@@ -33,6 +33,15 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
 네 로컬 폴더 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
 
+연결 자체는 문서 밖 전제입니다.
+Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로 연결을 만들 수 없습니다.
+그 경우 아래 GitHub 폴백으로 성격·말투와 읽기 관문 복사까지만 하고, 없는 전제 조건을 적어 보고한 뒤 멈춥니다.
+전제 조건 목록은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
+
+최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`입니다.
+나머지 절은 해당 작업을 할 때 읽습니다.
+전체를 한 번에 읽지 않습니다.
+
 첫 접근 순서는 다음으로 고정합니다.
 1. 먼저 Windows-MCP 연결로 도구 목록(`tools/list`)을 조회합니다.
    첫 호출 예시는 도구 목록 조회 하나이며, 응답이 오면 읽기 전용 호출 하나로 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`가 읽히는지 확인합니다.
@@ -73,6 +82,7 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
    같은 뜻의 예: 기존 파일의 "짧게 답해"와 템플릿의 간결한 말투 규칙은 같은 뜻이라 템플릿 문장 하나로 합칩니다.
    충돌의 예: 기존 파일의 "항상 길게 설명해"와 템플릿의 간결한 말투 규칙은 충돌이라 사용자 확인을 받습니다.
    사용자 내용의 예: 사용자가 정한 이름과 호칭은 템플릿에 없어도 지우지 않고 남깁니다.
+   같은 뜻인지 확신할 수 없으면 같은 뜻으로 보지 않고 충돌로 취급해 사용자 확인을 받습니다.
    확인 전에는 기존 파일을 덮어쓰지 않습니다.
 3. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
    muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
@@ -94,10 +104,14 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 8. 준비 완료를 보고합니다.
    보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 절대 경로, 확인한 `checkpoint.md` 절대 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP와 Rider 연결 확인 여부, 이어받을 작업을 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
+   Rider 연결 확인은 상태 파일(`C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge-<instance>.txt`, 2026-12-17 확인 기준 폴더) 찾기, `account=`와 `pid=`와 `port=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
+   세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.
 9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    `~/USER.md`가 비어 있으면 이름, 부를 이름, 시간대를 추측해 채우지 않습니다.
    확인된 사실만 적습니다.
    이 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 그 밖의 정보는 사용자가 말할 때만 추가합니다.
+   이름, 호칭, 에이전트 이름과 캐릭터가 비어 있는 것은 누락이 아니라 아직 정해지지 않은 상태입니다.
+   준비 완료 보고에서 한 번만 묻고, 답이 없으면 비워 둔 채로 작업합니다.
 
 ## muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서
 
