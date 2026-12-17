@@ -102,22 +102,20 @@ flowchart TD
 |--------------------------------------------|------------------------------|---------------------------------------------------------|
 | PC files, commands, screen checks          | Windows-MCP                  | It runs inside the limited-account boundary.            |
 | Several PC steps in order                  | Windows-MCP `Batch`          | Batch only when steps can be decided in advance.        |
-| Long commands, kept folder and environment | Windows-MCP `Terminal`       | The server holds the session, so state persists.        |
-| Several files at once                      | Bundled file transfer        | Permissions and hashes are checked per file.            |
+| Long commands, kept folder and environment | Windows-MCP `Terminal`       | Open a session only when state must persist.            |
+| Several files at once                      | Bundled file transfer        | Do not call once per file.                              |
 | Rider projects, builds, configurations     | Rider tools and `batch_call` | Distinguish account, instance, and project first.       |
 | Markdown problem checks                    | Rider Problems window        | An empty result alone does not prove no problems.       |
 | Document formatting                        | Manual alignment             | `reformat_file` cannot handle Solution Items documents. |
 
 - `Batch` and `batch_call` are independent.
   Neither batch can contain the other side's tools.
-- Batches stop at the first failure by default.
-  Disable stopping only when continuing past failure is intended.
-- `expect` checks whether a step result matches what was expected.
-  A mismatch is a failure of that step.
-- There is no result size limit by default.
-  Limits exist only when the caller passes them as arguments.
+- Decide explicitly before the call whether to continue past a failure.
+  Do not rely on the default behavior.
+- Do not impose a result size limit without instruction.
+  When a limit is needed, the caller decides it after stating the reason.
 - Do not guess tool argument names.
-  Read the tool description or schema first.
+  Follow [Common documentation rules](#common-documentation-rules) for where the source is.
 - Do not hardcode ports or paths.
   Read the Rider relay port from the instance state file.
 
@@ -170,10 +168,8 @@ An instance is one running Rider process.
 A project is the solution or folder that Rider has open.
 Two accounts or two Riders can open the same project, so state which account, instance, and project a verification result came from.
 Distinguish instances by the rider-mcp-bridge per-instance state file `rider-mcp-bridge-<instance>.txt`.
-Use its `account=`, `instance=`, `pid=`, `port=`, and `project=` lines to confirm the account, instance, process, relay port, and open projects.
-`port=stopped` means that instance's relay is off.
-Follow [Rider connection in the local connection log](GenDocs/local-connection-log.md#rider-connection) for the state file location and relay connection method.
-A Rider tool call's `rootFolder` must match one of the state file's `project=` lines.
+Do not guess the account, instance, or project without reading the state file.
+Follow [Rider connection in the local connection log](GenDocs/local-connection-log.md#rider-connection) for what each state file line means and for the relay connection method.
 
 ## Common documentation rules
 
@@ -204,6 +200,9 @@ Write it in one source document and link to it from the others.
 - The Korean edition says `> 대상: 사용자용 문서입니다.` or `> 대상: 에이전트용 문서입니다.`
 - Each document picks one primary audience, users or agents.
 - Content the other audience needs is linked to its source document, not copied.
+- Do not copy MCP tool usage, call examples, or argument descriptions into documents.
+  The tool descriptions and argument schemas from MCP `tools/list` are the source.
+  Documents keep why something was built, boundaries, reading order, rule hierarchy, recovery steps, project-specific judgment, and verification steps.
 - Korean documents are the source of truth.
 - `AGENTS.ko.md` is the source and `AGENTS.md` is the English version.
 - Always keep `AGENTS.ko.md` and `AGENTS.md` at the repository root.
@@ -304,7 +303,6 @@ muse-local-setup-log.slnx
 - Follow [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md) for verified problem causes and workarounds.
 - Update that document only when Rider or MCP tool behavior is verified to differ from its description, a cause and workaround are newly verified, or an existing workaround changes.
 - Do not put one-off errors or unverified guesses in that document.
-- Find heading lines with `search_regex` and the pattern `^#{1,6} `.
 - Distinguish the actual account, instance, and project when verifying.
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.

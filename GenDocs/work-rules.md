@@ -30,12 +30,8 @@ For example, if a lookup result decides what to edit, do not put the lookup and 
 Windows-MCP `Batch` and Rider `batch_call` are independent batched calls.
 Tools from one cannot be placed inside the other's bundle.
 Multi-file transfer is also a separate transfer method.
-`expect` is a condition that checks whether a step result matches what was expected.
-A string must be contained in the result.
-A field condition requires the named field value to match.
-A mismatch is treated as that step failing.
-By default, the bundle stops at the first failure.
-When an overall time limit is needed, use `timeout_seconds` in Windows-MCP `Batch` or `timeoutSeconds` in Rider `batch_call`.
+Decide explicitly before the call whether to continue past a failure and whether an overall time limit is needed.
+Do not copy detailed usage such as step-result checks, stopping behavior, or limit arguments into documents, per [Common documentation rules](../AGENTS.md#common-documentation-rules).
 
 ## Starting work
 

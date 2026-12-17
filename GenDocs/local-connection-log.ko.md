@@ -152,8 +152,8 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 파일이 없으면 �
 
 2026-12-16 확인에서는 VM에서 tailnet 호스트 이름 `pc`와 상태 파일의 중계 포트로 `http://pc:<중계 포트>/stream`에 MCP `initialize`를 보내 연결을 확인했습니다.
 호스트 이름은 이 PC의 tailnet 이름이므로, 다른 PC에서는 Tailscale 상태로 실제 이름을 확인합니다.
-`initialize` 뒤에는 `notifications/initialized`를 보내고, 응답의 세션 ID를 이후 요청 헤더에 붙입니다.
-연결 뒤에는 `tools/list`로 도구 목록이 오는지 확인합니다.
-세션이 만료되어 404가 오면 다시 `initialize`부터 합니다.
+연결 뒤에는 도구 목록 조회로 실제로 응답하는지 확인합니다.
+세션이 만료되면 기존 세션을 재사용하지 말고 처음부터 다시 연결합니다.
+프로토콜 세부 절차는 이 문서에 복사하지 않습니다.
 플러그인 도구 목록과 사용법의 원본은 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) 저장소 문서입니다.
 이 문서에는 그 기능 목록과 버전을 복사하지 않습니다.

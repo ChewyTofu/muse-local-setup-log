@@ -152,8 +152,8 @@ The internal MCP endpoint is also fetched from Rider by the plugin instead of be
 
 In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` to `http://pc:<relay port>/stream` with the tailnet host name `pc` and the relay port from the state file.
 The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
-After `initialize`, send `notifications/initialized` and attach the session ID from the response to later request headers.
-After connecting, verify that `tools/list` returns the tool list.
-If the session expires and returns 404, start again from `initialize`.
+After connecting, verify with a tool list lookup that it actually responds.
+If the session expires, do not reuse the old session and connect again from the start.
+Detailed protocol steps are not copied into this document.
 The source for the plugin tool list and usage is the [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation.
 This document does not copy that feature list or version.
