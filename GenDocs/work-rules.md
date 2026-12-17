@@ -244,3 +244,12 @@ When switching from the default tool to another, leave in the report why the ori
 - Do not report a failed step as if it succeeded.
 - If a document differs from reality, verify from actual evidence, then fix the document.
 - Do not write unverified content into documents as a guess.
+
+## Open-decision management
+
+Items the user has not decided yet go in the open-decisions section of that local folder's root `AGENTS.md`.
+Each open item states what is to be decided, the current state, and what not to do before the decision.
+When a decision is made, remove the open item in the same task and record the decision in its proper place in the relevant rule or document.
+After recording a decision, search the documents to confirm no open-decision wording about it remains.
+When no open items remain, remove the open-decisions section itself.
+Do not report an undecided item as done, and list remaining open items in the completion report.

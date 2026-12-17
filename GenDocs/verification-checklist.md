@@ -34,3 +34,4 @@ Check the following before committing.
 - [ ] If no Rider inspection was done, that scope is reported as unverified.
 - [ ] I verified with `git status` and the diff that user changes and unintended files are not in the commit.
 - [ ] I added only the intended document files to the commit, explicitly, without `git add -A`.
+- [ ] Open items that were decided are removed, the decision is recorded in its proper place, and no open-decision wording about it remains in other documents.
