@@ -33,6 +33,23 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
 네 로컬 폴더 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
 
+첫 접근 순서는 다음으로 고정합니다.
+1. 먼저 Windows-MCP 연결로 도구 목록(`tools/list`)을 조회합니다.
+   첫 호출 예시는 도구 목록 조회 하나이며, 응답이 오면 읽기 전용 호출 하나로 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`가 읽히는지 확인합니다.
+   도구 인자는 조회한 도구 설명과 스키마를 따르고 추측하지 않습니다.
+2. 로컬 폴더가 읽히면 로컬 폴더를 원본으로 씁니다.
+   GitHub 폴백은 열지 않습니다.
+3. 도구 목록 조회가 실패하거나 로컬 폴더가 읽히지 않으면, 아래 GitHub 주소에서 같은 이름의 문서를 읽어 성격·말투와 읽기 관문 복사까지만 진행합니다.
+   이 경우 `checkpoint.md` 확인과 `git status` 대조를 할 수 없으므로 이어받을 작업이 없다고 단정하지 않고, 연결 실패 사실과 읽은 GitHub 문서를 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
+4. 연결이 복구되면 로컬 폴더 문서로 다시 대조합니다.
+   GitHub에서 복사한 내용이 로컬 폴더와 다르면 로컬 폴더를 우선하고 차이를 보고합니다.
+
+읽을 양은 단계로 나눕니다.
+부트스트랩에서는 이 절과 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`만 먼저 읽습니다.
+공통 문서 규칙과 구조 절은 문서를 만들거나 고치기 전에 읽습니다.
+연결 기록은 연결이 실패했거나 Rider 작업이 필요할 때 읽습니다.
+읽지 않은 절의 규칙을 지켰다고 말하지 않습니다.
+
 muse-local-setup-log/AGENTS.ko.md 안의 상대 링크는 muse-local-setup-log 로컬 폴더 안에서만 열립니다.
 muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같은 이름의 문서를 가져옵니다.
 사용자 Windows PC의 muse-local-setup-log 로컬 폴더가 원본이고 GitHub의 muse-local-setup-log 저장소는 사용자가 push하기 전까지 낡을 수 있으므로, muse-local-setup-log 로컬 폴더가 있으면 로컬 폴더를 우선합니다.
@@ -53,6 +70,9 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
    파일이 없거나 비어 있거나 제목과 기본 템플릿 문장만 있으면 사용자 내용이 없는 것으로 보고 그대로 교체합니다.
    사용자가 정한 이름, 말투, 규칙, 약속처럼 템플릿에 없는 내용이 있으면 그 내용을 지우지 않습니다.
    템플릿과 같은 뜻이면 템플릿 문장 하나로 합치고, 뜻이 다르거나 충돌하면 임의로 고르지 말고 차이를 보고해 사용자 확인을 받습니다.
+   같은 뜻의 예: 기존 파일의 "짧게 답해"와 템플릿의 간결한 말투 규칙은 같은 뜻이라 템플릿 문장 하나로 합칩니다.
+   충돌의 예: 기존 파일의 "항상 길게 설명해"와 템플릿의 간결한 말투 규칙은 충돌이라 사용자 확인을 받습니다.
+   사용자 내용의 예: 사용자가 정한 이름과 호칭은 템플릿에 없어도 지우지 않고 남깁니다.
    확인 전에는 기존 파일을 덮어쓰지 않습니다.
 3. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
    muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
@@ -222,6 +242,8 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 인스턴스는 rider-mcp-bridge의 인스턴스별 상태 파일 `rider-mcp-bridge-<instance>.txt`로 구분합니다.
 상태 파일을 읽지 않고 계정, 인스턴스, 프로젝트를 추측하지 않습니다.
 상태 파일의 각 줄이 뜻하는 바와 중계 접속 방법은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)을 따릅니다.
+2026-12-17 확인에서 상태 파일은 `C:\Users\Muse\Desktop\Muse Work` 폴더에 `rider-mcp-bridge-<instance>.txt` 이름으로 있었습니다.
+Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으면 파일명 패턴으로 찾고 찾은 절대 경로를 보고합니다.
 
 ## 공통 문서 규칙
 

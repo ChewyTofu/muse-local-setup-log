@@ -36,9 +36,10 @@ For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-lo
 | rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
-| Goal work | `hidden_files/checkpoint.md` in the goal folder |
-| Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace |
+| Goal work | `~/workspace/goals/<goal folder name>/hidden_files/checkpoint.md` in the Muse workspace (replace `<goal folder name>` with an actual folder name under `~/workspace/goals/`; when unknown, list that folder and choose) |
+| Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
 
+During bootstrap, first read the Bootstrap section and forced work-start rules of muse-local-setup-log/AGENTS.md, the Work-start order and checkpoint sections of work-rules, and `AGENTS.md` of the folder being worked on; read the common documentation rules before editing documents, and the connection log when the connection fails or Rider work is needed.
 The original for checkpoint format, update timing, and deletion timing is the Work-continuity checkpoint section of `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.md`.
 
 ## Always follow

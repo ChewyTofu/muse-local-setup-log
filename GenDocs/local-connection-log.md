@@ -127,7 +127,10 @@ Follow [Troubleshooting](https://github.com/ChewyTofu/Windows-MCP/blob/main/.git
 Tool usage and call examples come from the tool descriptions and argument schemas returned by MCP `tools/list`.
 This section only records what to check, and in what order, when the connection drops.
 
-1. List the tools from the agent side and classify the result.
+1. List the tools (`tools/list`) from the agent side and classify the result.
+   The first-call example is that single tool listing; when it responds, check with one read-only call whether the local folder documents can be read.
+   Follow the listed tool descriptions and schemas for arguments and do not guess them.
+   When the local folder can be read, use it as the original; when it fails, proceed only as far as copying from the GitHub fallback and do not start PC work.
    No response points first to the server or the relay being off, and an authentication error points first to a mismatched key.
    Do not settle the cause from a single lookup.
 2. Check on the PC whether the Windows-MCP server window is up.

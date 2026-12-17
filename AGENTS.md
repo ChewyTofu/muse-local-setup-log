@@ -33,6 +33,23 @@ Finishing the order below settles personality and tone, the reading-enforcement 
 This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 For projects outside the four local folders, follow the rules document at the root of the project being worked on first.
 
+The first-access order is fixed as follows.
+1. First list the tools (`tools/list`) through the Windows-MCP connection.
+   The first-call example is that single tool listing; when it responds, check with one read-only call whether `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md` can be read.
+   Follow the listed tool descriptions and schemas for arguments and do not guess them.
+2. When the local folder can be read, use the local folder as the original.
+   Do not open the GitHub fallback.
+3. When the tool listing fails or the local folder cannot be read, read the documents with the same names from the GitHub addresses below and proceed only as far as copying personality, tone, and the reading gate.
+   In that case `checkpoint.md` checking and `git status` comparison are impossible, so do not claim there is no work to take over; report the connection failure and the GitHub documents read, and do not start work on the user's Windows PC.
+4. When the connection recovers, compare again against the local folder documents.
+   When what was copied from GitHub differs from the local folder, prefer the local folder and report the difference.
+
+Reading is staged to limit the amount read.
+During bootstrap, first read only this section and the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on.
+Read the common documentation rules and structure sections before creating or editing documents.
+Read the connection log when the connection fails or Rider work is needed.
+Do not claim to have followed rules in sections not yet read.
+
 Relative links in muse-local-setup-log/AGENTS.md open only inside the muse-local-setup-log local folder.
 Without the muse-local-setup-log local folder, fetch the documents with the same names from the GitHub addresses below.
 The muse-local-setup-log local folder on the user's Windows PC is the original and the muse-local-setup-log GitHub repository can be stale until the user pushes, so prefer the muse-local-setup-log local folder when it exists.
@@ -53,6 +70,9 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
    If a file is missing, empty, or holds only a title and default template sentences, treat it as having no user content and replace it directly.
    If it holds content that is not in the template, such as a name, tone, rule, or commitment the user set, do not delete that content.
    If it means the same as the template, merge it into one template sentence; if the meaning differs or conflicts, do not choose on your own, but report the difference and get the user's confirmation.
+   Same-meaning example: an existing "answer briefly" and the template's concise-tone rule mean the same, so merge them into the one template sentence.
+   Conflict example: an existing "always explain at length" conflicts with the template's concise-tone rule, so get the user's confirmation.
+   User-content example: a name and form of address the user set stay even when they are not in the template.
    Do not overwrite an existing file before that confirmation.
 3. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
    Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
@@ -223,6 +243,8 @@ Two accounts or two Riders can open the same project, so state which account, in
 Distinguish instances by the rider-mcp-bridge per-instance state file `rider-mcp-bridge-<instance>.txt`.
 Do not guess the account, instance, or project without reading the state file.
 Follow the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection) for what each state file line means and for the relay connection method.
+On 2026-12-17 the state files were in the `C:\Users\Muse\Desktop\Muse Work` folder, named `rider-mcp-bridge-<instance>.txt`.
+The location changes when the Signal folder setting changes, so when no state file is in that folder, search by the file-name pattern and report the absolute path found.
 
 ## Common documentation rules
 

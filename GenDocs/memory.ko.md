@@ -36,9 +36,10 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 | rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
 | muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
 | Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
-| 목표 작업 | 목표 폴더의 `hidden_files/checkpoint.md` |
-| 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` |
+| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (`<목표 폴더 이름>`은 `~/workspace/goals/` 아래 실제 폴더 이름으로 바꾸고, 모르면 목록을 확인해 고릅니다) |
+| 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
+부트스트랩에서는 muse-local-setup-log/AGENTS.ko.md의 부트스트랩 절과 작업 시작 강제 규칙, work-rules의 작업 시작 순서와 체크포인트 절, 작업할 폴더의 `AGENTS.ko.md`를 먼저 읽고, 공통 문서 규칙은 문서를 고치기 전에, 연결 기록은 연결 실패나 Rider 작업 때 읽는다.
 체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.ko.md`의 작업 연속성 체크포인트 절이다.
 
 ## 항상 지킬 것
