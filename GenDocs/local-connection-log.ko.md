@@ -22,8 +22,14 @@
    [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)가 확장하고,
    릴레이 프록시가 외부 요청을 Rider의 로컬 엔드포인트로 전달합니다.
 
-호출은 각 저장소의 클라이언트로 합니다.
-도구별 인자와 호출 예시의 원본은 각 클라이언트의 `list-tools`가 주는
+호출 경로는 두 가지이며 서로 다릅니다.
+VM 쪽 에이전트의 승인된 경로는 등록된 연결 `custom.windows-mcp`와
+VM 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`입니다.
+그 진입 순서는 [muse-local-setup-log/AGENTS.ko.md](../AGENTS.ko.md)의 부트스트랩 A-1을 따릅니다.
+아래 두 C# 클라이언트는 각 저장소에서 빌드해 실행하는 별도 경로입니다.
+특히 `WindowsMcpClient`는 실제 토큰이 환경 변수에 설정돼 있어야 인증 호출이 되며, 그 설정은 사용자 몫입니다.
+토큰을 config에서 꺼내 이 클라이언트에 넣지 않습니다.
+도구별 인자와 호출 예시의 원본은 VM 도우미와 각 클라이언트의 `list-tools`가 주는
 도구 설명과 `inputSchema`이며, 이 문서에 복사하지 않습니다.
 
 ## 전제 조건
@@ -76,6 +82,8 @@ Windows가 아닌 곳에서는 같은 폴더의 `.dll`을 `dotnet`으로 실행�
 기본 변수 이름은 `WINDOWS_MCP_TOKEN`이고 `--token-env <이름>`으로 바꿉니다.
 토큰이 없거나 어긋나면 서버가 HTTP 401을 반환합니다.
 401만으로 서버가 꺼졌다고 판단하지 않습니다.
+실제 토큰과 실행 중인 서버의 조합은 사용자가 환경 변수에 실제 토큰을 설정해야 확인할 수 있습니다.
+그 설정이 없으면 VM 쪽 에이전트는 등록된 연결 경로를 씁니다.
 인증 포함 전 명령의 검증 기록과 확인 범위는
 [WindowsMcpCs README 클라이언트 절](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.ko.md#클라이언트)에 있습니다.
 
@@ -104,6 +112,14 @@ MCP Bridge tool window에서 지정한 Signal folder에 생기며, 없으면 작
 계정과 프로젝트가 맞는 인스턴스를 고릅니다.
 `pid=`의 프로세스가 죽어 있으면 낡은 파일로 보고 쓰지 않습니다.
 `port=stopped`이면 중계가 꺼진 상태이므로 연결을 시도하지 않습니다.
+상태 파일 자체가 없으면 Rider가 꺼져 있거나 플러그인이 설치·활성화되지 않았거나 프로젝트가 열려 있지 않은 상태입니다.
+플러그인 설치와 Rider 시작, 프로젝트 열기는 사용자 몫이므로 포트를 추측하지 말고 무엇이 없는지 보고합니다.
+상태 파일은 있는데 `port=stopped`이면 Rider는 떠 있으나 중계만 꺼진 것입니다.
+상태 파일의 `startSignal=` 줄 이름으로 신호 파일을 상태 파일과 같은 폴더에 만들거나, **MCP Bridge** tool window에서 Start를 누릅니다.
+약 2초 뒤 같은 상태 파일을 다시 읽어 `port=`가 숫자가 됐는지 확인합니다.
+신호 파일 절차의 원본은 [rider-mcp-bridge README 사용법 절](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/README.ko.md#사용법)입니다.
+`--project`가 `project=` 줄에 없으면 그 프로젝트가 그 인스턴스에 열려 있지 않은 것입니다.
+다른 인스턴스의 상태 파일을 확인하거나, 열린 프로젝트 중 하나로 바꾸거나, 사용자에게 프로젝트 열기를 요청합니다.
 
 호스트는 `--host`나 환경 변수 `RIDER_MCP_HOST`로 줍니다.
 같은 PC에서는 `127.0.0.1`, 다른 기기에서는 Rider가 있는 기기의 실제

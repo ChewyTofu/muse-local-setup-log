@@ -23,7 +23,7 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
   Absolute root paths verified on the current PC appear in the repository location table below as dated verified values; on another PC, confirm the actual root locations first.
   The minimum reading path is this section, the repository location table below, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and the first section of `AGENTS.md` at the root of the local folder being worked on.
   During bootstrap after a memory reset, add this bootstrap section and the code blocks to copy in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
-  Add the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md only when Rider verification is needed.
+  Add the Running the Rider client section of muse-local-setup-log/GenDocs/local-connection-log.md only when Rider verification is needed.
   For ordinary work that is not bootstrap, do not put the bootstrap section or the code blocks to copy in the minimum reading path.
 - If any of the three documents cannot be read, do not start work; stop and report, naming the repository-root-relative path of the document that could not be read and the actual absolute path checked.
 - Memory, context-compaction summaries, and earlier conversations do not replace the three documents.
@@ -76,7 +76,7 @@ The connection itself is a prerequisite outside the documents.
 Without a registered Windows-MCP connection, an agent cannot create the connection from documents alone.
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
 The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
-For checking and recovery when the connection itself is missing, follow the [When the connection itself is missing section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#when-the-connection-itself-is-missing).
+For checking and recovery when the connection itself is missing, follow the [When the connection drops: check order section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#when-the-connection-drops-check-order).
 
 The definition of the minimum reading path lives in the Mandatory rule before starting work section, and this section does not restate that definition.
 Follow that definition for the extra range read during bootstrap.
@@ -235,7 +235,7 @@ B-8. Report that preparation is complete.
    Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`), reading `account=`, `pid=`, `port=`, and `project=`, then sending MCP `initialize` and a tool listing to that relay port.
    In the 2026-12-17 check, the state file folder was `C:\Users\Muse\Desktop\Muse Work`.
    On another PC, verify the actual folder first.
-   The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).
+   The detailed procedure lives in the [Running the Rider client section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#running-the-rider-client).
    If there is no state file, report that Rider is not running or the plugin is not loaded, and do not guess the relay port.
 B-9. User information lives in `~/USER.md` in the Muse home folder.
    If `~/USER.md` is empty, do not guess a name, a form of address, or a time zone to fill it in.
@@ -414,8 +414,8 @@ A project is the solution or folder that Rider has open.
 Two accounts or two Riders can open the same project, so state which account, instance, and project a verification result came from.
 Distinguish instances by the rider-mcp-bridge per-instance state file `rider-mcp-bridge-<instance>.txt`.
 Do not guess the account, instance, or project without reading the state file.
-Follow the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection) for what each state file line means and for the relay connection method.
-The dated value for the state file check folder lives in bootstrap step B-8 and in the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md, and is not copied again here.
+Follow the [Running the Rider client section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#running-the-rider-client) for what each state file line means and for the relay connection method.
+The dated value for the state file check folder lives in bootstrap step B-8 and in the Running the Rider client section of muse-local-setup-log/GenDocs/local-connection-log.md, and is not copied again here.
 The location changes when the Signal folder setting changes, so when no state file is in the check folder, search by the file-name pattern and report the absolute path found.
 
 ## Common documentation rules

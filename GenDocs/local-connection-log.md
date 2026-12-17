@@ -22,9 +22,19 @@ The connection has three parts.
    extends Rider's built-in MCP Server, and its relay proxy forwards external
    requests to Rider's local endpoint.
 
-Calls go through each repository's client.
+There are two distinct calling paths.
+The approved path for the VM-side agent is the registered connection
+`custom.windows-mcp` with the VM helper
+`~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`.
+Its entry order is bootstrap A-1 in
+[muse-local-setup-log/AGENTS.md](../AGENTS.md).
+The two C# clients below are a separate path, built and run from each repository.
+In particular, `WindowsMcpClient` can only make authenticated calls when the
+real token is set in an environment variable, and setting it is the user's job.
+Never extract the token from the config to feed this client.
 The source for per-tool arguments and calling examples is the tool descriptions
-and `inputSchema` from each client's `list-tools`; they are not copied here.
+and `inputSchema` from the VM helper's and each client's `list-tools`; they are
+not copied here.
 
 ## Prerequisites
 
@@ -78,6 +88,9 @@ The auth token is read only from an environment variable.
 The default variable is `WINDOWS_MCP_TOKEN`; change it with `--token-env <name>`.
 With no token, or a mismatched one, the server returns HTTP 401.
 A 401 alone does not mean the server is down.
+The combination of the real token and the running server can only be verified
+once the user sets the real token in the environment variable.
+Without that setting, the VM-side agent uses the registered connection path.
 The verification record for all authenticated commands, and its scope, is in
 the [WindowsMcpCs README client section](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.md#client).
 
@@ -107,6 +120,22 @@ Read the `account=`, `pid=`, `port=`, and `project=` lines and pick the
 instance whose account and project match the work.
 If the `pid=` process is dead, treat the file as stale and do not use it.
 `port=stopped` means the relay is off, so do not attempt a connection.
+If there is no state file at all, Rider is off, the plugin is not installed or
+activated, or no project is open.
+Installing the plugin, starting Rider, and opening a project are the user's
+job, so do not guess a port; report what is missing.
+If the state file exists but says `port=stopped`, Rider is up and only the
+relay is off.
+Create the signal file named by the state file's `startSignal=` line in the
+same folder as the state file, or press Start in the **MCP Bridge** tool window.
+After about 2 seconds, re-read the same state file and check that `port=` is
+now a number.
+The source for the signal-file procedure is the
+[rider-mcp-bridge README usage section](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/README.md#usage).
+If `--project` is not among the `project=` lines, that project is not open in
+that instance.
+Check another instance's state file, switch to one of the open projects, or ask
+the user to open the project.
 
 Give the host with `--host` or the `RIDER_MCP_HOST` environment variable.
 On the same PC that is `127.0.0.1`; from another machine it is the actual host

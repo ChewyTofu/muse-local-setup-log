@@ -23,7 +23,7 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
   현재 PC에서 확인한 각 저장소 루트의 절대 경로는 아래 저장소 위치 표에 날짜 있는 확인 값으로 적고, 다른 PC에서는 실제 루트 위치를 먼저 확인합니다.
   최소 읽기 경로는 이 절, 아래 저장소 위치 표, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트 `AGENTS.ko.md`의 첫 번째 절입니다.
   기억 초기화 뒤 부트스트랩에서는 여기에 부트스트랩 절과 muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md의 복사할 코드 블록을 더합니다.
-  Rider 확인이 필요할 때만 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절을 더합니다.
+  Rider 확인이 필요할 때만 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절을 더합니다.
   부트스트랩이 아닌 일반 작업에서는 부트스트랩 절과 복사할 코드 블록을 최소 읽기 경로에 넣지 않습니다.
 - 세 문서 중 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 저장소 루트 기준 경로와 확인한 실제 절대 경로를 적어 멈추고 보고합니다.
 - 기억, 맥락 압축 요약, 이전 대화로 세 문서를 대신하지 않습니다.
@@ -76,7 +76,7 @@ VM은 Muse가 실행되는 가상 컴퓨터입니다.
 Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로 연결을 만들 수 없습니다.
 그 경우 아래 GitHub 폴백으로 성격·말투와 읽기 관문 복사까지만 하고, 없는 전제 조건을 적어 보고한 뒤 멈춥니다.
 전제 조건 목록은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
-연결 자체가 없는 경우의 확인과 복구 순서는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 연결 자체가 없을 때 절](GenDocs/local-connection-log.ko.md#연결-자체가-없을-때)을 따릅니다.
+연결 자체가 없는 경우의 확인과 복구 순서는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 연결이 끊겼을 때 확인 순서 절](GenDocs/local-connection-log.ko.md#연결이-끊겼을-때-확인-순서)을 따릅니다.
 
 최소 읽기 경로의 정의는 작업 시작 강제 규칙 절에 있으며, 이 절에서는 그 정의를 다시 적지 않습니다.
 부트스트랩에서 더 읽을 범위는 그 정의를 따릅니다.
@@ -235,7 +235,7 @@ B-8. 준비 완료를 보고합니다.
    Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
    2026-12-17 확인에서 상태 파일 확인 폴더는 `C:\Users\Muse\Desktop\Muse Work`였습니다.
    다른 PC에서는 실제 폴더를 먼저 확인합니다.
-   세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.
+   세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/local-connection-log.ko.md#rider-클라이언트-실행)에 있습니다.
    상태 파일이 없으면 Rider가 실행 중이 아니거나 플러그인이 실리지 않은 것으로 보고, 중계 포트를 추측하지 않습니다.
 B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    `~/USER.md`가 비어 있으면 이름, 부를 이름, 시간대를 추측해 채우지 않습니다.
@@ -413,8 +413,8 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 같은 프로젝트를 두 계정이나 두 Rider가 열 수 있으므로, 확인 결과는 어느 계정·인스턴스·프로젝트에서 확인했는지 함께 적습니다.
 인스턴스는 rider-mcp-bridge의 인스턴스별 상태 파일 `rider-mcp-bridge-<instance>.txt`로 구분합니다.
 상태 파일을 읽지 않고 계정, 인스턴스, 프로젝트를 추측하지 않습니다.
-상태 파일의 각 줄이 뜻하는 바와 중계 접속 방법은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)을 따릅니다.
-상태 파일 확인 폴더의 날짜 있는 값은 부트스트랩 B-8과 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절에 있으며, 여기서 다시 복사하지 않습니다.
+상태 파일의 각 줄이 뜻하는 바와 중계 접속 방법은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/local-connection-log.ko.md#rider-클라이언트-실행)을 따릅니다.
+상태 파일 확인 폴더의 날짜 있는 값은 부트스트랩 B-8과 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절에 있으며, 여기서 다시 복사하지 않습니다.
 Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없으면 파일명 패턴으로 찾고 찾은 절대 경로를 보고합니다.
 
 ## 공통 문서 규칙
