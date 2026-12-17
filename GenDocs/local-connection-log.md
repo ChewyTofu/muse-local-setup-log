@@ -12,7 +12,8 @@ On another PC or a later version, check the actual config and install paths firs
 
 ## Overview
 
-Muse runs on its own VM. To let it work on a local PC, three connections were set up:
+Muse runs on its own VM.
+To let it work on a local PC, three connections were set up:
 
 1. **Tailscale** — Muse's built-in Tailscale connector joins the VM to the user's tailnet.
    It can therefore reach services on the PC without exposing anything to the public internet.
@@ -205,4 +206,4 @@ If the session expires, do not reuse the old session and connect again from the 
 Detailed protocol steps are not copied into this document.
 The source for plugin tool usage, call examples, and argument descriptions is the tool descriptions and argument schemas from MCP `tools/list`.
 The [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation is the source for why the plugin was built, its boundaries, and its recovery steps.
-This document does not copy that feature list or version.
+The dated live checks above record that the connection worked; each repository's documentation is the source for its feature list.

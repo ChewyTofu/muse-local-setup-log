@@ -15,9 +15,11 @@ Check the following before committing.
 - [ ] Table pipes align, and no table formatting warning remains.
 - [ ] Every relative link and heading anchor points to a target that exists.
 - [ ] No local absolute path such as `/opt/...` or `C:\...` is used as a link target.
-- [ ] The README links every `GenDocs/` document and AGENTS, with none missing.
+- [ ] In a repository that has a README, the README links every `GenDocs/` document and AGENTS, with none missing.
+  For Windows-MCP that README is `.github/README.md`, and Unreal-Notes intentionally has no README, so this item does not apply there.
 - [ ] If I added a new document, I also updated its README description and the AGENTS structure list.
-- [ ] Every Markdown document is registered exactly once in the `.slnx`.
+- [ ] Every managed Markdown document is registered exactly once in the `.slnx`.
+  Markdown that is not a managed document, such as the upstream translations at the Windows-MCP root, is outside this item whether registered or not.
 - [ ] Each `.slnx` folder matches the actual path, and every registered path exists.
 - [ ] No old filename, moved path, or deleted document name remains anywhere in the documents.
 - [ ] The same content is written in only one source document, and other documents link to it.
