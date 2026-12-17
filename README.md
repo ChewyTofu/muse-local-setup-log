@@ -40,8 +40,10 @@ flowchart LR
   It records causes and workarounds for verified Rider problems.
 - For agents: [Work Rules](GenDocs/work-rules.md)
   The top-level work rules for agents.
-- For agents: [What Belongs in SOUL.md and MEMORY.md](GenDocs/soul-and-memory.md)
-  One-line rules to keep in the memory loaded into every conversation, and how that differs from the character and tone file.
+- For agents: [What Belongs in SOUL.md](GenDocs/soul.md)
+  What goes into the character and tone file, and what does not.
+- For agents: [What Belongs in MEMORY.md](GenDocs/memory.md)
+  One-line rules to keep in the memory loaded into every conversation, and how to keep it tidy.
 - For agents: [Verification Checklist](GenDocs/verification-checklist.md)
   It records what to check before committing.
 - For agents: [Agent Rules](AGENTS.md)

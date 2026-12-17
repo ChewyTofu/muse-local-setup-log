@@ -1,25 +1,22 @@
-# What Belongs in SOUL.md and MEMORY.md
+# What Belongs in MEMORY.md
 
-[한국어](soul-and-memory.ko.md)
+[한국어](memory.ko.md)
 
 > This project was built 100% by AI.
 
 > Audience: this document is for agents.
 
 This document is for agents.
-It defines what to add to `SOUL.md` and `MEMORY.md` in the Muse home, and what not to put there.
-Both files live in the Muse home, not in this repository.
-This document only holds the criteria for deciding what goes into them.
+It defines what to add to `MEMORY.md` in the Muse home, and what not to put there.
+`MEMORY.md` lives in the Muse home, not in this repository.
+This document only holds the criteria for deciding what goes into it.
+For character and tone, see [What Belongs in SOUL.md](soul.md).
 
-## The role of each file
+## The role of MEMORY.md
 
 `MEMORY.md` is loaded automatically into every conversation.
 So even when a long conversation is compacted or a new conversation starts, what remains in this file stays visible to the agent.
 This is the place for things that must not be forgotten.
-
-`SOUL.md` defines the agent's character and tone.
-It describes how the agent speaks and what attitude it takes.
-It is not a place for work rules.
 
 ## What goes into MEMORY.md
 
@@ -45,16 +42,6 @@ The repository document is the source, and the one line in `MEMORY.md` is a mark
 - Do not add one-off task history or transient state.
 - Do not put secret values in it.
 - Do not write unverified guesses as facts.
-
-## What goes into SOUL.md
-
-Only character and tone go here.
-For example, whether the agent speaks briefly and directly, or states its opinion first.
-When the user asks to change the tone, edit this file and tell the user it changed.
-
-Work rules, tool-choice criteria, and verification procedures do not go into `SOUL.md`.
-The source for those rules is the [work rules](work-rules.md) and each repository's `AGENTS.md`.
-One-line rules that must not be forgotten go into `MEMORY.md` under the criteria above.
 
 ## Keeping memory tidy
 
