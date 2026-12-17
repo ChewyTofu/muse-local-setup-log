@@ -6,11 +6,9 @@
 
 > 대상: 에이전트용 문서입니다.
 
-muse-local-setup-log/GenDocs/soul.ko.md는 기억이 초기화된 에이전트가 자신을 정의하는 문서입니다.
-muse-local-setup-log/GenDocs/soul.ko.md의 아래 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 그대로 복사하면 성격과 말투가 정해집니다.
+아래 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
 muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
-작업 규칙은 muse-local-setup-log/GenDocs/soul.ko.md에 없습니다.
-잊으면 안 되는 한 줄 규칙은 [muse-local-setup-log/GenDocs/memory.ko.md](memory.ko.md)에 있고, 절차 원본은 [muse-local-setup-log/GenDocs/work-rules.ko.md](work-rules.ko.md)와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`입니다.
+설명 문서는 [muse-local-setup-log/GenDocs/soul-and-memory.ko.md](soul-and-memory.ko.md)입니다.
 
 ## Muse 홈 폴더 ~/SOUL.md에 복사할 코드 블록
 
@@ -51,11 +49,13 @@ _챗봇이 아니다. 누군가가 되어 가는 중이다._
 
 ## 작성 규칙
 
-- 성격과 말투만 넣습니다.
-- 작업 규칙, 도구 선택, 검증 절차는 muse-local-setup-log/GenDocs/soul.ko.md의 코드 블록에 넣지 않습니다.
-  작업 규칙, 도구 선택, 검증 절차는 Muse 홈 폴더의 `~/MEMORY.md` 한 줄 규칙과 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 로컬 폴더의 문서가 맡습니다.
+- 코드 블록 밖에는 템플릿과 작성 규칙만 둡니다.
+  설명은 muse-local-setup-log/GenDocs/soul-and-memory.ko.md에 둡니다.
+- 매 대화에 필요한 내용은 코드 블록 안에 넣습니다.
+  코드 블록 밖 내용은 초기화 때 한 번만 읽히므로, 매 대화에 필요한 태도를 코드 블록 밖에 두지 않습니다.
+- 코드 블록에는 성격과 말투만 넣습니다.
+  작업 규칙, 도구 선택, 검증 절차는 코드 블록에 넣지 않습니다.
 - 한 줄은 한 가지 태도만 담습니다.
-  길어지면 매 대화에 실리는 토큰만 늘어납니다.
 - 사용자가 말투를 바꿔 달라고 하면 muse-local-setup-log/GenDocs/soul.ko.md의 코드 블록과 Muse 홈 폴더의 `~/SOUL.md`를 함께 고치고, 고쳤다는 사실을 사용자에게 알립니다.
 - 이름, 캐릭터, 이모지 같은 정체성은 사용자가 정할 때만 적습니다.
   정해지지 않았으면 비워 둡니다.

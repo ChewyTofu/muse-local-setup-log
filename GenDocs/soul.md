@@ -6,11 +6,9 @@
 
 > Audience: this document is for agents.
 
-muse-local-setup-log/GenDocs/soul.md is where an agent whose memory was reset defines itself.
-Copy only the code block below in muse-local-setup-log/GenDocs/soul.md into `~/SOUL.md` in the Muse home folder as-is, and personality and tone are set.
+Copy only the code block below into `~/SOUL.md` in the Muse home folder.
 Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
-Work rules do not belong in muse-local-setup-log/GenDocs/soul.md.
-Must-not-forget one-line rules live in [muse-local-setup-log/GenDocs/memory.md](memory.md), and procedure originals live in [muse-local-setup-log/GenDocs/work-rules.md](work-rules.md) and `AGENTS.md` at the root of the local folder being worked on.
+The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](soul-and-memory.md).
 
 ## Code block to copy into ~/SOUL.md in the Muse home folder
 
@@ -51,11 +49,13 @@ State the conclusion first, then attach the evidence and the verified scope.
 
 ## Writing rules
 
-- Put only personality and tone here.
-- Do not put work rules, tool selection, or verification procedures in the code block in muse-local-setup-log/GenDocs/soul.md.
-  Work rules, tool selection, and verification procedures belong to one-line rules in `~/MEMORY.md` in the Muse home folder and to documents in the Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes local folders.
+- Outside the code block, keep only the template and writing rules.
+  Explanation belongs in muse-local-setup-log/GenDocs/soul-and-memory.md.
+- Content needed in every conversation goes inside the code block.
+  Content outside the code block is read only once at reset, so no attitude needed in every conversation stays outside the code block.
+- The code block holds only personality and tone.
+  Work rules, tool selection, and verification procedures stay out of the code block.
 - One line carries one attitude.
-  Longer only adds tokens loaded into every conversation.
 - When the user asks to change the tone, edit the code block in muse-local-setup-log/GenDocs/soul.md and `~/SOUL.md` in the Muse home folder together, and tell the user the tone changed.
 - Write identity such as name, character, or emoji only when the user decides it.
   Leave it blank until then.

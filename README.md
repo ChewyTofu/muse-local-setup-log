@@ -43,7 +43,9 @@ flowchart LR
 - For agents: [What Belongs in SOUL.md](GenDocs/soul.md)
   What goes into the character and tone file, and what does not.
 - For agents: [What Belongs in MEMORY.md](GenDocs/memory.md)
-  One-line rules to keep in the memory loaded into every conversation, and how to keep it tidy.
+  The one-line rule template for the memory loaded into every conversation, and its writing rules.
+- For users: [What SOUL and MEMORY Are](GenDocs/soul-and-memory.md)
+  Why personality and rules are separate, and how templates and copies work.
 - For agents: [Verification Checklist](GenDocs/verification-checklist.md)
   It records what to check before committing.
 - For agents: [Agent Rules](AGENTS.md)

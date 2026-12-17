@@ -325,7 +325,9 @@ GenDocs/work-rules.ko.md / .md
 GenDocs/soul.ko.md / .md
   Muse 홈 폴더의 ~/SOUL.md에 복사할 성격·말투 템플릿과 작성 규칙입니다.
 GenDocs/memory.ko.md / .md
-  Muse 홈 폴더의 ~/MEMORY.md에 복사할 한 줄 규칙 템플릿, 작성 규칙, 작업 연속성 기록 구성입니다.
+  Muse 홈 폴더의 ~/MEMORY.md에 복사할 한 줄 규칙 템플릿과 작성 규칙입니다.
+GenDocs/soul-and-memory.ko.md / .md
+  SOUL과 MEMORY가 무엇인지 설명하는 사용자용 문서입니다.
 GenDocs/verification-checklist.ko.md / .md
   커밋 전에 확인할 항목만 둡니다.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md

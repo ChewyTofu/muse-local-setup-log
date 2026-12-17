@@ -328,7 +328,9 @@ GenDocs/work-rules.ko.md / .md
 GenDocs/soul.ko.md / .md
   The personality and tone template to copy into ~/SOUL.md in the Muse home folder, with writing rules.
 GenDocs/memory.ko.md / .md
-  The one-line rule template to copy into ~/MEMORY.md in the Muse home folder, with writing rules and the work-continuity record layout.
+  The one-line rule template to copy into ~/MEMORY.md in the Muse home folder, with writing rules.
+GenDocs/soul-and-memory.ko.md / .md
+  The user document explaining what SOUL and MEMORY are.
 GenDocs/verification-checklist.ko.md / .md
   Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md

@@ -43,7 +43,9 @@ flowchart LR
 - 에이전트용: [SOUL.md에 무엇을 넣는가](GenDocs/soul.ko.md)
   성격·말투 파일에 넣을 것과 넣지 않을 것의 구분입니다.
 - 에이전트용: [MEMORY.md에 무엇을 넣는가](GenDocs/memory.ko.md)
-  매 대화에 실리는 메모리에 남길 한 줄 규칙과 정리 기준입니다.
+  매 대화에 실리는 메모리에 남길 한 줄 규칙 템플릿과 작성 규칙입니다.
+- 사용자용: [SOUL과 MEMORY는 무엇인가](GenDocs/soul-and-memory.ko.md)
+  성격과 규칙을 왜 나누는지, 템플릿과 복사본이 어떻게 동작하는지 설명합니다.
 - 에이전트용: [검증 체크리스트](GenDocs/verification-checklist.ko.md)
   커밋하기 전에 확인할 항목을 기록했습니다.
 - 에이전트용: [에이전트 규칙](AGENTS.ko.md)

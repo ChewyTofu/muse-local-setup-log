@@ -6,13 +6,9 @@
 
 > Audience: this document is for agents.
 
-An agent whose memory was reset copies only the code block below in muse-local-setup-log/GenDocs/memory.md into `~/MEMORY.md` in the Muse home folder.
+Copy only the code block below into `~/MEMORY.md` in the Muse home folder.
 Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
-Personality and tone belong to [muse-local-setup-log/GenDocs/soul.md](soul.md).
-
-`~/MEMORY.md` in the Muse home folder is the file used day to day.
-muse-local-setup-log/GenDocs/memory.md is the template copied into `~/MEMORY.md` in the Muse home folder at reset and a backup.
-When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
+The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](soul-and-memory.md).
 
 ## Code block to copy into ~/MEMORY.md in the Muse home folder
 
@@ -65,53 +61,27 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 - The backup template is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\memory.md`; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
 - When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
 - When a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` wins, and `~/MEMORY.md` is never rewritten from a context-compaction summary.
+- If `~/MEMORY.md` in the Muse home folder is damaged, compare it with the backup template code block, restore it, and report the difference.
 
 ## Commitments
 
 - (One line per open commitment; delete when done.)
 ```
 
-## Inclusion criteria
-
-`~/MEMORY.md` in the Muse home folder loads into every conversation, so every item repeats its token cost.
-An item goes into `~/MEMORY.md` in the Muse home folder only when at least one of the following criteria holds.
-
-- A rule that must hold even before the local folder documents are read
-- A rule whose violation causes damage that is hard to undo
-- A value such as numbers or an address that cannot be known before opening a link and is used in every task
-- A user preference that sits in no document and cannot be guessed
-
-Rules needed only for a specific task, and already present in a document read before that task, stay out.
-But `~/MEMORY.md` in the Muse home folder loads first in every conversation, so a rule that must hold from the first tool call, before any document is read, stays in `~/MEMORY.md` in the Muse home folder even when muse-local-setup-log/GenDocs/work-rules.md also states it.
-For example, the rule against loading long content onto a command line stays, because even the document-reading call itself can break it.
-For example, Korean-original with English synchronization and explicit add in document commits live in the Common documentation rules section and the Git section of muse-local-setup-log/AGENTS.md, screen-capture and screen-manipulation-tool judgment lives in muse-local-setup-log/GenDocs/work-rules.md, and Rider Problems window interpretation lives in muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md.
-Per-task links are reached through the Purpose and reading order section of muse-local-setup-log/AGENTS.md alone, so only the muse-local-setup-log/AGENTS.md address stays in `~/MEMORY.md` in the Muse home folder instead of a copied link table.
-
-## Context compaction
-
-Long conversations turn into a summary, and a summary can shrink or alter a rule's numbers and conditions.
-
-- Never judge a rule from the summary alone.
-- When a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` wins.
-- If `~/MEMORY.md` in the Muse home folder itself is damaged, compare `~/MEMORY.md` with the code block in muse-local-setup-log/GenDocs/memory.md, restore `~/MEMORY.md`, and report the difference.
-- Each rule is one sentence.
-  Splitting a condition onto the next line lets compaction drop the condition alone.
-- Keeping it short is itself a safeguard.
-
 ## Writing rules
 
-- Put only rules and facts that fit in one sentence.
+- Outside the code block, keep only the template and writing rules.
+  Explanation belongs in muse-local-setup-log/GenDocs/soul-and-memory.md.
+- Content needed in every conversation goes inside the code block, in one sentence.
+  Content outside the code block is read only once at reset, so no rule needed in every conversation stays outside the code block.
+- The code block holds only items matching at least one of the following.
+  A rule that must hold even before the local folder documents are read, a rule whose violation causes damage that is hard to undo, a value such as numbers or an address that cannot be known before opening a link and is used in every task, or a user preference that sits in no document.
+- Rules needed only for a specific task, and already present in a document read before that task, stay out of the code block.
+- Each rule is one sentence, and its condition is never split onto the next line.
 - Separate dated state from current rules, and do not leave stale state looking current.
 - When a rule changes, delete the old sentence and replace it with the new one.
-- Do not put one-off work history or current-work state here.
-  One-off work history and current-work state belong in `checkpoint.md` as defined in the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md.
+- Do not put one-off work history or current-work state in the code block.
+  One-off work history and current-work state belong in `checkpoint.md`.
 - Do not write unverified guesses as facts.
 - When the same content sits in two places, keep one original and delete or link the rest.
-- If a new item fails the criteria in the Inclusion criteria section of muse-local-setup-log/GenDocs/memory.md, put the new item in a document in the local folder being worked on instead of `~/MEMORY.md` in the Muse home folder.
-
-## Work-continuity record
-
-The original for checkpoint location, format, when to read, when to update, and when to delete is the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](work-rules.md#work-continuity-checkpoint).
-The checkpoint procedure is not copied into muse-local-setup-log/GenDocs/memory.md.
-The code block for `~/MEMORY.md` in the Muse home folder does carry the table of absolute checkpoint file paths.
-The checkpoint file must be findable even before the documents are read.
+- When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
