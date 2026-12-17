@@ -164,6 +164,42 @@ When several files move at once, use the multi-file transfer instead of calling 
 If Windows-MCP is not connected, do only what Rider can do and report the rest as a connection problem.
 Do not quietly shrink the checked scope because of a connection failure, and do not widen the scope through another tool as a workaround.
 
+### When to keep a Terminal session open
+
+When commands will run two or more times in the same working folder, open a Windows-MCP `Terminal` session and keep it until the work ends.
+A session keeps the current folder and environment variables, so folder changes and environment setup are not repeated for every command.
+Open a session by default in these cases.
+
+- Commands continue in the same local folder, such as `git status`, edits, tests, `git diff`, and a commit
+- Output from a long-running command, such as a build or a test run, must be read while it runs
+- An interactive program or a command that needs input is involved
+- State must persist between commands, such as environment variables, an activated virtual environment, or the current folder
+- A failed command may be fixed and rerun in the same folder and environment
+
+Name the session after the work, and before opening a new one, check `list` for an existing session for the same work and reuse it.
+Close the session when the work ends.
+A session left open leaves the next agent unable to tell which session belongs to which work.
+
+Use a one-shot Windows-MCP `PowerShell` call in these cases.
+
+- One command finishes the job and no folder or environment state needs to persist
+- Independent lookup commands are bundled into one `Batch` call
+- PowerShell syntax itself is required
+
+If one-shot calls keep repeating the same folder change and the same environment setup, switch to a `Terminal` session at that point.
+Conversely, if a session was opened but one command finished the job, close it and use one-shot calls from then on.
+
+Decide whether to show a window by these criteria.
+
+- No window is the default.
+  When only the agent runs commands and receives results as text, no window is needed.
+- `visible=true` with `window_mode="mirror"` is for when the user must watch commands, output, and errors.
+  A mirror window only displays; the user cannot type into it.
+- `visible=true` with `window_mode="interactive"` is for when the user must type commands into the same shell.
+  A real shell window opens, and agent commands and user input run in the same shell.
+- If the user did not ask for a window and does not need to watch, do not open one.
+  A window taking screen space interferes with the user's work by itself.
+
 ### How much to read
 
 The default order is to narrow the location by search, then read only the needed range.
