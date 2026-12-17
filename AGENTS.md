@@ -98,15 +98,15 @@ flowchart TD
 
 ## Choosing tools
 
-| Task                                       | First tool                   | How to decide                                           |
-|--------------------------------------------|------------------------------|---------------------------------------------------------|
-| PC files, commands, screen checks          | Windows-MCP                  | It runs inside the limited-account boundary.            |
-| Several PC steps in order                  | Windows-MCP `Batch`          | Batch only when steps can be decided in advance.        |
-| Long commands, kept folder and environment | Windows-MCP `Terminal`       | Open a session only when state must persist.            |
-| Several files at once                      | Bundled file transfer        | Do not call once per file.                              |
-| Rider projects, builds, configurations     | Rider tools and `batch_call` | Distinguish account, instance, and project first.       |
-| Markdown problem checks                    | Rider Problems window        | An empty result alone does not prove no problems.       |
-| Document formatting                        | Manual alignment             | `reformat_file` cannot handle Solution Items documents. |
+| Task                                       | First tool                   | How to decide                                                       |
+|--------------------------------------------|------------------------------|---------------------------------------------------------------------|
+| PC files, commands, screen checks          | Windows-MCP                  | It runs inside the limited-account boundary.                        |
+| Several PC steps in order                  | Windows-MCP `Batch`          | Batch only when steps can be decided in advance.                    |
+| Long commands, kept folder and environment | Windows-MCP `Terminal`       | Open a session only when state must persist.                        |
+| Several files at once                      | Bundled file transfer        | Do not call once per file; verify integrity by hash after transfer. |
+| Rider projects, builds, configurations     | Rider tools and `batch_call` | Distinguish account, instance, and project first.                   |
+| Markdown problem checks                    | Rider Problems window        | An empty result alone does not prove no problems.                   |
+| Document formatting                        | Manual alignment             | `reformat_file` cannot handle Solution Items documents.             |
 
 - `Batch` and `batch_call` are independent.
   Neither batch can contain the other side's tools.
@@ -241,7 +241,7 @@ Write it in one source document and link to it from the others.
 
 ## Repository locations
 
-The local paths below were confirmed to exist on this PC on 2026-12-16.
+The local paths below were confirmed to exist on this PC on 2026-12-17.
 Check the actual path on another PC.
 Before using one, verify that the local path and its `AGENTS.ko.md` actually exist.
 Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.

@@ -77,7 +77,10 @@ Tailscale runs as the main account `chewy_tofu`, so configure Serve and check it
 In the 2026-12-17 check, running `tailscale serve status` as the restricted `Muse` account failed with a 401 error saying the main account was already using it.
 Do not conclude from that error alone that Serve is off.
 
-Issue an auth key with the following command.
+Issue an auth key and match it to the agent-side connection through the secure entry.
+The agent-side connection registers the Tailscale Serve HTTPS address as the host and sends the auth key as a bearer header.
+Check the Serve address with `tailscale serve status`, and never write the key value in documents or chat.
+After registering, verify the connection by listing the tools.
 The config is `C:\Users\Muse\.windows-mcp\config.toml` in the restricted account's folder.
 `windows-mcp auth` saves to `.windows-mcp\config.toml` under the profile of the account that runs it, so run it in a terminal of the restricted `Muse` account to write this config.
 Running it from the main account saves a separate file in the main account's folder, which does not match the config the server reads.
@@ -85,9 +88,6 @@ Run `windows-mcp.exe serve` from the restricted account for the same reason.
 Its default config location is also relative to the running account's profile.
 Reissue with `--force`, and after changing the key, update the agent-side connection key through the secure entry as well.
 Never paste the key in chat.
-The agent-side connection registers the Tailscale Serve HTTPS address as the host and sends the auth key as a bearer header.
-Check the Serve address with `tailscale serve status`, and never write the key value in documents or chat.
-After registering, verify the connection by listing the tools.
 
 ```cmd
 windows-mcp auth
@@ -99,7 +99,8 @@ Quotes around the host make startup fail, and `localhost` can make Tailscale-rel
 
 As of the 2026-12-16 check, authorization uses `Tool.mode` leaf rules only.
 Command execution is also `allow` in the `Development` active mode default, so verify the actual config's active mode and rules before working.
-The source for the tool list, authorization model, file transfer, and terminal usage is the [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) repository documentation.
+The source for tool usage, call examples, and argument descriptions is the tool descriptions and argument schemas from MCP `tools/list`.
+The [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) repository documentation is the source for the authorization model, the file-transfer boundary, and why they are built that way.
 This document does not copy that feature list.
 Follow [Troubleshooting](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.md) in the Windows-MCP repository for verified window-capture problems.
 
@@ -113,8 +114,8 @@ This section only records what to check, and in what order, when the connection 
    Do not settle the cause from a single lookup.
 2. Check on the PC whether the Windows-MCP server window is up.
    The server runs as the restricted `Muse` account, and the last line of its console log is a clue.
-   If there is no server window, restart it with `windows-mcp.exe serve` from a restricted-account terminal.
-   Restarting the server is the user's job, so the agent reports that a restart is needed and the evidence for it.
+   If there is no server window, a restart is needed.
+   Restarting the server is the user's job, so the agent reports that a restart is needed and the evidence for it, and does not restart it on its own.
 3. Run `tailscale serve status` in a main-account terminal to check that Serve is on.
    Also check that the proxy target port matches the port in the config.
    A 401 error from running it as the restricted account is not evidence that Serve is off.
@@ -155,5 +156,6 @@ The host name is this PC's tailnet name, so verify the actual name from Tailscal
 After connecting, verify with a tool list lookup that it actually responds.
 If the session expires, do not reuse the old session and connect again from the start.
 Detailed protocol steps are not copied into this document.
-The source for the plugin tool list and usage is the [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation.
+The source for plugin tool usage, call examples, and argument descriptions is the tool descriptions and argument schemas from MCP `tools/list`.
+The [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation is the source for why the plugin was built, its boundaries, and its recovery steps.
 This document does not copy that feature list or version.

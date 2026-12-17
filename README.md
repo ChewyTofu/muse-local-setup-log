@@ -33,9 +33,9 @@ flowchart LR
 - For agents: [Connecting Muse to a Local PC](GenDocs/local-connection-log.md)
   It covers Tailscale, Windows MCP with a limited account, and Rider MCP running under that account.
 - For users: [Muse Tools Log](GenDocs/muse-tools-log.md)
-  It lists the tool functions Muse can call in a conversation, grouped by namespace.
+  A snapshot confirmed on 2026-12-15, listing the tool functions Muse can call in a conversation, grouped by namespace.
 - For users: [Muse App Connector Catalog](GenDocs/muse-connectors-log.md)
-  It lists the registered app connectors with what each one does and whether it is free or paid.
+  A snapshot confirmed on 2026-12-15, listing the registered app connectors with what each one does and whether it is free or paid.
 - For agents: [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md)
   It records causes and workarounds for verified Rider problems.
 - For agents: [Work Rules](GenDocs/work-rules.md)

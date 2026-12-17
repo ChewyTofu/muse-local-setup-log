@@ -21,6 +21,8 @@ Check the following before committing.
 - [ ] Each `.slnx` folder matches the actual path, and every registered path exists.
 - [ ] No old filename, moved path, or deleted document name remains anywhere in the documents.
 - [ ] The same content is written in only one source document, and other documents link to it.
+- [ ] MCP tool usage, call examples, and argument descriptions are not copied into documents, and the source is pointed to as the tool descriptions and argument schemas from MCP `tools/list`.
+- [ ] The tools and connectors snapshot documents were not partially updated, and any stale marking was reflected in both Korean and English.
 - [ ] The README contains only the introduction and document list, the checklist only pre-commit items, and troubleshooting only causes and workarounds.
 - [ ] The dates, total counts, and per-group count sums in the tools and connectors documents match in Korean and English.
 - [ ] No secret auth key, token, or password is present in the documents or logs.

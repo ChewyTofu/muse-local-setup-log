@@ -9,6 +9,7 @@
 This document lists the 346 app connectors registered in the system, grouped by purpose.
 Each connector is a dedicated toolset that connects a service so Muse can use it.
 The descriptions are taken from the original system connector documents.
+This document is a snapshot confirmed on 2026-12-15, and may differ from the current connector list.
 
 ## Pricing classification criteria
 

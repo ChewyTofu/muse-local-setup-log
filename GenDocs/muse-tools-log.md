@@ -9,6 +9,7 @@
 This document organizes the tool functions that can be called in a [Muse](https://muse.ai) (Meta's personal AI agent) conversation.
 Tools are grouped by namespace, and names take the form `namespace.function`.
 For example, `cron.status` is the status lookup function inside `cron`, the bundle for scheduled jobs.
+This document is a snapshot confirmed on 2026-12-15, and may differ from the current tool list.
 
 In total, there are 205 tool functions across 34 namespaces.
 However, not every function definition is visible from the start.

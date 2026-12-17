@@ -99,7 +99,8 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
 
 2026-12-16 확인 기준 권한은 `도구.모드` leaf 규칙만 씁니다.
 활성 모드 `Development`의 기본값에서는 명령 실행도 `allow`이므로, 실제 config의 활성 모드와 규칙을 작업 전에 확인합니다.
-도구 목록, 인가 모델, 파일 전송과 터미널 사용법의 원본은 [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) 저장소 문서입니다.
+도구 사용법, 호출 예시, 인자 설명의 원본은 MCP `tools/list`의 도구 설명과 인자 스키마입니다.
+인가 모델과 파일 전송의 경계, 왜 그렇게 만들었는지는 [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) 저장소 문서가 원본입니다.
 이 문서에는 그 기능 목록을 복사하지 않습니다.
 창 캡처에서 확인된 문제는 Windows-MCP 저장소의 [문제 해결](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.ko.md)을 따릅니다.
 
@@ -113,8 +114,8 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
    한 번의 조회만으로 원인을 단정하지 않습니다.
 2. PC에서 Windows-MCP 서버 창이 떠 있는지 확인합니다.
    서버는 제한 계정 `Muse`로 실행되며, 콘솔 로그의 마지막 줄이 단서입니다.
-   서버 창이 없으면 제한 계정의 터미널에서 `windows-mcp.exe serve`로 다시 시작합니다.
-   서버 재시작은 사용자 몫이므로, 에이전트는 재시작이 필요하다는 사실과 근거를 보고합니다.
+   서버 창이 없으면 재시작이 필요한 상태입니다.
+   서버 재시작은 사용자 몫이므로, 에이전트는 재시작이 필요하다는 사실과 근거를 보고하고 임의로 재시작하지 않습니다.
 3. 주 계정의 터미널에서 `tailscale serve status`로 Serve가 켜져 있는지 확인합니다.
    프록시 대상 포트가 config의 포트와 같은지도 확인합니다.
    제한 계정에서 실행한 401 오류는 Serve가 꺼졌다는 증거가 아닙니다.
@@ -155,5 +156,6 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 파일이 없으면 �
 연결 뒤에는 도구 목록 조회로 실제로 응답하는지 확인합니다.
 세션이 만료되면 기존 세션을 재사용하지 말고 처음부터 다시 연결합니다.
 프로토콜 세부 절차는 이 문서에 복사하지 않습니다.
-플러그인 도구 목록과 사용법의 원본은 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) 저장소 문서입니다.
+플러그인 도구 사용법, 호출 예시, 인자 설명의 원본은 MCP `tools/list`의 도구 설명과 인자 스키마입니다.
+플러그인을 왜 만들었는지와 경계, 복구 절차는 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) 저장소 문서가 원본입니다.
 이 문서에는 그 기능 목록과 버전을 복사하지 않습니다.

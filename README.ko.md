@@ -33,9 +33,9 @@ flowchart LR
 - 에이전트용: [Muse를 로컬 PC에 연결하기](GenDocs/local-connection-log.ko.md)
   Tailscale, 제한 계정으로 실행하는 Windows MCP, 그 계정으로 실행하는 Rider MCP를 다룹니다.
 - 사용자용: [Muse 도구 로그](GenDocs/muse-tools-log.ko.md)
-  대화에서 호출할 수 있는 도구 함수를 네임스페이스별로 정리했습니다.
+  2026-12-15에 확인한 스냅샷으로, 대화에서 호출할 수 있는 도구 함수를 네임스페이스별로 정리했습니다.
 - 사용자용: [Muse 앱 커넥터 카탈로그](GenDocs/muse-connectors-log.ko.md)
-  등록된 앱 커넥터와 각 커넥터의 역할, 무료·유료 분류를 정리했습니다.
+  2026-12-15에 확인한 스냅샷으로, 등록된 앱 커넥터와 각 커넥터의 역할, 무료·유료 분류를 정리했습니다.
 - 에이전트용: [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)
   확인된 Rider 문제의 원인과 우회 방법을 기록했습니다.
 - 에이전트용: [작업 규칙](GenDocs/work-rules.ko.md)
