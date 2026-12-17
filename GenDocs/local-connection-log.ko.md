@@ -54,6 +54,14 @@ Windows MCP 시작:
 windows-mcp.exe serve
 ```
 
+이 명령은 제한 계정 `Muse`의 터미널에서 실행합니다.
+주 계정에서 실행하면 서버가 주 계정 권한으로 돌므로 안전 경계가 깨집니다.
+2026-12-17 확인에서는 `Muse` 계정으로 연 `cmd`에서 실행된 서버 프로세스의 소유자가 `Muse`였고, 명령줄은 `windows-mcp.exe serve`였습니다.
+실행 파일은 PATH에 들어 있는 `C:\Users\Muse\Desktop\Muse Work\.venv-windows-mcp\Scripts\windows-mcp.exe`로 풀렸습니다.
+PATH에 그 폴더가 없으면 명령을 찾지 못하므로, 실행 전에 `where windows-mcp`로 실제 경로를 확인합니다.
+서버가 떠 있으면 config의 포트에서 수신을 기다립니다.
+2026-12-17 확인에서는 `0.0.0.0:8000`에서 수신 중이었습니다.
+
 주의할 점은 화면을 직접 조작하는 GUI 도구가 주 사용자로 실행 중인 앱도 조작할 수 있다는 것입니다.
 그래서 예상 권한을 넘어서는 동작이 가능합니다.
 
@@ -65,11 +73,19 @@ tailscale serve --bg http://127.0.0.1:8000
 tailscale serve status
 ```
 
+Tailscale은 주 계정 `chewy_tofu`로 실행 중이므로, Serve 설정과 상태 확인은 주 계정의 터미널에서 합니다.
+2026-12-17 확인에서는 제한 계정 `Muse`에서 `tailscale serve status`를 실행하면 주 계정이 이미 사용 중이라는 401 오류가 났습니다.
+그 오류만으로 Serve가 꺼졌다고 판단하지 않습니다.
+
 auth key를 발급하여 보안 입력으로 에이전트 쪽 연결에 맞춥니다.
 에이전트 쪽 연결은 Tailscale Serve의 HTTPS 주소를 호스트로 등록하고, auth key를 bearer 헤더로 보내는 방식입니다.
 Serve 주소는 `tailscale serve status`로 확인하며, 키 값은 문서와 채팅에 적지 않습니다.
 등록한 뒤에는 도구 목록 조회로 연결을 확인합니다.
-기본 위치인 사용자 폴더의 `.windows-mcp\config.toml`에 저장됩니다.
+config는 제한 계정 폴더의 `C:\Users\Muse\.windows-mcp\config.toml`입니다.
+`windows-mcp auth`는 실행한 계정의 사용자 폴더 아래 `.windows-mcp\config.toml`에 저장하므로, 제한 계정 `Muse`의 터미널에서 실행해야 이 config에 씁니다.
+주 계정에서 실행하면 주 계정 폴더에 따로 저장되어 서버가 읽는 config와 어긋납니다.
+`windows-mcp.exe serve`도 같은 이유로 제한 계정에서 실행합니다.
+기본 config 위치가 실행 계정의 사용자 폴더 기준이기 때문입니다.
 재발급은 `--force`를 붙이며, 키를 바꾸면 에이전트 쪽 연결 키도 보안 입력으로 다시 맞춰야 합니다.
 채팅에 키를 적지 마세요.
 
@@ -86,6 +102,29 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
 도구 목록, 인가 모델, 파일 전송과 터미널 사용법의 원본은 [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) 저장소 문서입니다.
 이 문서에는 그 기능 목록을 복사하지 않습니다.
 창 캡처에서 확인된 문제는 Windows-MCP 저장소의 [문제 해결](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.ko.md)을 따릅니다.
+
+### 연결이 끊겼을 때 확인 순서
+
+도구 사용법과 호출 예시는 MCP `tools/list`가 주는 도구 설명과 인자 스키마가 원본입니다.
+여기에는 연결이 끊겼을 때 무엇을 어떤 순서로 확인하는지만 적습니다.
+
+1. 에이전트 쪽에서 도구 목록을 조회하고 결과를 분류합니다.
+   응답이 없으면 서버나 중계가 꺼진 쪽을, 인증 오류면 키가 어긋난 쪽을 먼저 봅니다.
+   한 번의 조회만으로 원인을 단정하지 않습니다.
+2. PC에서 Windows-MCP 서버 창이 떠 있는지 확인합니다.
+   서버는 제한 계정 `Muse`로 실행되며, 콘솔 로그의 마지막 줄이 단서입니다.
+   서버 창이 없으면 제한 계정의 터미널에서 `windows-mcp.exe serve`로 다시 시작합니다.
+   서버 재시작은 사용자 몫이므로, 에이전트는 재시작이 필요하다는 사실과 근거를 보고합니다.
+3. 주 계정의 터미널에서 `tailscale serve status`로 Serve가 켜져 있는지 확인합니다.
+   프록시 대상 포트가 config의 포트와 같은지도 확인합니다.
+   제한 계정에서 실행한 401 오류는 Serve가 꺼졌다는 증거가 아닙니다.
+4. config는 제한 계정 폴더의 `C:\Users\Muse\.windows-mcp\config.toml`입니다.
+   transport, host, port, 제외 도구, 활성 모드와 auth key 존재 여부만 확인하고 키 값은 출력하지 않습니다.
+   config를 통째로 다시 쓰지 않습니다.
+5. 인증 오류가 계속될 때만 제한 계정의 터미널에서 키를 재발급하고, 보안 입력으로 에이전트 쪽 연결을 갱신합니다.
+   키를 채팅이나 파일에 적지 않습니다.
+6. 복구 뒤에는 도구 목록 조회와 읽기 전용 호출 하나로 확인합니다.
+   확인한 범위와 실패한 단계를 함께 보고합니다.
 
 ## Rider 연결
 

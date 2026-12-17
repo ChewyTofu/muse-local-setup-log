@@ -53,6 +53,14 @@ Start Windows MCP:
 windows-mcp.exe serve
 ```
 
+Run this command in a terminal of the restricted `Muse` account.
+Running it from the main account makes the server run with main-account permissions and breaks the safety boundary.
+In the 2026-12-17 check, the server process started from a `cmd` opened as the `Muse` account was owned by `Muse`, and its command line was `windows-mcp.exe serve`.
+The executable resolved through PATH to `C:\Users\Muse\Desktop\Muse Work\.venv-windows-mcp\Scripts\windows-mcp.exe`.
+If that folder is not on PATH, the command is not found, so verify the actual path with `where windows-mcp` before running.
+Once the server is up, it listens on the port from the config.
+In the 2026-12-17 check, it was listening on `0.0.0.0:8000`.
+
 Note that GUI tools that directly manipulate the screen can also drive apps running as the main user.
 That can exceed the intended permissions.
 
@@ -65,8 +73,16 @@ tailscale serve --bg http://127.0.0.1:8000
 tailscale serve status
 ```
 
+Tailscale runs as the main account `chewy_tofu`, so configure Serve and check its status from a main-account terminal.
+In the 2026-12-17 check, running `tailscale serve status` as the restricted `Muse` account failed with a 401 error saying the main account was already using it.
+Do not conclude from that error alone that Serve is off.
+
 Issue an auth key with the following command.
-It is stored in `.windows-mcp\config.toml` under the user profile by default.
+The config is `C:\Users\Muse\.windows-mcp\config.toml` in the restricted account's folder.
+`windows-mcp auth` saves to `.windows-mcp\config.toml` under the profile of the account that runs it, so run it in a terminal of the restricted `Muse` account to write this config.
+Running it from the main account saves a separate file in the main account's folder, which does not match the config the server reads.
+Run `windows-mcp.exe serve` from the restricted account for the same reason.
+Its default config location is also relative to the running account's profile.
 Reissue with `--force`, and after changing the key, update the agent-side connection key through the secure entry as well.
 Never paste the key in chat.
 The agent-side connection registers the Tailscale Serve HTTPS address as the host and sends the auth key as a bearer header.
@@ -86,6 +102,29 @@ Command execution is also `allow` in the `Development` active mode default, so v
 The source for the tool list, authorization model, file transfer, and terminal usage is the [Windows-MCP](https://github.com/ChewyTofu/Windows-MCP) repository documentation.
 This document does not copy that feature list.
 Follow [Troubleshooting](https://github.com/ChewyTofu/Windows-MCP/blob/main/.github/GenDocs/troubleshooting/windows-mcp.md) in the Windows-MCP repository for verified window-capture problems.
+
+### When the connection drops: check order
+
+Tool usage and call examples come from the tool descriptions and argument schemas returned by MCP `tools/list`.
+This section only records what to check, and in what order, when the connection drops.
+
+1. List the tools from the agent side and classify the result.
+   No response points first to the server or the relay being off, and an authentication error points first to a mismatched key.
+   Do not settle the cause from a single lookup.
+2. Check on the PC whether the Windows-MCP server window is up.
+   The server runs as the restricted `Muse` account, and the last line of its console log is a clue.
+   If there is no server window, restart it with `windows-mcp.exe serve` from a restricted-account terminal.
+   Restarting the server is the user's job, so the agent reports that a restart is needed and the evidence for it.
+3. Run `tailscale serve status` in a main-account terminal to check that Serve is on.
+   Also check that the proxy target port matches the port in the config.
+   A 401 error from running it as the restricted account is not evidence that Serve is off.
+4. The config is `C:\Users\Muse\.windows-mcp\config.toml` in the restricted account's folder.
+   Check only transport, host, port, excluded tools, the active mode, and whether an auth key is present, and never print the key value.
+   Do not rewrite the whole config.
+5. Only when authentication errors persist, reissue the key from a restricted-account terminal and update the agent-side connection through the secure entry.
+   Never write the key in chat or in a file.
+6. After recovery, verify with a tool listing and one read-only call.
+   Report the verified scope together with any failed steps.
 
 ## Rider connection
 
