@@ -73,7 +73,8 @@ Without a registered Windows-MCP connection, an agent cannot create the connecti
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
 The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 
-The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, the forced-rules and bootstrap sections of `AGENTS.md` at the root of the local folder being worked on, and the repository location table below.
+The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, the forced-rules and bootstrap sections of `AGENTS.md` at the root of the local folder being worked on, the repository location table below, and the code blocks to copy in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
+Add the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md to the minimum reading path only when Rider verification is needed.
 The repository location table is in the minimum reading path because steps A-1 and B-7 need the actual values from it.
 The state file folder value is written directly in B-8 as a dated verified value, so the Background section need not be read on the minimum path.
 Preparation is judged by this minimum reading path; it does not mean reading all three documents in full.
@@ -108,7 +109,9 @@ A-1. First list the tools (`tools/list`) through the Windows-MCP connection.
    The auth key value is not written in documents; the registered connection attaches the key.
    When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and proceed only as far as copying from the GitHub fallback.
 A-2. When the local folder can be read, use the local folder as the original.
-   Do not open the GitHub fallback.
+   Read this document received through a GitHub link only as entry guidance, and re-verify the copy source in the local folder documents.
+   The GitHub document already read as entry guidance need not be discarded, but when it differs from the local document, the local document wins.
+   Do not open the GitHub fallback list.
 A-3. When the tool listing fails or the local folder cannot be read, read the documents with the same names from the GitHub addresses below and proceed only as far as copying personality, tone, and the reading gate.
    In that case `checkpoint.md` checking and `git status` comparison are impossible, so do not claim there is no work to take over; report the connection failure and the GitHub documents read, and do not start work on the user's Windows PC.
    The GitHub fallback can be stale by as many local commits as the user has not pushed, and GitHub alone does not show how many commits behind it is.
@@ -166,6 +169,9 @@ B-2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse
    On the same topic, different scope is not a conflict.
    For example, the template's concise tone and an existing "explain code in detail" differ in scope, so both stay.
    When one side states an exception to the other, it stays as an exception, not a conflict.
+   On the same topic, different targets are not a conflict.
+   For example, the template's user-reporting rule and an existing rule for reporting to another agent have different targets, so both stay.
+   A dated state record in the existing file and a template rule are not a conflict; report the state record as a stale record.
    Collect only the items where judgment could differ and ask the user about them once; merge the rest by the criteria above.
    The final file form is as follows.
    `~/SOUL.md` in the Muse home folder holds the whole code block first, with kept user content after the code block under a `## Kept existing content` heading.
@@ -226,11 +232,21 @@ B-8. Report that preparation is complete.
    Do not use a dead process's state file.
    The address format is `http://<tailnet host name>:<port= value>/stream`.
    Ordinary VM networking does not reach the tailnet directly, so from the VM send through the runtime HTTP proxy.
-   Proxy form: `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` then `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet host name>:<port= value>/stream"`, with body and headers following the Rider connection section of the connection log.
-   The first request to an address may wait for approval; while approval is pending, do not claim a timeout or retry.
+   Proxy port `3130` is the tunnel port set by the Muse runtime, not a value set by the PC or Rider.
+   Take the proxy host from the VM environment variable `HTTPS_PROXY` and change only the port to `3130`.
+   When `HTTPS_PROXY` is empty or not in `host:port` form, do not invent one; report the proxy as unverified scope.
+   The complete `initialize` command is as follows.
+   `tunnel_proxy="${HTTPS_PROXY%:*}:3130"; curl --proxy "$tunnel_proxy" --fail-with-body -i -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"muse","version":"1.0"}}}' "http://<tailnet host name>:<port= value>/stream"`
+   Follow the Rider connection section of the connection log for the session identifier in the response headers and the calls that follow.
+   The first request to an address may wait for approval.
+   The approval-waiting sign is the command stopped with no response while a user approval request is showing.
+   In that state, do not claim a timeout or send the same command again; wait until the user approves or declines.
+   When approval finishes, judge from the response of the stopped command; when it is declined or the response ends in failure, report that result.
    Confirm the tailnet host name by running `tailscale status` in the VM terminal and use the state file's `port=` value as the relay port; hardcode neither.
    Device lines in the `tailscale status` output have the form `<name>\t<IP>`.
-   The PC device line is the one whose name matches the work-target PC; when the name alone does not settle it, report with the IP and do not guess.
+   The PC device line is the one whose device name matches the first name part of the registered Windows-MCP connection host.
+   For example, when the connection host has the form `<name>.tail<...>.ts.net`, pick the device line with the same `<name>`.
+   When no such line exists or several do, report the names with their IPs and do not guess.
    State the confirmed name and how it was queried in the report.
    When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
    Send `initialize` to that address first, and when it succeeds, list the tools at the same address.

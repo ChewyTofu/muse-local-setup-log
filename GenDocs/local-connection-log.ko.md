@@ -175,12 +175,21 @@ Rider 연결 절차는 다음 순서입니다.
    죽은 프로세스의 상태 파일은 낡은 파일로 보고 연결에 쓰지 않습니다.
 4. tailnet 호스트 이름과 `port=` 값으로 `http://<tailnet 호스트 이름>:<중계 포트>/stream`에 MCP `initialize`를 보냅니다.
    VM의 일반 네트워크로는 tailnet에 직접 닿지 않으므로, VM에서는 런타임 HTTP 프록시를 거쳐 보냅니다.
-   프록시 형태는 `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` 뒤 `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet 호스트 이름>:<중계 포트>/stream"`입니다.
-   처음 닿는 주소는 승인 대기가 생길 수 있으며, 승인 중에는 시간 초과로 단정하거나 재시도하지 않습니다.
+   프록시 포트 `3130`은 Muse 런타임이 정한 터널 포트이며, PC나 Rider가 정한 값이 아닙니다.
+   프록시 호스트는 VM 환경 변수 `HTTPS_PROXY`에서 가져오고 포트만 `3130`으로 바꿉니다.
+   `HTTPS_PROXY`가 비어 있거나 `호스트:포트` 형태가 아니면 임의로 만들지 말고, 프록시를 확인하지 못한 범위로 보고합니다.
+   완성된 `initialize` 명령은 다음과 같습니다.
+   `tunnel_proxy="${HTTPS_PROXY%:*}:3130"; curl --proxy "$tunnel_proxy" --fail-with-body -i -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"muse","version":"1.0"}}}' "http://<tailnet 호스트 이름>:<중계 포트>/stream"`
+   처음 닿는 주소는 승인 대기가 생길 수 있습니다.
+   승인 대기 표시는 명령이 응답 없이 멈춰 있고 사용자 승인 요청이 떠 있는 상태입니다.
+   그 상태에서는 시간 초과로 단정하거나 같은 명령을 다시 보내지 말고, 사용자가 승인하거나 거절할 때까지 기다립니다.
+   승인이 끝나면 멈춰 있던 명령의 응답으로 이어서 판단하고, 거절되거나 응답이 실패로 끝나면 그 결과를 보고합니다.
    `<tailnet 호스트 이름>`과 `<중계 포트>`는 실제 값으로 바꿉니다.
    호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 읽습니다.
-   출력의 기기 줄은 `<이름>\t<IP>` 형태이며, PC 기기 줄은 이름이 작업 대상 PC와 맞는 줄입니다.
-   이름만으로 정해지지 않으면 IP와 함께 보고하고 추측하지 않습니다.
+   출력의 기기 줄은 `<이름>\t<IP>` 형태입니다.
+   PC 기기 줄은 등록된 Windows-MCP 연결 호스트의 첫 이름 부분과 기기 이름이 같은 줄입니다.
+   예를 들어 연결 호스트가 `<이름>.tail<...>.ts.net` 형태이면 `<이름>`과 같은 기기 줄을 고릅니다.
+   그런 줄이 없거나 여럿이면 이름과 IP를 함께 보고하고 추측하지 않습니다.
    중계 포트는 상태 파일로 확인하며 하드코딩하지 않습니다.
    VM에서 그 명령을 쓸 수 없으면 호스트 이름을 추측하지 말고 확인하지 못한 범위로 보고합니다.
    요청은 HTTP POST이며 헤더는 `Content-Type: application/json`과 `Accept: application/json, text/event-stream`입니다.

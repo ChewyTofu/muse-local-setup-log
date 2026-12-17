@@ -176,12 +176,21 @@ The Rider connection procedure is as follows.
    Treat a state file whose process is dead as stale and do not use it to connect.
 4. Send MCP `initialize` to `http://<tailnet host name>:<relay port>/stream` using the tailnet host name and the `port=` value.
    Ordinary VM networking does not reach the tailnet directly, so from the VM send through the runtime HTTP proxy.
-   Proxy form: `tunnel_proxy="${HTTPS_PROXY%:*}:3130"` then `curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet host name>:<relay port>/stream"`.
-   The first request to an address may wait for approval; while approval is pending, do not claim a timeout or retry.
+   Proxy port `3130` is the tunnel port set by the Muse runtime, not a value set by the PC or Rider.
+   Take the proxy host from the VM environment variable `HTTPS_PROXY` and change only the port to `3130`.
+   When `HTTPS_PROXY` is empty or not in `host:port` form, do not invent one; report the proxy as unverified scope.
+   The complete `initialize` command is as follows.
+   `tunnel_proxy="${HTTPS_PROXY%:*}:3130"; curl --proxy "$tunnel_proxy" --fail-with-body -i -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"muse","version":"1.0"}}}' "http://<tailnet host name>:<relay port>/stream"`
+   The first request to an address may wait for approval.
+   The approval-waiting sign is the command stopped with no response while a user approval request is showing.
+   In that state, do not claim a timeout or send the same command again; wait until the user approves or declines.
+   When approval finishes, judge from the response of the stopped command; when it is declined or the response ends in failure, report that result.
    Replace `<tailnet host name>` and `<relay port>` with the actual values.
    Read the host name by running `tailscale status` in the VM terminal.
-   Device lines have the form `<name>\t<IP>`, and the PC device line is the one whose name matches the work-target PC.
-   When the name alone does not settle it, report with the IP and do not guess.
+   Device lines have the form `<name>\t<IP>`.
+   The PC device line is the one whose device name matches the first name part of the registered Windows-MCP connection host.
+   For example, when the connection host has the form `<name>.tail<...>.ts.net`, pick the device line with the same `<name>`.
+   When no such line exists or several do, report the names with their IPs and do not guess.
    Verify the relay port from the state file, and hardcode neither.
    When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
    The request is an HTTP POST with headers `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
