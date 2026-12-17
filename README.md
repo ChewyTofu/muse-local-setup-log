@@ -46,6 +46,8 @@ flowchart LR
   The one-line rule template for the memory loaded into every conversation, and its writing rules.
 - For users: [What SOUL and MEMORY Are](GenDocs/soul-and-memory.md)
   Why personality and rules are separate, and how templates and copies work.
+- For agents: [Hash ID Tool](GenDocs/hash-id.md)
+  A tool that points at agent-document sections by hash so only the needed section is read and Korean/English synchronization is checked.
 - For agents: [Verification Checklist](GenDocs/verification-checklist.md)
   It records what to check before committing.
 - For agents: [Agent Rules](AGENTS.md)

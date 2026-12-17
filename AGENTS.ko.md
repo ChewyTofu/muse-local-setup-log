@@ -522,6 +522,8 @@ GenDocs/memory.ko.md / .md
   Muse 홈 폴더의 ~/MEMORY.md에 복사할 한 줄 규칙 템플릿과 작성 규칙입니다.
 GenDocs/soul-and-memory.ko.md / .md
   SOUL과 MEMORY가 무엇인지 설명하는 사용자용 문서입니다.
+GenDocs/hash-id.ko.md / .md
+  에이전트용 문서 절 해시 표기와 등록 파일, 도구 사용 순서입니다.
 GenDocs/verification-checklist.ko.md / .md
   커밋 전에 확인할 항목만 둡니다.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
@@ -530,6 +532,8 @@ muse-local-setup-log.slnx
   Rider에서 Markdown 문서를 검사하기 위한 솔루션 등록입니다.
 linked-solutions.txt
   이 솔루션을 열면 rider-mcp-bridge 플러그인이 함께 여는 다른 솔루션 목록입니다. 경로는 이 폴더 기준 상대 경로입니다.
+tools/hash_id/hash_id.py / test_hash_id.py
+  해시 ID 도구와 테스트입니다. 등록 파일은 hash-registry/ 아래 저장소별, 대상별로 둡니다.
 .gitignore
   `.idea/` 등 Rider와 .NET 부산물을 제외합니다.
 ```

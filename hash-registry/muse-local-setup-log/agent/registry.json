@@ -1,0 +1,60 @@
+{
+  "define": {
+    "2413d3": "muse-local-setup-log",
+    "867543": "적용 범위",
+    "88300c": "GenDocs/hash-id.ko.md",
+    "8f6baf": "등록 파일",
+    "9c0d1f": "표기",
+    "e6948b": "사용 순서",
+    "ff9257": "검증"
+  },
+  "order": [
+    "4d83f3",
+    "e3a978",
+    "8df298",
+    "a69362",
+    "54dd18"
+  ],
+  "section": {
+    "4d83f3": {
+      "characters": 354,
+      "document": "88300c",
+      "line": 13,
+      "lines": 13,
+      "repository": "2413d3",
+      "title": "9c0d1f"
+    },
+    "54dd18": {
+      "characters": 221,
+      "document": "88300c",
+      "line": 78,
+      "lines": 6,
+      "repository": "2413d3",
+      "title": "ff9257"
+    },
+    "8df298": {
+      "characters": 516,
+      "document": "88300c",
+      "line": 55,
+      "lines": 14,
+      "repository": "2413d3",
+      "title": "e6948b"
+    },
+    "a69362": {
+      "characters": 224,
+      "document": "88300c",
+      "line": 69,
+      "lines": 9,
+      "repository": "2413d3",
+      "title": "867543"
+    },
+    "e3a978": {
+      "characters": 827,
+      "document": "88300c",
+      "line": 26,
+      "lines": 29,
+      "repository": "2413d3",
+      "title": "8f6baf"
+    }
+  }
+}

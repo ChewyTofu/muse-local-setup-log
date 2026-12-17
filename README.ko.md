@@ -46,6 +46,8 @@ flowchart LR
   매 대화에 실리는 메모리에 남길 한 줄 규칙 템플릿과 작성 규칙입니다.
 - 사용자용: [SOUL과 MEMORY는 무엇인가](GenDocs/soul-and-memory.ko.md)
   성격과 규칙을 왜 나누는지, 템플릿과 복사본이 어떻게 동작하는지 설명합니다.
+- 에이전트용: [해시 ID 도구](GenDocs/hash-id.ko.md)
+  에이전트용 문서 절을 해시로 가리켜 필요한 절만 읽고 한국어판과 영어판 동기화를 검사하는 도구입니다.
 - 에이전트용: [검증 체크리스트](GenDocs/verification-checklist.ko.md)
   커밋하기 전에 확인할 항목을 기록했습니다.
 - 에이전트용: [에이전트 규칙](AGENTS.ko.md)

@@ -1,0 +1,8 @@
+{
+  "repositories": {
+    "Windows-MCP": "../../Windows-MCP",
+    "rider-mcp-bridge": "../../Rider/rider-mcp-bridge",
+    "muse-local-setup-log": "..",
+    "Unreal-Notes": "../../../../../chewy_tofu/Desktop/Unreal-Notes"
+  }
+}

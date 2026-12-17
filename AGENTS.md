@@ -525,6 +525,8 @@ GenDocs/memory.ko.md / .md
   The one-line rule template to copy into ~/MEMORY.md in the Muse home folder, with writing rules.
 GenDocs/soul-and-memory.ko.md / .md
   The user document explaining what SOUL and MEMORY are.
+GenDocs/hash-id.ko.md / .md
+  Hash notation for agent-document sections, registry files, and tool order of use.
 GenDocs/verification-checklist.ko.md / .md
   Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
@@ -533,6 +535,8 @@ muse-local-setup-log.slnx
   The solution registration used to inspect the Markdown documents in Rider.
 linked-solutions.txt
   Other solutions the rider-mcp-bridge plugin opens together with this solution. Paths are relative to this folder.
+tools/hash_id/hash_id.py / test_hash_id.py
+  The hash ID tool and its tests. Registry files live under hash-registry/, split per repository and audience.
 .gitignore
   Excludes `.idea/` and other Rider and .NET byproducts.
 ```
