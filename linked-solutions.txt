@@ -6,4 +6,3 @@
 ../Rider/rider-mcp-bridge/rider-mcp-bridge-Docs.slnx
 ../../../../chewy_tofu/Desktop/Unreal-Notes/Unreal-Notes.slnx
 ../WindowsMcpCs/WindowsMcpCs.slnx
-../HashId/HashId.slnx
