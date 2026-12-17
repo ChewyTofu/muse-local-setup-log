@@ -283,13 +283,13 @@ If the muse-local-setup-log GitHub repository or its default branch changes, fir
 - The connection setup and cautions live in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 - muse-local-setup-log/AGENTS.md alone is not enough to rebuild the whole connection.
   The reason is that the connection needs state outside the documents.
-  The VM must be joined to the user's tailnet, the Windows-MCP server must be running as the restricted account `Muse`, Tailscale Serve must be on, and an auth key must be registered in the agent-side connector through secure entry.
+  The VM must be joined to the user's tailnet, the Windows-MCP server must be running as the restricted account `muse`, Tailscale Serve must be on, and an auth key must be registered in the agent-side connector through secure entry.
   The auth key value is not written in the documents, so the registration cannot be reproduced from the documents alone.
   If there is no connection, do not create one on your own; report which item in the prerequisite list in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md) is missing and wait for the user to act.
 - Read muse-local-setup-log/GenDocs/local-connection-log.md first when changing or recovering the connection.
 
-The PC has a main account, `chewy_tofu`, and a restricted account, `Muse`.
-Running Windows-MCP and the working Rider under the restricted `Muse` account is the safety boundary.
+The PC has a main account, `chewy_tofu`, and a restricted account, `muse`.
+Running Windows-MCP and the working Rider under the restricted `muse` account is the safety boundary.
 Folder ACLs control what the restricted account can reach.
 GUI tools that directly manipulate the screen can also manipulate apps running under the main account.
 So do not claim that the account boundary restricts every action.
@@ -392,7 +392,7 @@ Write it in one source document and link to it from the others.
 The local paths below were confirmed to exist on the user's Windows PC on 2026-12-17.
 Check the actual path on another Windows PC.
 Before using a local path in the table, verify that the local path and `AGENTS.ko.md` at the root of that local path actually exist.
-Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.
+Only `Unreal-Notes` is under the main account folder, so the restricted `muse` account may have different access to it.
 
 | Repository             | Local path                                                 | AGENTS.ko.md                                                                               | GitHub                                                                                |
 | ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |

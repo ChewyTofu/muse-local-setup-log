@@ -283,13 +283,13 @@ muse-local-setup-log GitHub 저장소나 기본 브랜치가 바뀌면 위 두 �
 - 연결 구성과 주의점은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
 - muse-local-setup-log/AGENTS.ko.md만으로 연결 방법 전체를 다시 만들 수는 없습니다.
   이유는 연결에 문서 밖의 상태가 필요하기 때문입니다.
-  VM이 사용자의 tailnet에 가입돼 있어야 하고, Windows-MCP 서버가 제한 계정 `Muse`로 실행 중이어야 하고, Tailscale Serve가 켜져 있어야 하고, 에이전트 쪽 커넥터에 auth key가 보안 입력으로 등록돼 있어야 합니다.
+  VM이 사용자의 tailnet에 가입돼 있어야 하고, Windows-MCP 서버가 제한 계정 `muse`로 실행 중이어야 하고, Tailscale Serve가 켜져 있어야 하고, 에이전트 쪽 커넥터에 auth key가 보안 입력으로 등록돼 있어야 합니다.
   auth key 값은 문서에 적지 않으므로 문서만으로는 등록을 재현할 수 없습니다.
   연결이 없으면 에이전트가 임의로 만들지 말고, [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 전제 조건 목록에서 무엇이 없는지 보고하고 사용자 조치를 기다립니다.
 - 연결을 바꾸거나 복구할 때는 muse-local-setup-log/GenDocs/local-connection-log.ko.md를 먼저 읽습니다.
 
-PC에는 주 계정 `chewy_tofu`와 제한 계정 `Muse`가 있습니다.
-Windows-MCP와 작업용 Rider는 제한 계정 `Muse`로 실행하는 것이 안전 경계입니다.
+PC에는 주 계정 `chewy_tofu`와 제한 계정 `muse`가 있습니다.
+Windows-MCP와 작업용 Rider는 제한 계정 `muse`로 실행하는 것이 안전 경계입니다.
 제한 계정의 접근 범위는 폴더 ACL로 제어합니다.
 다만 화면을 직접 조작하는 GUI 도구는 주 계정으로 실행 중인 앱도 조작할 수 있으므로, 계정 경계만으로 모든 동작이 제한된다고 단정하지 않습니다.
 auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
@@ -389,7 +389,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으�
 아래 로컬 경로는 2026-12-17에 사용자 Windows PC에서 존재를 확인한 위치입니다.
 다른 Windows PC에서는 실제 경로를 확인합니다.
 사용하기 전에는 표의 로컬 경로와 각 로컬 경로 루트의 `AGENTS.ko.md`가 실제로 있는지 확인합니다.
-`Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `Muse`의 접근 범위가 다를 수 있습니다.
+`Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `muse`의 접근 범위가 다를 수 있습니다.
 
 | 저장소                    | 로컬 경로                                                      | AGENTS.ko.md                                                                               | GitHub                                                                                |
 | ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
