@@ -76,6 +76,8 @@ Windows가 아닌 곳에서는 같은 폴더의 `.dll`을 `dotnet`으로 실행�
 기본 변수 이름은 `WINDOWS_MCP_TOKEN`이고 `--token-env <이름>`으로 바꿉니다.
 토큰이 없거나 어긋나면 서버가 HTTP 401을 반환합니다.
 401만으로 서버가 꺼졌다고 판단하지 않습니다.
+인증 포함 전 명령의 검증 기록과 확인 범위는
+[WindowsMcpCs README 클라이언트 절](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.ko.md#클라이언트)에 있습니다.
 
 ```cmd
 WindowsMcpClient --endpoint https://<호스트>/mcp list-tools

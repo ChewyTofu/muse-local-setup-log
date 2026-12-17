@@ -78,6 +78,8 @@ The auth token is read only from an environment variable.
 The default variable is `WINDOWS_MCP_TOKEN`; change it with `--token-env <name>`.
 With no token, or a mismatched one, the server returns HTTP 401.
 A 401 alone does not mean the server is down.
+The verification record for all authenticated commands, and its scope, is in
+the [WindowsMcpCs README client section](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.md#client).
 
 ```cmd
 WindowsMcpClient --endpoint https://<host>/mcp list-tools
