@@ -59,7 +59,7 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 - Do not overwrite or revert the user's uncommitted changes, and list the target path before deleting.
 - Tool arguments have their original in the MCP `tools/list` descriptions and schemas; do not guess argument names or load long content onto a command line.
 - Call only the verified scope complete, and never omit intermediate failures, skipped steps, or unverified scope from reports.
-- Completion reports name the changed local folder and document by absolute path, never shorten a list with "etc.", and give copyable tables and text as files.
+- Completion reports name the changed local folder and document by repository-root-relative path, never shorten a list with "etc.", and give copyable tables and text as files.
 - Delegation instructions state the scope, reading order, batch and polling rules, and checkpoint procedure.
 - Use only the free token allowance, and do not assume paid plans or paid model usage.
   When no surface is available to check the remaining tokens, do not ask every time; ask the user only before starting work that may need paid usage, such as choosing a paid plan or paid model, a paid connector or API call, or a purchase or payment, check before starting when it is unclear whether the work is paid, and proceed as usual with other work without assuming it is within the free allowance.

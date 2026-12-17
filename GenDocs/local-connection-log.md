@@ -229,7 +229,6 @@ That account has read and execute only, so creating a file was denied and it can
 The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
 After connecting, verify with a tool list lookup that it actually responds.
 If the session expires, do not reuse the old session and connect again from the start.
-Detailed protocol steps are not copied into this document.
 The source for plugin tool usage, call examples, and argument descriptions is the tool descriptions and argument schemas from MCP `tools/list`.
 The [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) repository documentation is the source for why the plugin was built, its boundaries, and its recovery steps.
 The dated live checks above record that the connection worked; each repository's documentation is the source for its feature list.

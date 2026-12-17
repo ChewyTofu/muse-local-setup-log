@@ -86,7 +86,7 @@ Write `none` instead of leaving an item empty.
 - If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on and with the actual file state.
   If `checkpoint.md` and the actual state differ, take the actual files and the `git status` result as the evidence, report the difference, and then correct `checkpoint.md` to the actual state.
 - If `checkpoint.md` does not exist, report that there is no record to take over, and create `checkpoint.md` before starting long work.
-- When delegating work to another agent, state the absolute path of the checkpoint file in the instruction.
+- When delegating work to another agent, state the repository-root-relative path and the verified absolute path of the checkpoint file in the instruction.
   The delegated agent reads `checkpoint.md` at that path when starting work and updates `checkpoint.md` whenever a step finishes.
 
 ### When to update

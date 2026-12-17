@@ -20,7 +20,7 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
   2. [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md)
   3. `AGENTS.md` at the root of the local folder being worked on
   Document paths are written relative to each repository root folder.
-  Absolute root paths verified on the current PC appear only in the repository location table below as dated verified values; on another PC, confirm the actual root locations first.
+  Absolute root paths verified on the current PC appear in the repository location table below as dated verified values; on another PC, confirm the actual root locations first.
 - If any of the three documents cannot be read, do not start work; stop and report, naming the repository-root-relative path of the document that could not be read and the actual absolute path checked.
 - Memory, context-compaction summaries, and earlier conversations do not replace the three documents.
 - Writing documents follows the same rule.
@@ -42,7 +42,7 @@ Receive that document through its GitHub link, or read it at the muse-local-setu
 Here `~` means the Muse home folder inside the VM where Muse runs, not a folder on the user's Windows PC.
 `~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, and `~/workspace/` are all paths under that VM home folder.
 Paths inside documents are written relative to each repository root folder.
-Absolute root paths verified on the current PC appear only in the repository location table as dated verified values.
+Absolute root paths verified on the current PC appear in the repository location table as dated verified values.
 Files in the VM home folder (`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, and tool-call argument JSON files) are handled with the agent's basic file reading and writing tools.
 Argument JSON files are created in a temporary location under the VM home folder, and GitHub fallback documents are opened with the agent's basic web reading tool.
 Finishing the order below settles personality and tone, the reading-enforcement gate, the execution rules, and the work to take over.
@@ -226,34 +226,6 @@ B-8. Report that preparation is complete.
    Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`), reading `account=`, `pid=`, `port=`, and `project=`, then sending MCP `initialize` and a tool listing to that relay port.
    In the 2026-12-17 check, the state file folder was `C:\Users\Muse\Desktop\Muse Work`.
    On another PC, verify the actual folder first.
-   An example state file search runs `Get-ChildItem -Path "<verified state file folder>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
-   When no file is in that folder, search under the work folder with the same file-name pattern again and report the absolute path found.
-   When several state files exist, pick the one whose `account=` and `project=` match the work target, and check that the `pid=` process is alive.
-   Example process check: run `Get-Process -Id <pid= value>` with the Windows-MCP `PowerShell` tool; an error means the process is dead.
-   Do not use a dead process's state file.
-   The address format is `http://<tailnet host name>:<port= value>/stream`.
-   Ordinary VM networking does not reach the tailnet directly, so from the VM send through the runtime HTTP proxy.
-   Proxy port `3130` is the tunnel port set by the Muse runtime, not a value set by the PC or Rider.
-   Take the proxy host from the VM environment variable `HTTPS_PROXY` and change only the port to `3130`.
-   When `HTTPS_PROXY` is empty or not in `host:port` form, do not invent one; report the proxy as unverified scope.
-   The complete `initialize` command is as follows.
-   `tunnel_proxy="${HTTPS_PROXY%:*}:3130"; curl --proxy "$tunnel_proxy" --fail-with-body -i -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"muse","version":"1.0"}}}' "http://<tailnet host name>:<port= value>/stream"`
-   Follow the Rider connection section of the connection log for the session identifier in the response headers and the calls that follow.
-   The first request to an address may wait for approval.
-   The approval-waiting sign is the command stopped with no response while a user approval request is showing.
-   In that state, do not claim a timeout or send the same command again; wait until the user approves or declines.
-   Approval waiting has no arbitrarily set time limit, so do not give up or retry merely because it takes long.
-   When approval finishes, judge from the response of the stopped command; when it is declined or the response ends in failure, report that result.
-   Confirm the tailnet host name by running `tailscale status` in the VM terminal and use the state file's `port=` value as the relay port; hardcode neither.
-   Device lines in the `tailscale status` output have the form `<name>\t<IP>`.
-   The PC device line is the one whose device name matches the first name part of the registered Windows-MCP connection host.
-   Confirm the registered connection host from the `api_hosts` value in `~/workspace/custom-connectors/custom.windows-mcp/CONNECTOR.md` in the VM home folder.
-   When that file or value is missing, report all device lines from `tailscale status` and do not guess.
-   For example, when the connection host has the form `<name>.tail<...>.ts.net`, pick the device line with the same `<name>`.
-   When no such line exists or several do, report the names with their IPs and do not guess.
-   State the confirmed name and how it was queried in the report.
-   When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
-   Send `initialize` to that address first, and when it succeeds, list the tools at the same address.
    The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).
    If there is no state file, report that Rider is not running or the plugin is not loaded, and do not guess the relay port.
 B-9. User information lives in `~/USER.md` in the Muse home folder.
@@ -412,7 +384,7 @@ So do not claim that the account boundary restricts every action.
 Never put secret values such as auth keys in documents, chat, or logs.
 
 The managed local folders are the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
-Read `README.md` and `AGENTS.md` at the root of each local folder for that local folder's detailed structure and own rules.
+Read `AGENTS.md` at the root of each local folder, and that folder's README when one exists, for its detailed structure and own rules.
 
 - `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a config GUI.
 - `rider-mcp-bridge`: a plugin extending Rider's built-in MCP Server.

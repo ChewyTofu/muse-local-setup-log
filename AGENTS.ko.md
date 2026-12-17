@@ -20,7 +20,7 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
   2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)
   3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`
   문서 경로는 각 저장소 루트 폴더 기준 상대 경로로 적습니다.
-  현재 PC에서 확인한 각 저장소 루트의 절대 경로는 아래 저장소 위치 표에만 날짜 있는 확인 값으로 적고, 다른 PC에서는 실제 루트 위치를 먼저 확인합니다.
+  현재 PC에서 확인한 각 저장소 루트의 절대 경로는 아래 저장소 위치 표에 날짜 있는 확인 값으로 적고, 다른 PC에서는 실제 루트 위치를 먼저 확인합니다.
 - 세 문서 중 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 저장소 루트 기준 경로와 확인한 실제 절대 경로를 적어 멈추고 보고합니다.
 - 기억, 맥락 압축 요약, 이전 대화로 세 문서를 대신하지 않습니다.
 - 문서 작성도 같은 규칙을 따릅니다.
@@ -42,7 +42,7 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 여기서 `~`는 사용자 Windows PC의 폴더가 아니라 Muse가 실행되는 VM 안의 Muse 홈 폴더를 뜻합니다.
 `~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, `~/workspace/`는 모두 그 VM 홈 폴더 아래 경로입니다.
 문서 안 경로는 각 저장소 루트 폴더 기준 상대 경로로 적습니다.
-현재 PC에서 확인한 루트 절대 경로는 저장소 위치 표에만 날짜 있는 확인 값으로 구분해 적습니다.
+현재 PC에서 확인한 루트 절대 경로는 저장소 위치 표에 날짜 있는 확인 값으로 구분해 적습니다.
 VM 홈 폴더의 파일(`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`와 도구 호출 인자 JSON 파일)은 에이전트의 기본 파일 읽기·쓰기 도구로 다룹니다.
 인자 JSON 파일은 VM 홈 폴더 아래 임시 위치에 만들고, GitHub 폴백 문서는 에이전트의 기본 웹 읽기 도구로 엽니다.
 아래 순서를 끝내면 성격과 말투, 읽기 강제 관문, 실행 규칙, 이어받을 작업이 정해집니다.
@@ -226,34 +226,6 @@ B-8. 준비 완료를 보고합니다.
    Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
    2026-12-17 확인에서 상태 파일 확인 폴더는 `C:\Users\Muse\Desktop\Muse Work`였습니다.
    다른 PC에서는 실제 폴더를 먼저 확인합니다.
-   상태 파일 검색 예시는 Windows-MCP `PowerShell` 도구로 `Get-ChildItem -Path "<확인한 상태 파일 폴더>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName`을 실행하는 것입니다.
-   그 폴더에 없으면 작업 폴더 아래를 같은 파일명 패턴으로 다시 찾고, 찾은 절대 경로를 보고합니다.
-   상태 파일이 여럿이면 `account=`와 `project=`가 작업 대상과 맞는 것을 고르고, `pid=` 프로세스가 살아 있는지 확인합니다.
-   프로세스 확인 예시는 Windows-MCP `PowerShell` 도구로 `Get-Process -Id <pid= 값>`을 실행하는 것이며, 오류가 나면 죽은 프로세스로 봅니다.
-   죽은 프로세스의 상태 파일은 쓰지 않습니다.
-   접속 주소 형식은 `http://<tailnet 호스트 이름>:<port= 값>/stream`입니다.
-   VM의 일반 네트워크로는 tailnet에 직접 닿지 않으므로, VM에서는 런타임 HTTP 프록시를 거쳐 보냅니다.
-   프록시 포트 `3130`은 Muse 런타임이 정한 터널 포트이며, PC나 Rider가 정한 값이 아닙니다.
-   프록시 호스트는 VM 환경 변수 `HTTPS_PROXY`에서 가져오고 포트만 `3130`으로 바꿉니다.
-   `HTTPS_PROXY`가 비어 있거나 `호스트:포트` 형태가 아니면 임의로 만들지 말고, 프록시를 확인하지 못한 범위로 보고합니다.
-   완성된 `initialize` 명령은 다음과 같습니다.
-   `tunnel_proxy="${HTTPS_PROXY%:*}:3130"; curl --proxy "$tunnel_proxy" --fail-with-body -i -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"muse","version":"1.0"}}}' "http://<tailnet 호스트 이름>:<port= 값>/stream"`
-   응답 헤더의 세션 식별자와 이어지는 호출은 연결 기록의 Rider 연결 절을 따릅니다.
-   처음 닿는 주소는 승인 대기가 생길 수 있습니다.
-   승인 대기 표시는 명령이 응답 없이 멈춰 있고 사용자 승인 요청이 떠 있는 상태입니다.
-   그 상태에서는 시간 초과로 단정하거나 같은 명령을 다시 보내지 말고, 사용자가 승인하거나 거절할 때까지 기다립니다.
-   승인 대기에는 임의로 정한 시간 상한이 없으므로, 오래 걸린다는 이유만으로 포기하거나 재시도하지 않습니다.
-   승인이 끝나면 멈춰 있던 명령의 응답으로 이어서 판단하고, 거절되거나 응답이 실패로 끝나면 그 결과를 보고합니다.
-   tailnet 호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 확인하고, 중계 포트는 상태 파일의 `port=` 값을 쓰며, 둘 다 하드코딩하지 않습니다.
-   `tailscale status` 출력의 기기 줄은 `<이름>\t<IP>` 형태입니다.
-   PC 기기 줄은 등록된 Windows-MCP 연결 호스트의 첫 이름 부분과 기기 이름이 같은 줄입니다.
-   등록된 연결 호스트는 VM 홈 폴더의 `~/workspace/custom-connectors/custom.windows-mcp/CONNECTOR.md`에 적힌 `api_hosts` 값에서 확인합니다.
-   그 파일이나 값이 없으면 `tailscale status`의 기기 줄을 모두 보고하고 추측하지 않습니다.
-   예를 들어 연결 호스트가 `<이름>.tail<...>.ts.net` 형태이면 `<이름>`과 같은 기기 줄을 고릅니다.
-   그런 줄이 없거나 여럿이면 이름과 IP를 함께 보고하고 추측하지 않습니다.
-   확인한 이름과 조회 방법을 보고에 적습니다.
-   VM에서 그 명령을 쓸 수 없으면 호스트 이름을 추측하지 말고, 확인하지 못한 범위로 보고합니다.
-   그 주소로 `initialize`를 먼저 보내고, 성공하면 같은 주소로 도구 목록을 조회합니다.
    세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.
    상태 파일이 없으면 Rider가 실행 중이 아니거나 플러그인이 실리지 않은 것으로 보고, 중계 포트를 추측하지 않습니다.
 B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
@@ -411,7 +383,7 @@ Windows-MCP와 작업용 Rider는 제한 계정 `muse`로 실행하는 것이 �
 auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 
 관리 대상 로컬 폴더는 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더입니다.
-각 로컬 폴더의 자세한 구조와 고유 규칙은 각 로컬 폴더 루트의 `README.ko.md`와 `AGENTS.ko.md`를 읽습니다.
+각 로컬 폴더의 자세한 구조와 고유 규칙은 각 로컬 폴더 루트의 `AGENTS.ko.md`와, 있는 경우 그 폴더의 README를 읽습니다.
 
 - `Windows-MCP`: PC 데스크톱 도구, 명령 실행, 파일 전송, 도구별 인가와 config GUI를 제공하는 포크입니다.
 - `rider-mcp-bridge`: Rider 내장 MCP Server를 확장하는 플러그인입니다.
