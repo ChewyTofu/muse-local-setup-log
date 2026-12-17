@@ -152,6 +152,9 @@ The relay port can change between runs, so fetch the actual value from the state
 The internal MCP endpoint is also fetched from Rider by the plugin instead of being hardcoded.
 
 In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` to `http://pc:<relay port>/stream` with the tailnet host name `pc` and the relay port from the state file.
+In the 2026-12-17 live check, the new Windows-MCP tool descriptions were reflected in `tools/list` and `Batch` worked.
+Desktop control was released as soon as the outer call ended.
+rider-mcp-bridge 1.0.1 also returned 133 tools live and `batch_call` worked.
 The host name is this PC's tailnet name, so verify the actual name from Tailscale status on another PC.
 After connecting, verify with a tool list lookup that it actually responds.
 If the session expires, do not reuse the old session and connect again from the start.
