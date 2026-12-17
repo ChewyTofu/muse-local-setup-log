@@ -73,7 +73,7 @@ Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로
 그 경우 아래 GitHub 폴백으로 성격·말투와 읽기 관문 복사까지만 하고, 없는 전제 조건을 적어 보고한 뒤 멈춥니다.
 전제 조건 목록은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
 
-최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 중 강제 규칙·부트스트랩에 해당하는 절, 아래 저장소 위치 표, muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md의 복사할 코드 블록입니다.
+최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 중 B-6에 적은 최소 절, 아래 저장소 위치 표, muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md의 복사할 코드 블록입니다.
 Rider 확인이 필요할 때만 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절을 최소 읽기 경로에 더합니다.
 저장소 위치 표는 A-1, B-7 절차에 필요한 실제 값을 얻기 위해 최소 읽기 경로에 포함합니다.
 상태 파일 확인 폴더 값은 B-8에 날짜 있는 확인 값으로 직접 적어, 배경 절을 최소 경로에서 읽지 않아도 됩니다.
@@ -82,7 +82,7 @@ A-1에서 읽은 범위는 B-1에서 다시 읽지 않고 재사용합니다.
 나머지 절은 해당 작업을 할 때 읽습니다.
 전체를 한 번에 읽지 않습니다.
 절을 찾을 때는 제목 줄을 검색해 그 절만 읽습니다.
-제목 줄 검색은 A-1 읽기보다 먼저 합니다.
+순서는 도구 목록 조회, 루트 위치 확인, 제목 줄 검색, 절 읽기 순입니다.
 제목 줄 검색은 Windows-MCP `PowerShell` 도구로 코드 블록 안 제목을 제외해 실행합니다.
 예시는 `$in=$false; $n=0; Get-Content "<확인한 문서 절대 경로>" | ForEach-Object { $n++; if ($_ -match '^```') { $in=-not $in } elseif (-not $in -and $_ -match '^## ') { "$n`: $_" } }` 형태이며, 제목과 줄 번호만 받습니다.
 파일 읽기 도구의 줄 범위 인자(`offset`과 `limit`)로 해당 절 범위만 읽고, 줄 범위를 모르면 제목 검색 결과의 줄 번호부터 다음 제목 전까지 읽습니다.
@@ -194,8 +194,8 @@ B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어,
    남긴 내용은 `## 남긴 기존 내용` 제목 아래에 있는지 확인합니다.
    남긴 내용에 중복 제목(`# SOUL.md`, `# MEMORY.md`)이나 옛 작업 시작 관문 절이 있으면, 지우기 전에 보고하고 사용자 확인을 받습니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
-B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 중 작업 시작 강제 규칙·부트스트랩에 해당하는 절을 읽습니다.
-   그런 절이 없는 폴더 문서는 전체를 읽되, 그 비용을 준비 완료 보고에 적습니다.
+B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 첫 절만 읽습니다.
+   첫 절 제목은 Windows-MCP는 `공통 규칙`, rider-mcp-bridge는 `이 문서만으로 시작하기`, muse-local-setup-log는 `작업 시작 강제 규칙`, Unreal-Notes는 `공통 규칙과 이 문서의 범위`입니다.
    작업할 로컬 폴더가 아직 정해지지 않았으면 임의로 고르지 않습니다.
    muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
    폴더가 정해지기 전에는 특정 폴더의 파일을 만들거나 고치지 않습니다.

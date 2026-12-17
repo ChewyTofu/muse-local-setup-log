@@ -41,7 +41,7 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 현재 PC에서 확인한 각 루트의 절대 경로는 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 날짜 있는 확인 값을 씁니다.
-이 표는 muse-local-setup-log/AGENTS.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md 관문에도 의도적으로 복사돼 있습니다.
+이 표는 muse-local-setup-log/GenDocs/memory.ko.md 관문에도 의도적으로 복사돼 있습니다.
 문서를 읽기 전에도 체크포인트를 찾아야 하기 때문이며, 복사본이 어긋나면 이 표를 원본으로 보고 복사본을 고칩니다.
 
 - `checkpoint.md`는 git에 add하지 않고 커밋하지 않습니다.

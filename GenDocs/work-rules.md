@@ -41,7 +41,7 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 | Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
 
 For the absolute root paths verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
-This table is intentionally copied into muse-local-setup-log/AGENTS.md and the gate in muse-local-setup-log/GenDocs/memory.md as well.
+This table is intentionally copied into the gate in muse-local-setup-log/GenDocs/memory.md as well.
 That is because checkpoints must be findable before the documents are read; when copies disagree, treat this table as the original and fix the copies.
 
 - Never add `checkpoint.md` to git and never commit `checkpoint.md`.

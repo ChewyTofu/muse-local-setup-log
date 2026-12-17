@@ -73,7 +73,7 @@ Without a registered Windows-MCP connection, an agent cannot create the connecti
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
 The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 
-The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, the forced-rules and bootstrap sections of `AGENTS.md` at the root of the local folder being worked on, the repository location table below, and the code blocks to copy in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
+The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, the minimum section of `AGENTS.md` at the root of the local folder being worked on, named in B-6, the repository location table below, and the code blocks to copy in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
 Add the Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md to the minimum reading path only when Rider verification is needed.
 The repository location table is in the minimum reading path because steps A-1 and B-7 need the actual values from it.
 The state file folder value is written directly in B-8 as a dated verified value, so the Background section need not be read on the minimum path.
@@ -82,7 +82,7 @@ Do not re-read in B-1 what was already read in A-1; reuse it.
 Read the remaining sections when doing the work they cover.
 Do not read everything at once.
 To find a section, search for its heading line and read only that section.
-Search heading lines before the A-1 read.
+The order is: list tools, verify the root location, search heading lines, then read the section.
 Search heading lines with the Windows-MCP `PowerShell` tool, excluding headings inside code blocks.
 Example form: `$in=$false; $n=0; Get-Content "<verified document absolute path>" | ForEach-Object { $n++; if ($_ -match '^```') { $in=-not $in } elseif (-not $in -and $_ -match '^## ') { "$n`: $_" } }`, receiving only headings and line numbers.
 Use the file-reading tool's line-range arguments (`offset` and `limit`) to read only that section's range; when the range is unknown, read from the heading's line number to just before the next heading.
@@ -194,8 +194,8 @@ B-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check t
    Check that the kept content sits under the `## Kept existing content` heading.
    When the kept content holds a duplicate title (`# SOUL.md`, `# MEMORY.md`) or an old Work-start gate section, report it and get the user's confirmation before deleting anything.
    `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
-B-6. If the local folder being worked on is decided, read the Work-start order and Work-continuity checkpoint sections of [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and the forced-rules and bootstrap sections of `AGENTS.md` at the root of that local folder.
-   When that folder's document has no such sections, read it in full and state that cost in the preparation report.
+B-6. If the local folder being worked on is decided, read the Work-start order and Work-continuity checkpoint sections of [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and only the first section of `AGENTS.md` at the root of that local folder.
+   The first-section titles are `Common rules` for Windows-MCP, `Starting from this document alone` for rider-mcp-bridge, `Mandatory rule before starting work` for muse-local-setup-log, and `Common rules and this document's scope` for Unreal-Notes.
    If the local folder being worked on is not decided yet, do not choose one on your own.
    Read only as far as the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, check whether `checkpoint.md` exists in all four local folders, report that, and ask the user which folder to work in.
    Do not create or edit files in a specific folder before the folder is decided.
