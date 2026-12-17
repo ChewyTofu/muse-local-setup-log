@@ -531,6 +531,8 @@ GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
   Rider Markdown inspection and how MCP inspection results differ.
 muse-local-setup-log.slnx
   The solution registration used to inspect the Markdown documents in Rider.
+linked-solutions.txt
+  Other solutions the rider-mcp-bridge plugin opens together with this solution. Paths are relative to this folder.
 .gitignore
   Excludes `.idea/` and other Rider and .NET byproducts.
 ```

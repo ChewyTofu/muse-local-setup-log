@@ -528,6 +528,8 @@ GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
   Rider Markdown 검사와 MCP 검사 결과의 차이입니다.
 muse-local-setup-log.slnx
   Rider에서 Markdown 문서를 검사하기 위한 솔루션 등록입니다.
+linked-solutions.txt
+  이 솔루션을 열면 rider-mcp-bridge 플러그인이 함께 여는 다른 솔루션 목록입니다. 경로는 이 폴더 기준 상대 경로입니다.
 .gitignore
   `.idea/` 등 Rider와 .NET 부산물을 제외합니다.
 ```
