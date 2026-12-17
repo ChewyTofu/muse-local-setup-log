@@ -379,3 +379,9 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 Windows-MCP, rider-mcp-bridge, m
 - 커밋 뒤에는 해시와 원격보다 앞선·뒤진 커밋 수, push 여부를 확인해 보고합니다.
 - ahead/behind 숫자는 확인한 시점의 값입니다.
 - push 명령을 안내할 때는 그 시점에 다시 확인합니다.
+
+## 미결
+
+- 프로젝트 맞춤법 사전 도입은 사용자가 아직 결정하지 않았습니다.
+  Rider Problems의 맞춤법 경고는 `slnx`, `tailnet` 같은 기술 용어 오탐입니다.
+  프로젝트 사전을 커밋하려면 네 로컬 폴더의 `.gitignore`가 무시하는 `.idea/`에 예외를 둬야 하므로, 결정 전에는 `.gitignore`를 바꾸거나 사전을 커밋하지 않습니다.

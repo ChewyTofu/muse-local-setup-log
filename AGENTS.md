@@ -383,3 +383,9 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
 - After committing, check and report the hash, how many commits are ahead of or behind the remote, and whether it was pushed.
 - Ahead/behind counts are values at the time they were checked.
 - Check them again before giving push commands.
+
+## Open decisions
+
+- Adopting a project spellcheck dictionary is still undecided by the user.
+  The Rider Problems spelling warnings are false positives on technical terms such as `slnx` and `tailnet`.
+  Committing a project dictionary needs an exception in the `.gitignore` files that ignore `.idea/` in all four local folders, so until decided, do not change `.gitignore` or commit a dictionary.
