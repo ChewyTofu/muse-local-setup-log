@@ -40,6 +40,8 @@ flowchart LR
   확인된 Rider 문제의 원인과 우회 방법을 기록했습니다.
 - 에이전트용: [작업 규칙](GenDocs/work-rules.ko.md)
   에이전트용 최상위 작업 규칙입니다.
+- 에이전트용: [SOUL.md와 MEMORY.md에 무엇을 넣는가](GenDocs/soul-and-memory.ko.md)
+  매 대화에 실리는 메모리에 남길 한 줄 규칙과, 성격·말투 파일의 역할 구분입니다.
 - 에이전트용: [검증 체크리스트](GenDocs/verification-checklist.ko.md)
   커밋하기 전에 확인할 항목을 기록했습니다.
 - 에이전트용: [에이전트 규칙](AGENTS.ko.md)

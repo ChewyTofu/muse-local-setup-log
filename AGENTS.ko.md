@@ -276,6 +276,8 @@ GenDocs/muse-connectors-log.ko.md / .md
   사용자 지정 커넥터는 이 목록에 넣지 않습니다.
 GenDocs/work-rules.ko.md / .md
   에이전트용 최상위 실행·검증·보고 규칙입니다.
+GenDocs/soul-and-memory.ko.md / .md
+  SOUL.md와 MEMORY.md에 무엇을 넣는지의 판단 기준입니다.
 GenDocs/verification-checklist.ko.md / .md
   커밋 전에 확인할 항목만 둡니다.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md

@@ -279,6 +279,8 @@ GenDocs/muse-connectors-log.ko.md / .md
   Custom connectors are not included in this list.
 GenDocs/work-rules.ko.md / .md
   The top-level execution, verification, and reporting rules for agents.
+GenDocs/soul-and-memory.ko.md / .md
+  The criteria for what belongs in SOUL.md and MEMORY.md.
 GenDocs/verification-checklist.ko.md / .md
   Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
