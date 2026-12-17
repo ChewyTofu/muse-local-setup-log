@@ -20,7 +20,8 @@ muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 가장 먼저 실린다.
 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는 아래 순서를 끝내기 전에는, 아래 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않는다.
 
-1. `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`를 읽는다.
+1. 첫 호출은 VM 홈 폴더 도우미 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`로 Windows-MCP 도구 목록을 조회하는 것이며, 응답이 오면 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`를 읽는다.
+   도우미 파일이나 등록된 연결이 없으면 연결을 임의로 만들지 말고 없는 전제 조건을 보고하고 멈춘다.
 2. `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.ko.md`를 읽는다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽는다.
 4. 아래 체크포인트 위치 표에서 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인한다.

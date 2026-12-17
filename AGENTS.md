@@ -78,10 +78,7 @@ A-3. When the tool listing fails or the local folder cannot be read, read the do
 A-4. When the connection recovers, compare again against the local folder documents.
    When what was copied from GitHub differs from the local folder, prefer the local folder, copy the differing parts again from the local folder, and report the difference.
 
-Reading is staged to limit the amount read.
-During bootstrap, first read only this section and the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on.
-Read the common documentation rules and structure sections before creating or editing documents.
-Read the connection log when the connection fails or Rider work is needed.
+Read the common documentation rules and structure sections before creating or editing documents, and the connection log when the connection fails or Rider work is needed.
 Do not claim to have followed rules in sections not yet read.
 
 Relative links in muse-local-setup-log/AGENTS.md open only inside the muse-local-setup-log local folder.

@@ -20,7 +20,8 @@ The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](so
 `~/MEMORY.md` in the Muse home folder loads first in every conversation.
 For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, make no tool calls other than reading the documents below, checking the connection, and checking whether `checkpoint.md` exists, until this order is finished.
 
-1. Read `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md`.
+1. The first call lists the Windows-MCP tools with the VM home folder helper `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`; when it responds, read `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md`.
+   When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and stop.
 2. Read `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.md`.
 3. Read `AGENTS.md` at the root of the local folder being worked on.
 4. Check whether `checkpoint.md` exists at the path for the local folder being worked on in the checkpoint location table below.
