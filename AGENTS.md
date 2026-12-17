@@ -21,15 +21,35 @@
 
 An agent whose memory was reset starts from this document alone.
 It defines itself and finishes preparing to work in this order.
+This bootstrap prepares work in the four repositories.
+For other projects, follow that project's rules first.
 
-1. Read this `AGENTS.md`.
-2. Copy the [SOUL.md template](GenDocs/soul.md) into `SOUL.md` in the Muse home.
-3. Copy the [MEMORY.md template](GenDocs/memory.md) into `MEMORY.md` in the Muse home.
-4. Read the [work rules](GenDocs/work-rules.md) and the target repository's `AGENTS.md`.
-5. If work is being taken over, compare the work-continuity record with git state.
+Relative links open only inside this repository.
+Without the repository, fetch the same documents from the GitHub addresses below.
+The PC local copy is the original and GitHub can be stale until the user pushes, so prefer local when it exists.
+
+- SOUL template: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.md`
+- MEMORY template: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md`
+- Work rules: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.md`
+
+1. Read this `AGENTS.md` to the end.
+2. Copy only the code block in the [SOUL.md template](GenDocs/soul.md) into `SOUL.md` in the Muse home.
+   Do not copy the whole document.
+3. Copy only the code block in the [MEMORY.md template](GenDocs/memory.md) into `MEMORY.md` in the Muse home.
+   Do not copy the whole document.
+4. If an existing `SOUL.md` or `MEMORY.md` has content, do not overwrite it.
+   Report the difference from the template first, and merge only after the user confirms.
+   Replace it directly only when it is empty or holds nothing but the default template.
+5. Read the two copied files back and check they match the templates.
+   Copies may load only from the next conversation, so do not claim they apply to this one; report that instead.
+6. Read the [work rules](GenDocs/work-rules.md) and the target repository's `AGENTS.md`.
+   For the original document per task, follow the link table in the MEMORY template.
+7. If work is being taken over, compare the work-continuity record with `git status`.
+   Do not overwrite or revert the user's uncommitted changes.
    Layout and format follow the [work-continuity record in the MEMORY.md template](GenDocs/memory.md#work-continuity-record).
-
-If a copied template already exists, do not overwrite it; report the difference from the template first.
+8. Report that preparation is complete.
+   The report states whether copying happened, which documents were actually read, whether the PC and Rider connections were checked, and what work is being taken over.
+   If a connection is down, follow the check order in the [local connection log](GenDocs/local-connection-log.md), and do not start PC work before checking.
 
 ## Purpose and reading order
 

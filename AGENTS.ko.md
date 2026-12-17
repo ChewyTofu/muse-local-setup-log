@@ -21,15 +21,35 @@
 
 기억이 초기화된 에이전트는 이 문서 하나로 시작합니다.
 다음 순서로 자신을 정의하고 작업 준비를 마칩니다.
+이 부트스트랩은 네 저장소 작업 준비용입니다.
+다른 프로젝트 작업은 그 프로젝트의 규칙을 먼저 따릅니다.
 
-1. 이 `AGENTS.ko.md`를 읽습니다.
-2. [SOUL.md 템플릿](GenDocs/soul.ko.md)을 Muse 홈의 `SOUL.md`에 복사합니다.
-3. [MEMORY.md 템플릿](GenDocs/memory.ko.md)을 Muse 홈의 `MEMORY.md`에 복사합니다.
-4. [작업 규칙](GenDocs/work-rules.ko.md)과 작업할 저장소의 `AGENTS.ko.md`를 읽습니다.
-5. 이어받을 작업이 있으면 작업 연속성 기록과 git 상태를 대조합니다.
+상대 링크는 이 저장소 안에서만 열립니다.
+저장소가 없으면 아래 GitHub 주소에서 같은 문서를 가져옵니다.
+다만 PC 로컬이 원본이고 GitHub는 push 전까지 낡을 수 있으므로, 로컬이 있으면 로컬을 우선합니다.
+
+- SOUL 템플릿: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.ko.md`
+- MEMORY 템플릿: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md`
+- 작업 규칙: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md`
+
+1. 이 `AGENTS.ko.md`를 끝까지 읽습니다.
+2. [SOUL.md 템플릿](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈의 `SOUL.md`에 복사합니다.
+   문서 전체를 복사하지 않습니다.
+3. [MEMORY.md 템플릿](GenDocs/memory.ko.md)의 코드 블록 안만 Muse 홈의 `MEMORY.md`에 복사합니다.
+   문서 전체를 복사하지 않습니다.
+4. 기존 `SOUL.md`나 `MEMORY.md`에 내용이 있으면 덮어쓰지 않습니다.
+   템플릿과의 차이를 먼저 보고하고, 사용자 확인 뒤에 합칩니다.
+   비어 있거나 기본 템플릿뿐이면 그대로 교체합니다.
+5. 복사한 두 파일을 다시 읽어 템플릿과 같은지 확인합니다.
+   복사본은 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
+6. [작업 규칙](GenDocs/work-rules.ko.md)과 작업할 저장소의 `AGENTS.ko.md`를 읽습니다.
+   할 일별 원본 문서는 MEMORY 템플릿의 링크 표를 따릅니다.
+7. 이어받을 작업이 있으면 작업 연속성 기록과 `git status`를 대조합니다.
+   사용자의 미커밋 변경은 덮어쓰거나 되돌리지 않습니다.
    구성과 형식은 [MEMORY.md 템플릿의 작업 연속성 기록](GenDocs/memory.ko.md#작업-연속성-기록)을 따릅니다.
-
-복사한 템플릿이 이미 있으면 덮어쓰지 않고, 현재 내용과 템플릿의 차이를 먼저 보고합니다.
+8. 준비 완료를 보고합니다.
+   보고에는 복사 여부, 실제로 읽은 문서, PC와 Rider 연결 확인 여부, 이어받을 작업을 적습니다.
+   연결이 안 되면 [로컬 연결 기록](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 PC 작업을 시작하지 않습니다.
 
 ## 이 문서의 목적과 읽는 순서
 

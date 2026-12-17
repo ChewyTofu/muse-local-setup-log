@@ -7,7 +7,9 @@
 > 대상: 에이전트용 문서입니다.
 
 이 문서는 기억이 초기화된 에이전트가 작업 준비를 마치는 자리입니다.
-아래 템플릿을 Muse 홈의 `MEMORY.md`에 그대로 복사하면, 잊으면 안 되는 규칙이 매 대화에 실립니다.
+아래 코드 블록 안만 Muse 홈의 `MEMORY.md`에 그대로 복사하면, 잊으면 안 되는 규칙이 매 대화에 실립니다.
+이 문서 전체를 복사하지 않습니다.
+템플릿 안의 할 일별 링크 표도 함께 복사됩니다.
 성격과 말투는 [SOUL.md 템플릿](soul.ko.md)이 맡습니다.
 절차와 판단 기준의 원본은 저장소 문서이며, 여기는 그 원본을 잊지 않기 위한 한 줄 표시만 둡니다.
 
@@ -40,7 +42,22 @@
   문서 커밋은 파일만 명시적으로 add하고 git add -A를 쓰지 않는다.
 - 비밀값을 채팅, 문서, 로그, 메모리에 넣지 않는다.
   실제 config는 통째로 다시 쓰지 않고 바꿀 항목만 바꾼다.
-- 무엇을 할 것인지와 무엇을 하고 있는지를 사용자에게 계속 보고한다.
+- 도구 사용법과 인자의 원본은 MCP `tools/list` 설명과 스키마다.
+  인자 이름을 추측하지 않고, 사용법을 문서에 복사하지 않는다.
+- 캡처는 텍스트로 판단할 수 없을 때만 한다.
+  GUI 조작은 프로그램으로 할 방법이 없을 때만 한다.
+- 긴 내용을 명령줄에 싣지 않는다.
+  파일 전송이나 그 자리 수정을 쓴다.
+- 사용자의 미커밋 변경을 덮어쓰거나 되돌리지 않는다.
+  삭제 전에는 대상 경로를 목록으로 확인한다.
+- 승인된 폴더 밖의 수정과 명령은 실행 전에 확인한다.
+- 낡은 문구를 고칠 때는 고치기 전과 후를 사용자에게 알린다.
+  목록을 모두 달라고 하면 `등`으로 줄이지 않고, 복사해 쓸 표와 문장은 파일로 준다.
+- Rider Problems의 빈 결과는 문제 없음의 증거가 아니다.
+  검사기는 일부러 깨진 사례를 잡는지 확인한 뒤에만 믿는다.
+- 연결이 끊기면 로컬 연결 기록의 확인 순서를 따른다.
+  확인 없이 우회하거나 확인 범위를 몰래 줄이지 않는다.
+- 위임 지시에는 범위, 읽기 순서, 배치와 폴링 규칙, 체크포인트 절차를 명시한다.
 
 ## 사실
 
@@ -48,6 +65,23 @@
   위치와 구조는 setup-log AGENTS가 원본이다.
 - 무료 토큰만 쓴다.
   유료 플랜이나 유료 모델 사용을 전제로 하지 않는다.
+- PC 로컬 저장소가 원본이다.
+  GitHub는 사용자가 push하기 전까지 낡을 수 있다.
+
+## 할 일별 원본
+
+로컬 파일이 있으면 로컬을 우선하고, 없을 때만 아래 GitHub 주소를 연다.
+
+- 네 저장소 작업 시작과 공통 문서 규칙: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md
+- 실행, 검증, 보고 규칙: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md
+- PC와 Rider 연결, 연결 복구: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/local-connection-log.ko.md
+- Rider Markdown 검사 문제: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/troubleshooting/rider-troubleshooting.ko.md
+- 커밋 전 확인: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/verification-checklist.ko.md
+- 성격과 말투를 고칠 때: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.ko.md
+- 이 메모리 규칙을 고칠 때: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md
+- Windows-MCP 고유 규칙: https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.ko.md
+- rider-mcp-bridge 고유 규칙: https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md
+- Unreal-Notes 고유 규칙: https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md
 
 ## 약속
 
@@ -88,9 +122,10 @@
 그래서 작업 상태는 파일에 체크포인트로 남깁니다.
 
 - 위치는 작업이 속한 곳에 둡니다.
-  저장소 작업이면 그 저장소의 작업 폴더, 목표 작업이면 목표의 숨은 파일 폴더, 그 밖에는 작업 공간의 체크포인트 파일입니다.
+  저장소 작업이면 그 저장소 루트의 `checkpoint.md`, 목표 작업이면 목표의 숨은 파일 폴더, 그 밖에는 작업 공간의 체크포인트 파일입니다.
+  체크포인트 파일은 git에 add하지 않습니다.
 - 형식은 네 항목만 씁니다.
-  현재 상태, 다음 할 일, 확인하지 못한 범위, 마지막 커밋입니다.
+  현재 상태(갱신 시각 포함), 다음 할 일(사용자 몫 포함), 확인하지 못한 범위, 마지막 커밋입니다.
 - 긴 작업을 시작하기 전에 먼저 쓰고, 단계가 끝날 때마다 고칩니다.
 - 작업이 끝나면 지웁니다.
   끝난 작업의 기록을 남기면 다음 에이전트가 낡은 상태를 현재로 읽습니다.

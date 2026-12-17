@@ -7,7 +7,9 @@
 > Audience: this document is for agents.
 
 This document is where an agent whose memory was reset finishes preparing to work.
-Copy the template below into `MEMORY.md` in the Muse home as-is, and the must-not-forget rules load into every conversation.
+Copy only the code block below into `MEMORY.md` in the Muse home as-is, and the must-not-forget rules load into every conversation.
+Do not copy this whole document.
+The per-task link table inside the template is copied with it.
 Personality and tone belong to the [SOUL.md template](soul.md).
 Procedure and judgment originals live in repository documents; this place keeps only one-line markers so those originals are not forgotten.
 
@@ -40,7 +42,22 @@ Procedure and judgment originals live in repository documents; this place keeps 
   Document commits add files explicitly and never use git add -A.
 - Never put secret values in chat, documents, logs, or memory.
   Never rewrite a live config wholesale; change only the items to change.
-- Keep reporting to the user what you will do and what you are doing.
+- Tool usage and arguments have their original in the MCP `tools/list` descriptions and schemas.
+  Do not guess argument names, and do not copy usage into documents.
+- Capture the screen only when text cannot decide.
+  Use GUI control only when there is no programmatic route.
+- Never load long content onto a command line.
+  Use file transfer or in-place editing.
+- Do not overwrite or revert the user's uncommitted changes.
+  List the target path before deleting.
+- Confirm before editing or running commands outside approved folders.
+- When fixing stale wording, tell the user the before and after.
+  When asked for a full list, do not shorten it with "etc.", and give copyable tables and text as files.
+- An empty Rider Problems result is not proof of no problems.
+  Trust a checker only after it catches a deliberately broken case.
+- When a connection is down, follow the check order in the local connection log.
+  Do not bypass it or quietly shrink the checked scope.
+- Delegation instructions state the scope, reading order, batch and polling rules, and checkpoint procedure.
 
 ## Facts
 
@@ -48,6 +65,23 @@ Procedure and judgment originals live in repository documents; this place keeps 
   Locations and structure have their original in the setup-log AGENTS.
 - Use only the free token allowance.
   Do not assume paid plans or paid model usage.
+- The PC local repositories are the original.
+  GitHub can be stale until the user pushes.
+
+## Originals by task
+
+Prefer the local file when it exists; open the GitHub address only when it does not.
+
+- Starting work in the four repositories and common documentation rules: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md
+- Execution, verification, and reporting rules: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.md
+- PC and Rider connection and recovery: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/local-connection-log.md
+- Rider Markdown inspection problems: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/troubleshooting/rider-troubleshooting.md
+- Before committing: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/verification-checklist.md
+- Changing personality and tone: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.md
+- Changing these memory rules: https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md
+- Windows-MCP specific rules: https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.md
+- rider-mcp-bridge specific rules: https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.md
+- Unreal-Notes specific rules: https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.md
 
 ## Commitments
 
@@ -88,9 +122,10 @@ When a turn ends or context is compacted, a plan that was never written to a fil
 So work state stays in a checkpoint file.
 
 - Put it where the work belongs.
-  Repository work goes in that repository's work folder, goal work in the goal's hidden-files folder, anything else in a workspace checkpoint file.
+  Repository work goes in `checkpoint.md` at that repository's root, goal work in the goal's hidden-files folder, anything else in a workspace checkpoint file.
+  Never git-add the checkpoint file.
 - Use four items only.
-  Current state, next step, unverified scope, and last commit.
+  Current state (with update time), next step (including the user's part), unverified scope, and last commit.
 - Write it before starting long work, and update it as each stage finishes.
 - Delete it when the work is done.
   A finished work record makes the next agent read stale state as current.
