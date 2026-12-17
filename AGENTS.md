@@ -36,6 +36,16 @@ Finishing the order below settles personality and tone, the reading-enforcement 
 This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 For projects outside the four local folders, follow the rules document at the root of the project being worked on first.
 
+Terms first used in this document mean the following.
+MCP is the protocol by which an agent calls tools in an external program.
+`tools/list` is the call that lists the tools that server provides.
+`initialize` is the first call sent when starting an MCP connection.
+A checkpoint (`checkpoint.md`) is a file recording the current state and next steps of work in progress.
+An ACL is the Windows access list stating which accounts may read and write each folder.
+Ahead means how many local commits are in front of the remote repository.
+The restricted account name is lowercase `muse`, and that account's user folder path is `C:\Users\Muse` starting with a capital M.
+They are the same account; Windows paths are case-insensitive, but copy paths exactly as written in the documents.
+
 The connection itself is a prerequisite outside the documents.
 Without a registered Windows-MCP connection, an agent cannot create the connection from documents alone.
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
@@ -45,19 +55,27 @@ The minimum reading path is this bootstrap section, the forced work-start rules,
 Read the remaining sections when doing the work they cover.
 Do not read everything at once.
 
-The first-access order is fixed as follows.
-1. First list the tools (`tools/list`) through the Windows-MCP connection.
-   The first-call example is that single tool listing; when it responds, check with one read-only call whether `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md` can be read.
-   Follow the listed tool descriptions and schemas for arguments and do not guess them.
-2. When the local folder can be read, use the local folder as the original.
+The first-access order is stage A, and the preparation order after it is stage B.
+
+A-1. First list the tools (`tools/list`) through the Windows-MCP connection.
+   The agent-side connection is named `custom.windows-mcp`, called through the helper `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py` in the VM home folder.
+   The first call is the single command `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`.
+   When it responds, check with one read-only call whether `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.md` can be read.
+   Individual tool calls write the arguments into a JSON file and send them with `call-tool --name <tool name> --arguments-file <JSON file path>`; follow the listed tool descriptions and schemas for arguments and do not guess them.
+   The auth key value is not written in documents; the registered connection attaches the key.
+   When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and proceed only as far as copying from the GitHub fallback.
+A-2. When the local folder can be read, use the local folder as the original.
    Do not open the GitHub fallback.
-3. When the tool listing fails or the local folder cannot be read, read the documents with the same names from the GitHub addresses below and proceed only as far as copying personality, tone, and the reading gate.
+A-3. When the tool listing fails or the local folder cannot be read, read the documents with the same names from the GitHub addresses below and proceed only as far as copying personality, tone, and the reading gate.
    In that case `checkpoint.md` checking and `git status` comparison are impossible, so do not claim there is no work to take over; report the connection failure and the GitHub documents read, and do not start work on the user's Windows PC.
    The GitHub fallback can be stale by as many local commits as the user has not pushed, and GitHub alone does not show how many commits behind it is.
    Treat what was copied from GitHub as provisional and do not state it as the current rules.
    Report the date read and, when visible, the GitHub commit checked.
    Only the user pushing makes the fallback current; the agent does not push in the user's place.
-4. When the connection recovers, compare again against the local folder documents.
+   Before copying, check that the repository owner `ChewyTofu`, repository name, default branch `main`, and file path in the address match the list below.
+   Also check that the document title, AI statement, and audience label match the expected document, and when any of them differs, do not copy; report it instead.
+   This check only prevents copying the wrong document; it is not evidence that the GitHub content is current.
+A-4. When the connection recovers, compare again against the local folder documents.
    When what was copied from GitHub differs from the local folder, prefer the local folder, copy the differing parts again from the local folder, and report the difference.
 
 Reading is staged to limit the amount read.
@@ -81,9 +99,9 @@ The muse-local-setup-log local folder on the user's Windows PC is the original a
 
 Without the local folders, checking whether `checkpoint.md` exists and comparing it with `git status` is impossible, so do not claim there is no work to take over; report that fact and do not start work on the user's Windows PC.
 
-1. First read the Mandatory rule before starting work section and this bootstrap section of muse-local-setup-log/AGENTS.md.
+B-1. First read the Mandatory rule before starting work section and this bootstrap section of muse-local-setup-log/AGENTS.md.
    Read the remaining sections when doing the work they cover, following the minimum reading path, and do not read everything at once.
-2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder and judge them by the merge criteria below.
+B-2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder and judge them by the merge criteria below.
    If a file is missing, empty, or holds only a title and default template sentences, treat it as having no user content and replace it directly.
    If it holds content that is not in the template, such as a name, tone, rule, or commitment the user set, do not delete that content.
    If it means the same as the template, merge it into one template sentence; if the meaning differs or conflicts, do not choose on your own, but report the difference and get the user's confirmation.
@@ -94,30 +112,43 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
    Do not overwrite an existing file before that confirmation.
    A missing Work-start gate section in `~/MEMORY.md` in the Muse home folder is an omission, not a conflict.
    Insert the gate section at the top without deleting existing content.
-3. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
+B-3. Copy only the code block under the `## Code block to copy into ~/SOUL.md in the Muse home folder` heading in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
+   That code block starts with `# SOUL.md`.
+   When such a heading or code block is missing or there are several, do not copy; report it instead.
    Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
-4. Copy only the code block in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
+B-4. Copy only the code block under the `## Code block to copy into ~/MEMORY.md in the Muse home folder` heading in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
+   That code block starts with `# MEMORY.md`.
+   When such a heading or code block is missing or there are several, do not copy; report it instead.
    Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
    The Work-start gate section of the copied `~/MEMORY.md` in the Muse home folder enforces the reading order from the next conversation on.
-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check they match the code blocks.
+B-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check they match the code blocks.
    `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
-6. If the local folder being worked on is decided, read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of that local folder.
+B-6. If the local folder being worked on is decided, read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of that local folder.
    If the local folder being worked on is not decided yet, do not choose one on your own.
    Read only as far as muse-local-setup-log/GenDocs/work-rules.md, check whether `checkpoint.md` exists in all four local folders, report that, and ask the user which folder to work in.
    Do not create or edit files in a specific folder before the folder is decided.
    For the original document per task, follow the Purpose and reading order section of muse-local-setup-log/AGENTS.md.
-7. Check whether `checkpoint.md` exists in the local folder being worked on.
-   The location table and format follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
+B-7. Check whether `checkpoint.md` exists in the local folder being worked on.
+   The checkpoint absolute paths for the four local folders are as follows; use this list as written instead of assembling paths.
+   Windows-MCP is `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md`.
+   rider-mcp-bridge is `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md`.
+   muse-local-setup-log is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md`.
+   Unreal-Notes is `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md`.
+   The format and update and deletion timing follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
    If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on.
    If `checkpoint.md` does not exist, report that there is no record to take over.
    Do not overwrite or revert the user's uncommitted changes.
-8. Report that preparation is complete.
+B-8. Report that preparation is complete.
    The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the absolute paths of documents actually read, the absolute path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP and Rider connections to the user's Windows PC were checked, and what work is being taken over.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
    Checking the Rider connection means finding the state file (`C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge-<instance>.txt`, folder as verified on 2026-12-17), reading `account=`, `pid=`, and `port=`, then sending MCP `initialize` and a tool listing to that relay port.
+   The address format is `http://<tailnet host name>:<port= value>/stream`.
+   Confirm the tailnet host name from the Tailscale state and use the state file's `port=` value as the relay port; hardcode neither.
+   In the 2026-12-16 check the tailnet host name was `pc`.
+   Send `initialize` to that address first, and when it succeeds, list the tools at the same address.
    The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).
    If there is no state file, report that Rider is not running or the plugin is not loaded, and do not guess the relay port.
-9. User information lives in `~/USER.md` in the Muse home folder.
+B-9. User information lives in `~/USER.md` in the Muse home folder.
    If `~/USER.md` is empty, do not guess a name, a form of address, or a time zone to fill it in.
    Write only verified facts.
    This user speaks Korean and the time zone is Asia/Seoul; add other information only when the user says it.
@@ -133,7 +164,9 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
 - Separate dated records from current rules.
 - A dated record describes the state when it was checked and must not be stated as the current state.
 
-An agent starting new work reads in this order.
+The list below is the order for finding documents by topic after bootstrap preparation is complete; it is not a list that must all be read on top of the minimum reading path before preparation counts as done.
+Judge preparation by the minimum reading path and stage B above.
+Read the common documentation rules section additionally only when creating or editing documents.
 
 1. Read muse-local-setup-log/AGENTS.md for the common documentation rules and the overall structure of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 2. Read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) for the top-level work rules that apply to Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
