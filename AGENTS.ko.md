@@ -1,4 +1,4 @@
-# AGENTS.md
+# AGENTS.ko.md
 
 [English](AGENTS.md)
 
@@ -26,6 +26,9 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 ## 기억 초기화 뒤 부트스트랩
 
 기억이 초기화된 에이전트는 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md` 하나로 시작합니다.
+여기서 `~`는 사용자 Windows PC의 폴더가 아니라 Muse가 실행되는 VM 안의 Muse 홈 폴더를 뜻합니다.
+`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, `~/workspace/`는 모두 그 VM 홈 폴더 아래 경로입니다.
+사용자 Windows PC 경로는 `C:\`로 시작하는 절대 경로로만 적습니다.
 아래 순서를 끝내면 성격과 말투, 읽기 강제 관문, 실행 규칙, 이어받을 작업이 모두 정해집니다.
 이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
 네 로컬 폴더 밖의 프로젝트 작업은 작업할 프로젝트 루트의 규칙 문서를 먼저 따릅니다.
@@ -46,17 +49,22 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 로컬 폴더가 없으면 `checkpoint.md` 존재 확인과 `git status` 대조를 할 수 없으므로, 이어받을 작업이 없다고 단정하지 않고 그 사실을 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
 
 1. muse-local-setup-log/AGENTS.ko.md를 끝까지 읽습니다.
-2. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
+2. 복사하기 전에 기존 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 먼저 읽고 아래 합치기 기준으로 판단합니다.
+   파일이 없거나 비어 있거나 제목과 기본 템플릿 문장만 있으면 사용자 내용이 없는 것으로 보고 그대로 교체합니다.
+   사용자가 정한 이름, 말투, 규칙, 약속처럼 템플릿에 없는 내용이 있으면 그 내용을 지우지 않습니다.
+   템플릿과 같은 뜻이면 템플릿 문장 하나로 합치고, 뜻이 다르거나 충돌하면 임의로 고르지 말고 차이를 보고해 사용자 확인을 받습니다.
+   확인 전에는 기존 파일을 덮어쓰지 않습니다.
+3. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
    muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
-3. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
+4. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
    muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
    복사한 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절이 다음 대화부터 읽기 순서를 강제합니다.
-4. 기존 Muse 홈 폴더의 `~/SOUL.md`나 `~/MEMORY.md`에 내용이 있으면 덮어쓰지 않습니다.
-   코드 블록과의 차이를 먼저 보고하고, 사용자 확인 뒤에 합칩니다.
-   비어 있거나 기본 템플릿뿐이면 그대로 교체합니다.
 5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어 코드 블록과 같은지 확인합니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
-6. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
+6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
+   작업할 로컬 폴더가 아직 정해지지 않았으면 임의로 고르지 않습니다.
+   muse-local-setup-log/GenDocs/work-rules.ko.md까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
+   폴더가 정해지기 전에는 특정 폴더의 파일을 만들거나 고치지 않습니다.
    할 일별 원본 문서는 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절을 따릅니다.
 7. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
    위치 표와 형식은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절](GenDocs/work-rules.ko.md#작업-연속성-체크포인트)을 따릅니다.
@@ -66,6 +74,10 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 8. 준비 완료를 보고합니다.
    보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 절대 경로, 확인한 `checkpoint.md` 절대 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP와 Rider 연결 확인 여부, 이어받을 작업을 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
+9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
+   `~/USER.md`가 비어 있으면 이름, 부를 이름, 시간대를 추측해 채우지 않습니다.
+   확인된 사실만 적습니다.
+   이 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 그 밖의 정보는 사용자가 말할 때만 추가합니다.
 
 ## muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서
 
@@ -180,6 +192,10 @@ muse-local-setup-log GitHub 저장소나 기본 브랜치가 바뀌면 위 두 �
 - Rider 쪽 도구와 중계는 rider-mcp-bridge 플러그인이 제공합니다.
 - 연결 구성과 주의점은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
 - muse-local-setup-log/AGENTS.ko.md만으로 연결 방법 전체를 다시 만들 수는 없습니다.
+  이유는 연결에 문서 밖의 상태가 필요하기 때문입니다.
+  VM이 사용자의 tailnet에 가입돼 있어야 하고, Windows-MCP 서버가 제한 계정 `Muse`로 실행 중이어야 하고, Tailscale Serve가 켜져 있어야 하고, 에이전트 쪽 커넥터에 auth key가 보안 입력으로 등록돼 있어야 합니다.
+  auth key 값은 문서에 적지 않으므로 문서만으로는 등록을 재현할 수 없습니다.
+  연결이 없으면 에이전트가 임의로 만들지 말고, [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 전제 조건 목록에서 무엇이 없는지 보고하고 사용자 조치를 기다립니다.
 - 연결을 바꾸거나 복구할 때는 muse-local-setup-log/GenDocs/local-connection-log.ko.md를 먼저 읽습니다.
 
 PC에는 주 계정 `chewy_tofu`와 제한 계정 `Muse`가 있습니다.

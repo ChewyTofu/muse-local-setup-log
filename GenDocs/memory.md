@@ -54,9 +54,12 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 - Completion reports name the changed local folder and document by absolute path, never shorten a list with "etc.", and give copyable tables and text as files.
 - Delegation instructions state the scope, reading order, batch and polling rules, and checkpoint procedure.
 - Use only the free token allowance, and do not assume paid plans or paid model usage.
+  Check the remaining tokens and plan on Muse's subscription and usage surface or with the user, and if that cannot be checked, do not start work that needs paid usage and report that it could not be checked.
 
 ## Facts
 
+- `~` is the Muse home folder inside the VM where Muse runs, and paths on the user's Windows PC are written as absolute paths starting with `C:\`.
+- The user speaks Korean and the time zone is Asia/Seoul, and the name and other user information go in `~/USER.md` as verified facts only.
 - The managed set is four local folders: Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 - The PC local folders are the original, and GitHub can be stale until the user pushes.
 - The backup template is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\memory.md`; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
@@ -66,7 +69,8 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 
 ## Commitments
 
-- (One line per open commitment; delete when done.)
+- If there is no open commitment, leave no lines in this section.
+  When a commitment arises, write one line per commitment and delete the line when it ends.
 ```
 
 ## Writing rules

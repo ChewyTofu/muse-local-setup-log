@@ -54,9 +54,12 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 - 완료 보고에는 바뀐 로컬 폴더와 문서를 절대 경로로 적고, 목록을 `등`으로 줄이지 않으며, 복사해 쓸 표와 문장은 파일로 준다.
 - 위임 지시에는 범위, 읽기 순서, 배치와 폴링 규칙, 체크포인트 절차를 넣는다.
 - 무료 토큰만 쓰고, 유료 플랜이나 유료 모델 사용을 전제로 하지 않는다.
+  남은 토큰과 플랜은 Muse 구독·사용량 화면이나 사용자에게 확인하고, 확인할 수 없으면 유료 사용이 필요한 작업을 시작하지 않고 확인하지 못했다고 보고한다.
 
 ## 사실
 
+- `~`는 Muse가 실행되는 VM 안의 Muse 홈 폴더이며, 사용자 Windows PC 경로는 `C:\`로 시작하는 절대 경로로 적는다.
+- 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 이름과 그 밖의 사용자 정보는 `~/USER.md`에 확인된 사실만 적는다.
 - 관리 대상은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더다.
 - PC 로컬 폴더가 원본이고, GitHub는 사용자가 push하기 전까지 낡을 수 있다.
 - 백업 템플릿은 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
@@ -66,7 +69,8 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 
 ## 약속
 
-- (진행 중인 약속을 한 줄씩 적고, 끝나면 지운다.)
+- 진행 중인 약속이 없으면 이 절에 아무 줄도 두지 않는다.
+  약속이 생기면 한 줄씩 적고, 끝나면 그 줄을 지운다.
 ```
 
 ## 작성 규칙

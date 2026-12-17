@@ -22,6 +22,24 @@ Muse는 자체 VM에서 실행됩니다.
 3. **Rider MCP** — JetBrains Rider 내장 MCP Server를 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)로 확장했습니다.
    빌드 진단과 외부 중계를 제공합니다.
 
+## 연결 전제 조건
+
+연결은 문서만으로 재현할 수 없습니다.
+아래 상태가 모두 있어야 하며, 하나라도 없으면 에이전트가 임의로 만들지 않고 무엇이 없는지 보고한 뒤 사용자 조치를 기다립니다.
+
+1. Muse VM이 사용자의 tailnet에 가입돼 있습니다.
+   가입은 Muse 내장 Tailscale 커넥터로 하며, 에이전트가 문서만으로 가입을 대신할 수 없습니다.
+2. Windows-MCP 서버가 제한 계정 `Muse`로 실행 중입니다.
+   서버 시작과 재시작은 사용자 몫입니다.
+3. Tailscale Serve가 Windows-MCP 포트를 HTTPS로 중계하고 있습니다.
+   Serve 설정은 주 계정 터미널에서 합니다.
+4. 에이전트 쪽 커넥터에 Serve 주소와 auth key가 보안 입력으로 등록돼 있습니다.
+   auth key 값은 문서에 적지 않으므로, 키가 없거나 어긋나면 보안 입력으로 다시 등록해야 합니다.
+5. Rider 작업이 필요하면 Rider가 제한 계정 `Muse`로 실행 중이고 rider-mcp-bridge 플러그인이 설치돼 있습니다.
+   플러그인 설치는 사용자 몫입니다.
+
+위 전제가 갖춰진 뒤의 확인과 복구 순서는 아래 절을 따릅니다.
+
 ## 제한 권한으로 실행하는 Windows MCP
 
 Windows MCP는 임의의 명령을 실행할 수 있으므로 주 사용자 계정으로 실행하지 않습니다.
@@ -139,6 +157,24 @@ runas /user:Muse "rider64.exe"
 
 `rider64.exe`의 실제 경로는 Rider 설치 위치에 따라 다르므로 실행 전에 확인합니다.
 Rider 프로필은 계정별로 분리되므로 플러그인 설치와 관련 설정은 해당 계정에서 다시 해야 합니다.
+
+Rider 연결 절차는 다음 순서입니다.
+
+1. 상태 파일을 찾습니다.
+   파일 이름은 `rider-mcp-bridge-<instance>.txt`이며, `<instance>` 부분은 계정과 프로필을 구분하는 실제 값으로 바뀝니다.
+   예를 들어 제한 계정 인스턴스 파일은 `rider-mcp-bridge-Muse-<8자리 해시>.txt` 형태입니다.
+2. 상태 파일에서 `account=`, `pid=`, `port=`, `project=` 줄을 읽습니다.
+   작업할 계정과 프로젝트가 맞는 인스턴스를 고릅니다.
+   `port=stopped`이면 중계가 꺼진 상태이므로 연결을 시도하지 않고 보고합니다.
+3. `pid=` 줄의 프로세스가 실제로 살아 있는지 확인합니다.
+   죽은 프로세스의 상태 파일은 낡은 파일로 보고 연결에 쓰지 않습니다.
+4. tailnet 호스트 이름과 `port=` 값으로 `http://<tailnet 호스트 이름>:<중계 포트>/stream`에 MCP `initialize`를 보냅니다.
+   `<tailnet 호스트 이름>`과 `<중계 포트>`는 실제 값으로 바꿉니다.
+   호스트 이름은 Tailscale 상태로, 중계 포트는 상태 파일로 확인하고 하드코딩하지 않습니다.
+5. `initialize`가 성공하면 같은 주소로 도구 목록을 조회해 실제로 응답하는지 확인합니다.
+   세션이 만료되거나 실패하면 기존 세션을 재사용하지 말고 4번부터 다시 연결합니다.
+6. 연결이 안 되면 상태 파일이 있는지, 중계가 켜져 있는지, Rider가 어느 계정으로 실행 중인지 순서대로 확인해 보고합니다.
+   플러그인 설치와 Rider 재시작은 사용자 몫이므로 에이전트가 임의로 하지 않습니다.
 
 두 Rider 인스턴스는 인스턴스별 상태 파일 `rider-mcp-bridge-<instance>.txt`로 구분합니다.
 상태 파일은 MCP Bridge tool window에서 지정한 Signal folder에 생깁니다.

@@ -26,6 +26,9 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
 ## Bootstrap after a memory reset
 
 An agent whose memory was reset starts from `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) alone.
+Here `~` means the Muse home folder inside the VM where Muse runs, not a folder on the user's Windows PC.
+`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, and `~/workspace/` are all paths under that VM home folder.
+Paths on the user's Windows PC are written only as absolute paths starting with `C:\`.
 Finishing the order below settles personality and tone, the reading-enforcement gate, the execution rules, and the work to take over.
 This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 For projects outside the four local folders, follow the rules document at the root of the project being worked on first.
@@ -46,17 +49,22 @@ The muse-local-setup-log local folder on the user's Windows PC is the original a
 Without the local folders, checking whether `checkpoint.md` exists and comparing it with `git status` is impossible, so do not claim there is no work to take over; report that fact and do not start work on the user's Windows PC.
 
 1. Read muse-local-setup-log/AGENTS.md to the end.
-2. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
+2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder and judge them by the merge criteria below.
+   If a file is missing, empty, or holds only a title and default template sentences, treat it as having no user content and replace it directly.
+   If it holds content that is not in the template, such as a name, tone, rule, or commitment the user set, do not delete that content.
+   If it means the same as the template, merge it into one template sentence; if the meaning differs or conflicts, do not choose on your own, but report the difference and get the user's confirmation.
+   Do not overwrite an existing file before that confirmation.
+3. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
    Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
-3. Copy only the code block in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
+4. Copy only the code block in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
    Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
    The Work-start gate section of the copied `~/MEMORY.md` in the Muse home folder enforces the reading order from the next conversation on.
-4. If an existing `~/SOUL.md` or `~/MEMORY.md` in the Muse home folder has content, do not overwrite it.
-   Report the difference from the code block first, and merge only after the user confirms.
-   Replace the file directly only when the file is empty or holds nothing but the default template.
 5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check they match the code blocks.
    `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
-6. Read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of the local folder being worked on.
+6. If the local folder being worked on is decided, read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of that local folder.
+   If the local folder being worked on is not decided yet, do not choose one on your own.
+   Read only as far as muse-local-setup-log/GenDocs/work-rules.md, check whether `checkpoint.md` exists in all four local folders, report that, and ask the user which folder to work in.
+   Do not create or edit files in a specific folder before the folder is decided.
    For the original document per task, follow the Purpose and reading order section of muse-local-setup-log/AGENTS.md.
 7. Check whether `checkpoint.md` exists in the local folder being worked on.
    The location table and format follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
@@ -66,6 +74,10 @@ Without the local folders, checking whether `checkpoint.md` exists and comparing
 8. Report that preparation is complete.
    The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the absolute paths of documents actually read, the absolute path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP and Rider connections to the user's Windows PC were checked, and what work is being taken over.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
+9. User information lives in `~/USER.md` in the Muse home folder.
+   If `~/USER.md` is empty, do not guess a name, a form of address, or a time zone to fill it in.
+   Write only verified facts.
+   This user speaks Korean and the time zone is Asia/Seoul; add other information only when the user says it.
 
 ## Purpose and reading order of muse-local-setup-log/AGENTS.md
 
@@ -180,6 +192,10 @@ If the muse-local-setup-log GitHub repository or its default branch changes, fir
 - The rider-mcp-bridge plugin provides the Rider tools and relay.
 - The connection setup and cautions live in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 - muse-local-setup-log/AGENTS.md alone is not enough to rebuild the whole connection.
+  The reason is that the connection needs state outside the documents.
+  The VM must be joined to the user's tailnet, the Windows-MCP server must be running as the restricted account `Muse`, Tailscale Serve must be on, and an auth key must be registered in the agent-side connector through secure entry.
+  The auth key value is not written in the documents, so the registration cannot be reproduced from the documents alone.
+  If there is no connection, do not create one on your own; report which item in the prerequisite list in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md) is missing and wait for the user to act.
 - Read muse-local-setup-log/GenDocs/local-connection-log.md first when changing or recovering the connection.
 
 The PC has a main account, `chewy_tofu`, and a restricted account, `Muse`.

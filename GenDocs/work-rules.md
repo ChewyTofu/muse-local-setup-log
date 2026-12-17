@@ -39,6 +39,8 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 | Other work | `~/workspace/checkpoint.md` in the Muse workspace |
 
 - Never add `checkpoint.md` to git and never commit `checkpoint.md`.
+  Put `checkpoint.md` in the `.gitignore` of the four local folders so it is not added by mistake.
+  Replace the angle-bracket parts in the format below, such as `<task name>` and `<YYYY-MM-DD HH:MM KST>`, with the actual values, and do not leave the angle brackets in place.
 - Never create a checkpoint under a different name.
   A different name means the next agent cannot find the checkpoint.
 

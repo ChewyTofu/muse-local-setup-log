@@ -39,6 +39,8 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 | 그 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` |
 
 - `checkpoint.md`는 git에 add하지 않고 커밋하지 않습니다.
+  네 로컬 폴더의 `.gitignore`에 `checkpoint.md`를 넣어 실수로 add되지 않게 합니다.
+  아래 형식의 `<작업 이름>`, `<YYYY-MM-DD HH:MM KST>` 같은 꺾쇠 부분은 실제 값으로 바꿔 적고, 꺾쇠 문자를 그대로 남기지 않습니다.
 - 체크포인트를 다른 이름으로 만들지 않습니다.
   다른 이름이면 다음 에이전트가 찾지 못합니다.
 

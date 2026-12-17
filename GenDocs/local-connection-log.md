@@ -21,6 +21,24 @@ Muse runs on its own VM. To let it work on a local PC, three connections were se
 3. **Rider MCP** — JetBrains Rider's built-in MCP Server is extended by [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge).
    It provides build diagnostics and external relay.
 
+## Connection prerequisites
+
+The connection cannot be reproduced from the documents alone.
+All of the state below must exist; if any item is missing, the agent does not create it on its own, but reports what is missing and waits for the user to act.
+
+1. The Muse VM is joined to the user's tailnet.
+   Joining uses Muse's built-in Tailscale connector, and the agent cannot join on its own from the documents alone.
+2. The Windows-MCP server is running as the restricted account `Muse`.
+   Starting and restarting the server is the user's job.
+3. Tailscale Serve relays the Windows-MCP port over HTTPS.
+   Serve settings are changed from a main-account terminal.
+4. The Serve address and auth key are registered in the agent-side connector through secure entry.
+   The auth key value is not written in the documents, so a missing or mismatched key must be registered again through secure entry.
+5. If Rider work is needed, Rider is running as the restricted account `Muse` and the rider-mcp-bridge plugin is installed.
+   Installing the plugin is the user's job.
+
+Once those prerequisites exist, follow the sections below for checks and recovery.
+
 ## Windows MCP with limited permissions
 
 Windows MCP can run arbitrary commands, so it does not run as the main user account.
@@ -139,6 +157,24 @@ runas /user:Muse "rider64.exe"
 
 The actual path of `rider64.exe` depends on where Rider is installed, so verify it before running.
 Rider profiles are per-account, so plugin installation and related settings must be repeated under that account.
+
+The Rider connection procedure is as follows.
+
+1. Find the state file.
+   The file name is `rider-mcp-bridge-<instance>.txt`, where the `<instance>` part is replaced by the actual value that distinguishes the account and profile.
+   For example, a restricted-account instance file looks like `rider-mcp-bridge-Muse-<8-character hash>.txt`.
+2. Read the `account=`, `pid=`, `port=`, and `project=` lines in the state file.
+   Choose the instance whose account and project match the work.
+   If `port=stopped`, the relay is off, so do not attempt to connect and report that instead.
+3. Verify that the process in the `pid=` line is actually alive.
+   Treat a state file whose process is dead as stale and do not use it to connect.
+4. Send MCP `initialize` to `http://<tailnet host name>:<relay port>/stream` using the tailnet host name and the `port=` value.
+   Replace `<tailnet host name>` and `<relay port>` with the actual values.
+   Verify the host name from Tailscale status and the relay port from the state file; do not hardcode either.
+5. If `initialize` succeeds, list the tools at the same address to verify it actually responds.
+   If the session expires or fails, do not reuse the old session; connect again from step 4.
+6. If the connection fails, check in order whether the state file exists, whether the relay is on, and which account Rider runs as, and report that.
+   Installing the plugin and restarting Rider are the user's job, so the agent does not do them on its own.
 
 Two Rider instances are distinguished by the per-instance state file `rider-mcp-bridge-<instance>.txt`.
 The state file is created in the Signal folder set in the MCP Bridge tool window.
