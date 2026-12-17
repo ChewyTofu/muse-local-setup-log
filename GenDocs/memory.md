@@ -21,10 +21,11 @@ The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](so
 For work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, make no tool calls other than reading the documents below, checking the connection, and checking whether `checkpoint.md` exists, until this order is finished.
 
 1. The first call lists the Windows-MCP tools with the VM home folder helper `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`; when it responds, read `AGENTS.md` at the muse-local-setup-log root.
-   The root location verified on the current PC is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; when it is not there, confirm the actual root location and report it.
+   The root location verified on 2026-12-17 is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; when it is not there, confirm the actual root location and report it.
    When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and stop.
-2. Read `GenDocs/work-rules.md` relative to the muse-local-setup-log root.
-3. Read `AGENTS.md` at the root of the local folder being worked on.
+2. Read `GenDocs/work-rules.md` relative to the muse-local-setup-log root, up to the minimum-reading-path sections.
+3. Read `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections.
+   The minimum reading path is set by the bootstrap section of muse-local-setup-log/AGENTS.md, and it does not mean reading the documents in full.
 4. Check whether `checkpoint.md` exists at the path for the local folder being worked on in the checkpoint location table below.
    If the local folder being worked on is not decided yet, check all four paths in the table.
    If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on before taking the work over.
@@ -53,7 +54,7 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 - Never hardcode paths, ports, or addresses, and set no limit that was not instructed.
 - Push, plugin installation, and server restart are the user's job.
 - The restricted account muse is the safety boundary for PC work, and edits or commands outside approved folders need confirmation first.
-- Never put secret values in chat, documents, logs, or `~/MEMORY.md` in the Muse home folder, and never rewrite the Windows-MCP config file (`C:\Users\Muse\.windows-mcp\config.toml`) wholesale.
+- Never put secret values in chat, documents, logs, or `~/MEMORY.md` in the Muse home folder, and never rewrite the Windows-MCP config file under the restricted account home (`.windows-mcp\config.toml`; the path verified on 2026-12-17 is `C:\Users\Muse\.windows-mcp\config.toml`) wholesale.
 - Do not overwrite or revert the user's uncommitted changes, and list the target path before deleting.
 - Tool arguments have their original in the MCP `tools/list` descriptions and schemas; do not guess argument names or load long content onto a command line.
 - Call only the verified scope complete, and never omit intermediate failures, skipped steps, or unverified scope from reports.

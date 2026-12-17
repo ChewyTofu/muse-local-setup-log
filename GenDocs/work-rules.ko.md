@@ -12,7 +12,8 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 
 ## 작업 시작 순서
 
-1. Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절대로 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
+1. Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절대로 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 최소 읽기 경로의 절까지 읽습니다.
+   최소 읽기 경로는 muse-local-setup-log/AGENTS.ko.md 부트스트랩 절이 정하며, 세 문서 전체를 읽으라는 뜻이 아닙니다.
    Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 없으면 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙대로 관문 절을 먼저 넣고 보고합니다.
 2. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
    있으면 muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절대로 읽고 대조합니다.
@@ -36,12 +37,12 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 | rider-mcp-bridge 로컬 폴더 작업 | rider-mcp-bridge 루트의 `checkpoint.md` |
 | muse-local-setup-log 로컬 폴더 작업 | muse-local-setup-log 루트의 `checkpoint.md` |
 | Unreal-Notes 로컬 폴더 작업 | Unreal-Notes 루트의 `checkpoint.md` |
+| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (목표 폴더 이름을 모르면 `~/workspace/goals/*/hidden_files/checkpoint.md` 패턴으로 모두 찾아 확인합니다) |
+| 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 현재 PC에서 확인한 각 루트의 절대 경로는 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 날짜 있는 확인 값을 씁니다.
 이 표는 muse-local-setup-log/AGENTS.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md 관문에도 의도적으로 복사돼 있습니다.
 문서를 읽기 전에도 체크포인트를 찾아야 하기 때문이며, 복사본이 어긋나면 이 표를 원본으로 보고 복사본을 고칩니다.
-| 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (목표 폴더 이름을 모르면 `~/workspace/goals/*/hidden_files/checkpoint.md` 패턴으로 모두 찾아 확인합니다) |
-| 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 - `checkpoint.md`는 git에 add하지 않고 커밋하지 않습니다.
   네 로컬 폴더의 `.gitignore`에 `checkpoint.md`를 넣어 실수로 add되지 않게 합니다.

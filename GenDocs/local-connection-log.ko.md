@@ -164,6 +164,8 @@ Rider 프로필은 계정별로 분리되므로 플러그인 설치와 관련 �
 Rider 연결 절차는 다음 순서입니다.
 
 1. 상태 파일을 찾습니다.
+   검색 예시는 Windows-MCP `PowerShell` 도구로 `Get-ChildItem -Path "<아래 날짜 있는 기록의 확인 폴더>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName`을 실행하는 것입니다.
+   그 폴더에 없으면 작업 폴더 아래를 같은 파일명 패턴으로 다시 찾고, 찾은 절대 경로를 보고합니다.
    파일 이름은 `rider-mcp-bridge-<instance>.txt`이며, `<instance>` 부분은 계정과 프로필을 구분하는 실제 값으로 바뀝니다.
    예를 들어 제한 계정 인스턴스 파일은 `rider-mcp-bridge-muse-<8자리 해시>.txt` 형태입니다.
 2. 상태 파일에서 `account=`, `pid=`, `port=`, `project=` 줄을 읽습니다.
@@ -173,7 +175,8 @@ Rider 연결 절차는 다음 순서입니다.
    죽은 프로세스의 상태 파일은 낡은 파일로 보고 연결에 쓰지 않습니다.
 4. tailnet 호스트 이름과 `port=` 값으로 `http://<tailnet 호스트 이름>:<중계 포트>/stream`에 MCP `initialize`를 보냅니다.
    `<tailnet 호스트 이름>`과 `<중계 포트>`는 실제 값으로 바꿉니다.
-   호스트 이름은 Tailscale 상태로, 중계 포트는 상태 파일로 확인하고 하드코딩하지 않습니다.
+   호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 PC 기기 줄에서 읽고, 중계 포트는 상태 파일로 확인하며 하드코딩하지 않습니다.
+   VM에서 그 명령을 쓸 수 없으면 호스트 이름을 추측하지 말고 확인하지 못한 범위로 보고합니다.
    요청은 HTTP POST이며 헤더는 `Content-Type: application/json`과 `Accept: application/json, text/event-stream`입니다.
    본문 예시는 `{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "muse", "version": "1.0"}}}`입니다.
    응답 헤더에 세션 식별자(`Mcp-Session-Id`)가 있으면 이후 요청 헤더에 그대로 붙입니다.

@@ -165,6 +165,8 @@ Rider profiles are per-account, so plugin installation and related settings must
 The Rider connection procedure is as follows.
 
 1. Find the state file.
+   An example search runs `Get-ChildItem -Path "<verified folder from the dated record below>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
+   When no file is in that folder, search under the work folder with the same file-name pattern again and report the absolute path found.
    The file name is `rider-mcp-bridge-<instance>.txt`, where the `<instance>` part is replaced by the actual value that distinguishes the account and profile.
    For example, a restricted-account instance file looks like `rider-mcp-bridge-muse-<8-character hash>.txt`.
 2. Read the `account=`, `pid=`, `port=`, and `project=` lines in the state file.
@@ -174,7 +176,8 @@ The Rider connection procedure is as follows.
    Treat a state file whose process is dead as stale and do not use it to connect.
 4. Send MCP `initialize` to `http://<tailnet host name>:<relay port>/stream` using the tailnet host name and the `port=` value.
    Replace `<tailnet host name>` and `<relay port>` with the actual values.
-   Verify the host name from Tailscale status and the relay port from the state file; do not hardcode either.
+   Read the host name from the PC device line by running `tailscale status` in the VM terminal, verify the relay port from the state file, and hardcode neither.
+   When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
    The request is an HTTP POST with headers `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
    An example body is `{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "muse", "version": "1.0"}}}`.
    When the response headers carry a session identifier (`Mcp-Session-Id`), attach it unchanged to later request headers.

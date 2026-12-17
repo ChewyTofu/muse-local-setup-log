@@ -43,6 +43,8 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 `~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, `~/workspace/`는 모두 그 VM 홈 폴더 아래 경로입니다.
 문서 안 경로는 각 저장소 루트 폴더 기준 상대 경로로 적습니다.
 현재 PC에서 확인한 루트 절대 경로는 저장소 위치 표에만 날짜 있는 확인 값으로 구분해 적습니다.
+VM 홈 폴더의 파일(`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`와 도구 호출 인자 JSON 파일)은 에이전트의 기본 파일 읽기·쓰기 도구로 다룹니다.
+인자 JSON 파일은 VM 홈 폴더 아래 임시 위치에 만들고, GitHub 폴백 문서는 에이전트의 기본 웹 읽기 도구로 엽니다.
 아래 순서를 끝내면 성격과 말투, 읽기 강제 관문, 실행 규칙, 이어받을 작업이 정해집니다.
 연결이 없거나, 합치기에서 충돌이 있거나, 작업 폴더가 정해지지 않았으면 그 지점에서 멈추고 보고하며, 정해지지 않은 항목을 보고에 적습니다.
 이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
@@ -71,7 +73,8 @@ Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로
 그 경우 아래 GitHub 폴백으로 성격·말투와 읽기 관문 복사까지만 하고, 없는 전제 조건을 적어 보고한 뒤 멈춥니다.
 전제 조건 목록은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
 
-최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`입니다.
+최소 읽기 경로는 이 부트스트랩 절, 작업 시작 강제 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`, 아래 저장소 위치 표, 아래 배경 절의 상태 파일 위치 기록 줄입니다.
+저장소 위치 표와 상태 파일 위치 기록 줄은 A-1, B-7, B-8 절차에 필요한 실제 값을 얻기 위해 최소 읽기 경로에 포함합니다.
 준비 완료 판단은 이 최소 읽기 경로를 기준으로 하며, 세 문서 전체를 읽으라는 뜻이 아닙니다.
 A-1에서 읽은 범위는 B-1에서 다시 읽지 않고 재사용합니다.
 나머지 절은 해당 작업을 할 때 읽습니다.
@@ -156,8 +159,9 @@ B-2. 복사하기 전에 기존 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`�
    같은 주제라도 템플릿보다 좁은 범위의 사용자 지시는 충돌이 아니라 구체적인 사용자 내용으로 남깁니다.
    판단이 갈리는 항목만 모아 한 번에 사용자 확인을 받고, 나머지는 위 기준으로 합칩니다.
    최종 파일 형태는 다음과 같습니다.
-   Muse 홈 폴더의 `~/SOUL.md`는 코드 블록 전체를 먼저 놓고, 남긴 사용자 내용은 코드 블록 뒤에 둡니다.
-   Muse 홈 폴더의 `~/MEMORY.md`는 코드 블록 전체를 먼저 놓고, 남긴 기존 내용은 코드 블록 뒤에 둡니다.
+   Muse 홈 폴더의 `~/SOUL.md`는 코드 블록 전체를 먼저 놓고, 남긴 사용자 내용은 코드 블록 뒤에 `## 남긴 기존 내용` 제목 아래에 둡니다.
+   Muse 홈 폴더의 `~/MEMORY.md`는 코드 블록 전체를 먼저 놓고, 남긴 기존 내용은 코드 블록 뒤에 `## 남긴 기존 내용` 제목 아래에 둡니다.
+   남긴 내용이 없으면 그 제목도 두지 않습니다.
    관문 절만 맨 앞에 넣는 것은 복사 전에 하는 임시 조치이며, B-4 전체 복사가 끝나면 코드 블록 안 관문 절 하나로 합쳐 중복시키지 않습니다.
    확인 전에는 기존 파일을 덮어쓰지 않습니다.
    다만 Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 없는 것은 충돌이 아니라 누락입니다.
@@ -172,6 +176,7 @@ B-4. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 `## Mu
    muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
    복사한 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절이 다음 대화부터 읽기 순서를 강제합니다.
 B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어, 앞부분이 코드 블록과 같고 남긴 내용이 그 뒤에 그대로 있는지 확인합니다.
+   남긴 내용은 `## 남긴 기존 내용` 제목 아래에 있는지 확인합니다.
    남긴 내용에 중복 제목(`# SOUL.md`, `# MEMORY.md`)이나 옛 작업 시작 관문 절이 있으면, 지우기 전에 보고하고 사용자 확인을 받습니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
 B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
@@ -188,11 +193,13 @@ B-7. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
    형식과 갱신·삭제 시점은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절](GenDocs/work-rules.ko.md#작업-연속성-체크포인트)을 따릅니다.
    존재 확인은 Windows-MCP `FileSystem` 도구의 `info` 모드로 확인한 실제 절대 경로를 조회해 합니다.
    예시 인자는 `{"mode": "info", "path": "<확인한 작업 폴더 루트 절대 경로>\\checkpoint.md"}`입니다.
-   오류 문구에 경로가 없거나 찾을 수 없다는 뜻이 분명하면 없는 것으로 보고합니다.
+   호출이 성공 상태로 돌아와도 본문이 `Error: Path not found:`로 시작하면 없는 것으로 보고합니다.
+   그 밖의 오류 문구에 경로가 없거나 찾을 수 없다는 뜻이 분명해도 없는 것으로 보고합니다.
    권한, 접근 거부, 그 밖의 오류면 없는 것으로 단정하지 말고 오류 문구 그대로 보고합니다.
    `checkpoint.md`가 있으면 끝까지 읽고 작업할 로컬 폴더에서 실행한 `git status` 결과와 대조합니다.
    `git status`는 Windows-MCP `PowerShell` 도구로 `git -C "<확인한 작업 폴더 루트 절대 경로>" status` 형태로 실행합니다.
-   소유자 오류가 나면 Git 절대로 명령마다 `git -c safe.directory=<작업할 로컬 폴더의 절대 경로>`를 붙입니다.
+   소유자 오류가 나면 Git 절대로 `git -c safe.directory="<확인한 작업 폴더 루트 절대 경로>" -C "<확인한 작업 폴더 루트 절대 경로>" status` 전체 형태로 실행합니다.
+   경로에 공백이 있어도 끊기지 않게 두 값을 모두 따옴표로 감쌉니다.
    `checkpoint.md`가 없으면 이어받을 기록이 없다고 보고합니다.
    사용자의 미커밋 변경은 덮어쓰거나 되돌리지 않습니다.
 B-8. 준비 완료를 보고합니다.
@@ -200,12 +207,15 @@ B-8. 준비 완료를 보고합니다.
    Rider 작업이 필요 없으면 Rider 확인을 건너뛰고 그 이유를 보고에 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
    Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`, 현재 PC 확인 폴더는 아래 배경 절의 날짜 있는 기록 참조) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
+   상태 파일 검색 예시는 Windows-MCP `PowerShell` 도구로 `Get-ChildItem -Path "<배경 절 기록의 확인 폴더>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName`을 실행하는 것입니다.
+   그 폴더에 없으면 작업 폴더 아래를 같은 파일명 패턴으로 다시 찾고, 찾은 절대 경로를 보고합니다.
    상태 파일이 여럿이면 `account=`와 `project=`가 작업 대상과 맞는 것을 고르고, `pid=` 프로세스가 살아 있는지 확인합니다.
    프로세스 확인 예시는 Windows-MCP `PowerShell` 도구로 `Get-Process -Id <pid= 값>`을 실행하는 것이며, 오류가 나면 죽은 프로세스로 봅니다.
    죽은 프로세스의 상태 파일은 쓰지 않습니다.
    접속 주소 형식은 `http://<tailnet 호스트 이름>:<port= 값>/stream`입니다.
-   tailnet 호스트 이름은 VM에서 Tailscale 상태 조회로 확인하고, 중계 포트는 상태 파일의 `port=` 값을 쓰며, 둘 다 하드코딩하지 않습니다.
-   Tailscale 상태 조회에서는 PC 기기의 tailnet 호스트 이름을 읽고, 확인한 이름과 조회 방법을 보고에 적습니다.
+   tailnet 호스트 이름은 VM 터미널에서 `tailscale status`를 실행해 확인하고, 중계 포트는 상태 파일의 `port=` 값을 쓰며, 둘 다 하드코딩하지 않습니다.
+   `tailscale status` 출력에서 PC 기기 줄의 호스트 이름을 읽고, 확인한 이름과 조회 방법을 보고에 적습니다.
+   VM에서 그 명령을 쓸 수 없으면 호스트 이름을 추측하지 말고, 확인하지 못한 범위로 보고합니다.
    그 주소로 `initialize`를 먼저 보내고, 성공하면 같은 주소로 도구 목록을 조회합니다.
    세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.
    상태 파일이 없으면 Rider가 실행 중이 아니거나 플러그인이 실리지 않은 것으로 보고, 중계 포트를 추측하지 않습니다.
@@ -216,6 +226,7 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    이름, 호칭, 에이전트 이름과 캐릭터가 비어 있는 것은 누락이 아니라 아직 정해지지 않은 상태입니다.
    묻기 전에 Muse 홈 폴더의 `~/USER.md`에 이미 물었다는 기록이 있는지 먼저 확인하고, 기록이 있으면 다시 묻지 않습니다.
    기록이 없으면 준비 완료 보고에서 한 번만 묻고, 답이 없으면 비워 둔 채로 작업하며, 다음 대화에서 다시 묻지 않습니다.
+   질문 예시는 "이름과 부를 이름, 그리고 저를 뭐라고 부를지 정해 주실래요? 정하지 않아도 작업에는 지장이 없습니다."입니다.
    물은 날짜는 Muse 홈 폴더의 `~/USER.md` 메모 절에 `- 이름·호칭 질문: <YYYY-MM-DD>에 물었고 답 없음` 형식으로 적어 다음 에이전트가 다시 묻지 않게 합니다.
    메모 절이 없으면 기존 구조를 바꾸지 않고 파일 끝에 메모 절을 만들어 그 아래에 적습니다.
    사용자가 정하면 그때 `~/USER.md`의 이름·호칭 항목에 적고, 항목이 없으면 메모 절에 `- 이름: <정해진 이름>`과 `- 부를 이름: <정해진 호칭>`으로 적습니다.
@@ -546,7 +557,8 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 Windows-MCP, rider-mcp-bridge, m
   `dubious ownership`은 git이 저장소 소유자가 실행 계정과 달라 안전하지 않다고 막는 오류입니다.
   amend는 이미 만든 커밋을 고쳐 다시 쓰는 것입니다.
   upstream은 포크가 가져온 원래 저장소입니다.
-- `dubious ownership` 오류가 나면 전역 git 설정을 바꾸지 말고 명령마다 `git -c safe.directory=<작업할 로컬 폴더의 절대 경로>`를 붙입니다.
+- `dubious ownership` 오류가 나면 전역 git 설정을 바꾸지 말고 명령마다 `git -c safe.directory="<작업할 로컬 폴더의 절대 경로>"`를 붙입니다.
+  경로에 공백이 있어도 끊기지 않게 값을 따옴표로 감싸고, 상태 확인은 `git -c safe.directory="<작업할 로컬 폴더의 절대 경로>" -C "<작업할 로컬 폴더의 절대 경로>" status` 전체 형태로 실행합니다.
 - 커밋 전에 작성자 이름과 이메일이 설정되어 있는지 확인합니다.
 - 신원이 없으면 전역 설정을 바꾸지 말고 커밋 명령에만 `-c user.name=Muse -c user.email=muse@localhost`를 붙입니다.
   최근 커밋의 작성자는 `Muse <muse@localhost>`입니다.

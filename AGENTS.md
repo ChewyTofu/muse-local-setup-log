@@ -43,6 +43,8 @@ Here `~` means the Muse home folder inside the VM where Muse runs, not a folder 
 `~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, and `~/workspace/` are all paths under that VM home folder.
 Paths inside documents are written relative to each repository root folder.
 Absolute root paths verified on the current PC appear only in the repository location table as dated verified values.
+Files in the VM home folder (`~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, and tool-call argument JSON files) are handled with the agent's basic file reading and writing tools.
+Argument JSON files are created in a temporary location under the VM home folder, and GitHub fallback documents are opened with the agent's basic web reading tool.
 Finishing the order below settles personality and tone, the reading-enforcement gate, the execution rules, and the work to take over.
 When the connection is missing, merging conflicts, or the work folder is undecided, stop at that point, report, and list the unsettled items in the report.
 This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
@@ -71,7 +73,8 @@ Without a registered Windows-MCP connection, an agent cannot create the connecti
 In that case proceed only as far as copying personality, tone, and the reading gate from the GitHub fallback below, report the missing prerequisites, and stop.
 The prerequisite list lives in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 
-The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on.
+The minimum reading path is this bootstrap section, the forced work-start rules, the Work-start order and Work-continuity checkpoint sections of muse-local-setup-log/GenDocs/work-rules.md, `AGENTS.md` at the root of the local folder being worked on, the repository location table below, and the state file location record line in the Background section below.
+The repository location table and the state file location record line are in the minimum reading path because steps A-1, B-7, and B-8 need the actual values from them.
 Preparation is judged by this minimum reading path; it does not mean reading all three documents in full.
 Do not re-read in B-1 what was already read in A-1; reuse it.
 Read the remaining sections when doing the work they cover.
@@ -156,8 +159,9 @@ B-2. Before copying, read the existing `~/SOUL.md` and `~/MEMORY.md` in the Muse
    On the same topic, a user instruction narrower than the template is not a conflict; it stays as specific user content.
    Collect only the items where judgment could differ and ask the user about them once; merge the rest by the criteria above.
    The final file form is as follows.
-   `~/SOUL.md` in the Muse home folder holds the whole code block first, with kept user content after the code block.
-   `~/MEMORY.md` in the Muse home folder holds the whole code block first, with kept existing content after the code block.
+   `~/SOUL.md` in the Muse home folder holds the whole code block first, with kept user content after the code block under a `## Kept existing content` heading.
+   `~/MEMORY.md` in the Muse home folder holds the whole code block first, with kept existing content after the code block under a `## Kept existing content` heading.
+   When nothing is kept, that heading is not added either.
    Inserting only the gate section at the top is a temporary step before copying; once the full B-4 copy is done, merge it into the one gate section inside the code block instead of duplicating it.
    Do not overwrite an existing file before that confirmation.
    A missing Work-start gate section in `~/MEMORY.md` in the Muse home folder is an omission, not a conflict.
@@ -172,6 +176,7 @@ B-4. Copy only the code block under the `## Code block to copy into ~/MEMORY.md 
    Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
    The Work-start gate section of the copied `~/MEMORY.md` in the Muse home folder enforces the reading order from the next conversation on.
 B-5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check that the first part matches the code block and the kept content remains after it as it was.
+   Check that the kept content sits under the `## Kept existing content` heading.
    When the kept content holds a duplicate title (`# SOUL.md`, `# MEMORY.md`) or an old Work-start gate section, report it and get the user's confirmation before deleting anything.
    `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
 B-6. If the local folder being worked on is decided, read the Work-start order and Work-continuity checkpoint sections of [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of that local folder.
@@ -188,11 +193,13 @@ B-7. Check whether `checkpoint.md` exists in the local folder being worked on.
    The format and update and deletion timing follow the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#work-continuity-checkpoint).
    Check existence by querying the verified actual absolute path with the `info` mode of the Windows-MCP `FileSystem` tool.
    Example arguments: `{"mode": "info", "path": "<verified work folder root absolute path>\\checkpoint.md"}`.
-   When the error wording clearly means the path does not exist or cannot be found, report it as absent.
+   Even when the call returns with a success status, report it as absent when the body starts with `Error: Path not found:`.
+   When any other error wording clearly means the path does not exist or cannot be found, report it as absent too.
    For permission, access-denied, or any other error, do not claim absence; report the error wording as it is.
    If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on.
    Run `git status` with the Windows-MCP `PowerShell` tool in the form `git -C "<verified work folder root absolute path>" status`.
-   When an ownership error occurs, attach `git -c safe.directory=<absolute path of the local folder being worked on>` to each command, as the Git section states.
+   When an ownership error occurs, run the full form `git -c safe.directory="<verified work folder root absolute path>" -C "<verified work folder root absolute path>" status`, as the Git section states.
+   Quote both values so a path containing spaces does not break apart.
    If `checkpoint.md` does not exist, report that there is no record to take over.
    Do not overwrite or revert the user's uncommitted changes.
 B-8. Report that preparation is complete.
@@ -200,12 +207,15 @@ B-8. Report that preparation is complete.
    When Rider work is not needed, skip the Rider check and state the reason in the report.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
    Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`; for the folder verified on the current PC, see the dated record in the Background section below), reading `account=`, `pid=`, `port=`, and `project=`, then sending MCP `initialize` and a tool listing to that relay port.
+   An example state file search runs `Get-ChildItem -Path "<verified folder from the Background record>" -Filter "rider-mcp-bridge-*.txt" | Select-Object -ExpandProperty FullName` with the Windows-MCP `PowerShell` tool.
+   When no file is in that folder, search under the work folder with the same file-name pattern again and report the absolute path found.
    When several state files exist, pick the one whose `account=` and `project=` match the work target, and check that the `pid=` process is alive.
    Example process check: run `Get-Process -Id <pid= value>` with the Windows-MCP `PowerShell` tool; an error means the process is dead.
    Do not use a dead process's state file.
    The address format is `http://<tailnet host name>:<port= value>/stream`.
-   Confirm the tailnet host name from the Tailscale state queried in the VM and use the state file's `port=` value as the relay port; hardcode neither.
-   In the Tailscale state, read the PC device's tailnet host name, and state the confirmed name and how it was queried in the report.
+   Confirm the tailnet host name by running `tailscale status` in the VM terminal and use the state file's `port=` value as the relay port; hardcode neither.
+   In the `tailscale status` output, read the host name on the PC device line, and state the confirmed name and how it was queried in the report.
+   When that command cannot be used in the VM, do not guess the host name; report it as unverified scope.
    Send `initialize` to that address first, and when it succeeds, list the tools at the same address.
    The detailed procedure lives in the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection).
    If there is no state file, report that Rider is not running or the plugin is not loaded, and do not guess the relay port.
@@ -216,6 +226,7 @@ B-9. User information lives in `~/USER.md` in the Muse home folder.
    An empty name, form of address, agent name, or character is not a gap; it is a state that has not been decided yet.
    Before asking, first check whether `~/USER.md` in the Muse home folder already records that the question was asked; when the record exists, do not ask again.
    When there is no record, ask once in the preparation-complete report, work with them left empty when there is no answer, and do not ask again in the next conversation.
+   An example question is "Would you like to decide your name, what I should call you, and what to call me? Leaving them undecided does not affect the work."
    Record the date asked in the notes section of `~/USER.md` in the Muse home folder in the form `- Name/address question: asked on <YYYY-MM-DD>, no answer`, so the next agent does not ask again.
    When there is no notes section, leave the existing structure unchanged and create a notes section at the end of the file, recording it there.
    When the user decides, write it into the name and form-of-address entries in `~/USER.md` at that time; when those entries do not exist, write `- Name: <decided name>` and `- Form of address: <decided form of address>` in the notes section.
@@ -550,7 +561,8 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
   Amending means rewriting a commit that was already made.
   Upstream is the original repository a fork was taken from.
 - When a `dubious ownership` error occurs, do not change the global git config.
-- Attach `git -c safe.directory=<absolute path of the local folder being worked on>` to each git command instead.
+- Attach `git -c safe.directory="<absolute path of the local folder being worked on>"` to each git command instead.
+  Quote the value so a path containing spaces does not break apart, and run the status check in the full form `git -c safe.directory="<absolute path of the local folder being worked on>" -C "<absolute path of the local folder being worked on>" status`.
 - Before committing, verify that the author name and email are configured.
 - If no identity is configured, do not change the global config; add `-c user.name=Muse -c user.email=muse@localhost` to the commit command only.
   Recent commits are authored by `Muse <muse@localhost>`.
