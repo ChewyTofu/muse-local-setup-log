@@ -29,13 +29,13 @@ All of the state below must exist; if any item is missing, the agent does not cr
 
 1. The Muse VM is joined to the user's tailnet.
    Joining uses Muse's built-in Tailscale connector, and the agent cannot join on its own from the documents alone.
-2. The Windows-MCP server is running as the restricted account `Muse`.
+2. The Windows-MCP server is running as the restricted account `muse`.
    Starting and restarting the server is the user's job.
 3. Tailscale Serve relays the Windows-MCP port over HTTPS.
    Serve settings are changed from a main-account terminal.
 4. The Serve address and auth key are registered in the agent-side connector through secure entry.
    The auth key value is not written in the documents, so a missing or mismatched key must be registered again through secure entry.
-5. If Rider work is needed, Rider is running as the restricted account `Muse` and the rider-mcp-bridge plugin is installed.
+5. If Rider work is needed, Rider is running as the restricted account `muse` and the rider-mcp-bridge plugin is installed.
    Installing the plugin is the user's job.
 
 Once those prerequisites exist, follow the sections below for checks and recovery.
@@ -44,10 +44,10 @@ Once those prerequisites exist, follow the sections below for checks and recover
 
 Windows MCP can run arbitrary commands, so it does not run as the main user account.
 
-A Windows account named `Muse`, without administrator rights, was created.
+A Windows account named `muse`, without administrator rights, was created.
 Add it under **Settings → Accounts → Other users** without a Microsoft account.
 
-Folder ACLs control what the `Muse` account can access.
+Folder ACLs control what the `muse` account can access.
 
 ### Useful commands
 
@@ -55,15 +55,15 @@ Check accounts and group membership:
 
 ```cmd
 net user
-net user Muse
+net user muse
 net localgroup Administrators
 whoami
 ```
 
-Open a terminal as the `Muse` account:
+Open a terminal as the `muse` account:
 
 ```cmd
-runas /user:Muse cmd
+runas /user:muse cmd
 ```
 
 Start Windows MCP:
@@ -72,9 +72,9 @@ Start Windows MCP:
 windows-mcp.exe serve
 ```
 
-Run this command in a terminal of the restricted `Muse` account.
+Run this command in a terminal of the restricted `muse` account.
 Running it from the main account makes the server run with main-account permissions and breaks the safety boundary.
-In the 2026-12-17 check, the server process started from a `cmd` opened as the `Muse` account was owned by `Muse`, and its command line was `windows-mcp.exe serve`.
+In the 2026-12-17 check, the server process started from a `cmd` opened as the `muse` account was owned by `muse`, and its command line was `windows-mcp.exe serve`.
 The executable resolved through PATH to `C:\Users\Muse\Desktop\Muse Work\.venv-windows-mcp\Scripts\windows-mcp.exe`.
 If that folder is not on PATH, the command is not found, so verify the actual path with `where windows-mcp` before running.
 Once the server is up, it listens on the port from the config.
@@ -93,7 +93,7 @@ tailscale serve status
 ```
 
 Tailscale runs as the main account `chewy_tofu`, so configure Serve and check its status from a main-account terminal.
-In the 2026-12-17 check, running `tailscale serve status` as the restricted `Muse` account failed with a 401 error saying the main account was already using it.
+In the 2026-12-17 check, running `tailscale serve status` as the restricted `muse` account failed with a 401 error saying the main account was already using it.
 Do not conclude from that error alone that Serve is off.
 
 Issue an auth key and match it to the agent-side connection through the secure entry.
@@ -101,7 +101,7 @@ The agent-side connection registers the Tailscale Serve HTTPS address as the hos
 Check the Serve address with `tailscale serve status`, and never write the key value in documents or chat.
 After registering, verify the connection by listing the tools.
 The config is `C:\Users\Muse\.windows-mcp\config.toml` in the restricted account's folder.
-`windows-mcp auth` saves to `.windows-mcp\config.toml` under the profile of the account that runs it, so run it in a terminal of the restricted `Muse` account to write this config.
+`windows-mcp auth` saves to `.windows-mcp\config.toml` under the profile of the account that runs it, so run it in a terminal of the restricted `muse` account to write this config.
 Running it from the main account saves a separate file in the main account's folder, which does not match the config the server reads.
 Run `windows-mcp.exe serve` from the restricted account for the same reason.
 Its default config location is also relative to the running account's profile.
@@ -135,7 +135,7 @@ This section only records what to check, and in what order, when the connection 
    No response points first to the server or the relay being off, and an authentication error points first to a mismatched key.
    Do not settle the cause from a single lookup.
 2. Check on the PC whether the Windows-MCP server window is up.
-   The server runs as the restricted `Muse` account, and the last line of its console log is a clue.
+   The server runs as the restricted `muse` account, and the last line of its console log is a clue.
    If there is no server window, a restart is needed.
    Restarting the server is the user's job, so the agent reports that a restart is needed and the evidence for it, and does not restart it on its own.
 3. Run `tailscale serve status` in a main-account terminal to check that Serve is on.
@@ -153,10 +153,10 @@ This section only records what to check, and in what order, when the connection 
 
 The [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) plugin is used.
 
-Rider runs as the `Muse` account:
+Rider runs as the `muse` account:
 
 ```cmd
-runas /user:Muse "rider64.exe"
+runas /user:muse "rider64.exe"
 ```
 
 The actual path of `rider64.exe` depends on where Rider is installed, so verify it before running.
@@ -166,7 +166,7 @@ The Rider connection procedure is as follows.
 
 1. Find the state file.
    The file name is `rider-mcp-bridge-<instance>.txt`, where the `<instance>` part is replaced by the actual value that distinguishes the account and profile.
-   For example, a restricted-account instance file looks like `rider-mcp-bridge-Muse-<8-character hash>.txt`.
+   For example, a restricted-account instance file looks like `rider-mcp-bridge-muse-<8-character hash>.txt`.
 2. Read the `account=`, `pid=`, `port=`, and `project=` lines in the state file.
    Choose the instance whose account and project match the work.
    If `port=stopped`, the relay is off, so do not attempt to connect and report that instead.
@@ -175,7 +175,12 @@ The Rider connection procedure is as follows.
 4. Send MCP `initialize` to `http://<tailnet host name>:<relay port>/stream` using the tailnet host name and the `port=` value.
    Replace `<tailnet host name>` and `<relay port>` with the actual values.
    Verify the host name from Tailscale status and the relay port from the state file; do not hardcode either.
+   The request is an HTTP POST with headers `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
+   An example body is `{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "muse", "version": "1.0"}}}`.
+   When the response headers carry a session identifier (`Mcp-Session-Id`), attach it unchanged to later request headers.
+   Then send the body `{"jsonrpc": "2.0", "method": "notifications/initialized"}` to the same address.
 5. If `initialize` succeeds, list the tools at the same address to verify it actually responds.
+   An example tool-listing body is `{"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}`.
    If the session expires or fails, do not reuse the old session; connect again from step 4.
 6. If the connection fails, check in order whether the state file exists, whether the relay is on, and which account Rider runs as, and report that.
    Installing the plugin and restarting Rider are the user's job, so the agent does not do them on its own.
@@ -191,7 +196,7 @@ The `port=` line is the relay port, and `port=stopped` means the relay is off.
 The relay port can change between runs, so fetch the actual value from the state file instead of hardcoding it.
 The internal MCP endpoint is also fetched from Rider by the plugin instead of being hardcoded.
 
-In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` to `http://pc:<relay port>/stream` with the tailnet host name `pc` and the relay port from the state file.
+In the 2026-12-16 check, the connection was verified from the VM by sending MCP `initialize` with the tailnet host name confirmed from Tailscale status and the relay port from the state file.
 In the 2026-12-17 live check, the new Windows-MCP tool descriptions were reflected in `tools/list` and `Batch` worked.
 Desktop control was released as soon as the outer call ended.
 rider-mcp-bridge 1.0.1 also returned 133 tools live and `batch_call` worked.

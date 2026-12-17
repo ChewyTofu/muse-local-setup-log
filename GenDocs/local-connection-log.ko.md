@@ -29,13 +29,13 @@ Muse는 자체 VM에서 실행됩니다.
 
 1. Muse VM이 사용자의 tailnet에 가입돼 있습니다.
    가입은 Muse 내장 Tailscale 커넥터로 하며, 에이전트가 문서만으로 가입을 대신할 수 없습니다.
-2. Windows-MCP 서버가 제한 계정 `Muse`로 실행 중입니다.
+2. Windows-MCP 서버가 제한 계정 `muse`로 실행 중입니다.
    서버 시작과 재시작은 사용자 몫입니다.
 3. Tailscale Serve가 Windows-MCP 포트를 HTTPS로 중계하고 있습니다.
    Serve 설정은 주 계정 터미널에서 합니다.
 4. 에이전트 쪽 커넥터에 Serve 주소와 auth key가 보안 입력으로 등록돼 있습니다.
    auth key 값은 문서에 적지 않으므로, 키가 없거나 어긋나면 보안 입력으로 다시 등록해야 합니다.
-5. Rider 작업이 필요하면 Rider가 제한 계정 `Muse`로 실행 중이고 rider-mcp-bridge 플러그인이 설치돼 있습니다.
+5. Rider 작업이 필요하면 Rider가 제한 계정 `muse`로 실행 중이고 rider-mcp-bridge 플러그인이 설치돼 있습니다.
    플러그인 설치는 사용자 몫입니다.
 
 위 전제가 갖춰진 뒤의 확인과 복구 순서는 아래 절을 따릅니다.
@@ -44,10 +44,10 @@ Muse는 자체 VM에서 실행됩니다.
 
 Windows MCP는 임의의 명령을 실행할 수 있으므로 주 사용자 계정으로 실행하지 않습니다.
 
-관리자 권한이 없는 Windows 계정 `Muse`를 만들었습니다.
+관리자 권한이 없는 Windows 계정 `muse`를 만들었습니다.
 **Settings → Accounts → Other users**에서 Microsoft 계정 없이 사용자를 추가하면 됩니다.
 
-`Muse` 계정의 접근 범위는 폴더 ACL로 제어합니다.
+`muse` 계정의 접근 범위는 폴더 ACL로 제어합니다.
 
 ### 유용한 명령
 
@@ -55,15 +55,15 @@ Windows MCP는 임의의 명령을 실행할 수 있으므로 주 사용자 계�
 
 ```cmd
 net user
-net user Muse
+net user muse
 net localgroup Administrators
 whoami
 ```
 
-`Muse` 계정으로 터미널 열기:
+`muse` 계정으로 터미널 열기:
 
 ```cmd
-runas /user:Muse cmd
+runas /user:muse cmd
 ```
 
 Windows MCP 시작:
@@ -72,9 +72,9 @@ Windows MCP 시작:
 windows-mcp.exe serve
 ```
 
-이 명령은 제한 계정 `Muse`의 터미널에서 실행합니다.
+이 명령은 제한 계정 `muse`의 터미널에서 실행합니다.
 주 계정에서 실행하면 서버가 주 계정 권한으로 돌므로 안전 경계가 깨집니다.
-2026-12-17 확인에서는 `Muse` 계정으로 연 `cmd`에서 실행된 서버 프로세스의 소유자가 `Muse`였고, 명령줄은 `windows-mcp.exe serve`였습니다.
+2026-12-17 확인에서는 `muse` 계정으로 연 `cmd`에서 실행된 서버 프로세스의 소유자가 `muse`였고, 명령줄은 `windows-mcp.exe serve`였습니다.
 실행 파일은 PATH에 들어 있는 `C:\Users\Muse\Desktop\Muse Work\.venv-windows-mcp\Scripts\windows-mcp.exe`로 풀렸습니다.
 PATH에 그 폴더가 없으면 명령을 찾지 못하므로, 실행 전에 `where windows-mcp`로 실제 경로를 확인합니다.
 서버가 떠 있으면 config의 포트에서 수신을 기다립니다.
@@ -92,7 +92,7 @@ tailscale serve status
 ```
 
 Tailscale은 주 계정 `chewy_tofu`로 실행 중이므로, Serve 설정과 상태 확인은 주 계정의 터미널에서 합니다.
-2026-12-17 확인에서는 제한 계정 `Muse`에서 `tailscale serve status`를 실행하면 주 계정이 이미 사용 중이라는 401 오류가 났습니다.
+2026-12-17 확인에서는 제한 계정 `muse`에서 `tailscale serve status`를 실행하면 주 계정이 이미 사용 중이라는 401 오류가 났습니다.
 그 오류만으로 Serve가 꺼졌다고 판단하지 않습니다.
 
 auth key를 발급하여 보안 입력으로 에이전트 쪽 연결에 맞춥니다.
@@ -100,7 +100,7 @@ auth key를 발급하여 보안 입력으로 에이전트 쪽 연결에 맞춥�
 Serve 주소는 `tailscale serve status`로 확인하며, 키 값은 문서와 채팅에 적지 않습니다.
 등록한 뒤에는 도구 목록 조회로 연결을 확인합니다.
 config는 제한 계정 폴더의 `C:\Users\Muse\.windows-mcp\config.toml`입니다.
-`windows-mcp auth`는 실행한 계정의 사용자 폴더 아래 `.windows-mcp\config.toml`에 저장하므로, 제한 계정 `Muse`의 터미널에서 실행해야 이 config에 씁니다.
+`windows-mcp auth`는 실행한 계정의 사용자 폴더 아래 `.windows-mcp\config.toml`에 저장하므로, 제한 계정 `muse`의 터미널에서 실행해야 이 config에 씁니다.
 주 계정에서 실행하면 주 계정 폴더에 따로 저장되어 서버가 읽는 config와 어긋납니다.
 `windows-mcp.exe serve`도 같은 이유로 제한 계정에서 실행합니다.
 기본 config 위치가 실행 계정의 사용자 폴더 기준이기 때문입니다.
@@ -134,7 +134,7 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
    응답이 없으면 서버나 중계가 꺼진 쪽을, 인증 오류면 키가 어긋난 쪽을 먼저 봅니다.
    한 번의 조회만으로 원인을 단정하지 않습니다.
 2. PC에서 Windows-MCP 서버 창이 떠 있는지 확인합니다.
-   서버는 제한 계정 `Muse`로 실행되며, 콘솔 로그의 마지막 줄이 단서입니다.
+   서버는 제한 계정 `muse`로 실행되며, 콘솔 로그의 마지막 줄이 단서입니다.
    서버 창이 없으면 재시작이 필요한 상태입니다.
    서버 재시작은 사용자 몫이므로, 에이전트는 재시작이 필요하다는 사실과 근거를 보고하고 임의로 재시작하지 않습니다.
 3. 주 계정의 터미널에서 `tailscale serve status`로 Serve가 켜져 있는지 확인합니다.
@@ -152,10 +152,10 @@ host에 따옴표를 넣으면 시작에 실패하고, `localhost`로 두면 Tai
 
 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) 플러그인을 사용합니다.
 
-Rider는 `Muse` 계정으로 실행합니다.
+Rider는 `muse` 계정으로 실행합니다.
 
 ```cmd
-runas /user:Muse "rider64.exe"
+runas /user:muse "rider64.exe"
 ```
 
 `rider64.exe`의 실제 경로는 Rider 설치 위치에 따라 다르므로 실행 전에 확인합니다.
@@ -165,7 +165,7 @@ Rider 연결 절차는 다음 순서입니다.
 
 1. 상태 파일을 찾습니다.
    파일 이름은 `rider-mcp-bridge-<instance>.txt`이며, `<instance>` 부분은 계정과 프로필을 구분하는 실제 값으로 바뀝니다.
-   예를 들어 제한 계정 인스턴스 파일은 `rider-mcp-bridge-Muse-<8자리 해시>.txt` 형태입니다.
+   예를 들어 제한 계정 인스턴스 파일은 `rider-mcp-bridge-muse-<8자리 해시>.txt` 형태입니다.
 2. 상태 파일에서 `account=`, `pid=`, `port=`, `project=` 줄을 읽습니다.
    작업할 계정과 프로젝트가 맞는 인스턴스를 고릅니다.
    `port=stopped`이면 중계가 꺼진 상태이므로 연결을 시도하지 않고 보고합니다.
@@ -174,7 +174,12 @@ Rider 연결 절차는 다음 순서입니다.
 4. tailnet 호스트 이름과 `port=` 값으로 `http://<tailnet 호스트 이름>:<중계 포트>/stream`에 MCP `initialize`를 보냅니다.
    `<tailnet 호스트 이름>`과 `<중계 포트>`는 실제 값으로 바꿉니다.
    호스트 이름은 Tailscale 상태로, 중계 포트는 상태 파일로 확인하고 하드코딩하지 않습니다.
+   요청은 HTTP POST이며 헤더는 `Content-Type: application/json`과 `Accept: application/json, text/event-stream`입니다.
+   본문 예시는 `{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "muse", "version": "1.0"}}}`입니다.
+   응답 헤더에 세션 식별자(`Mcp-Session-Id`)가 있으면 이후 요청 헤더에 그대로 붙입니다.
+   이어서 본문 `{"jsonrpc": "2.0", "method": "notifications/initialized"}`를 같은 주소로 보냅니다.
 5. `initialize`가 성공하면 같은 주소로 도구 목록을 조회해 실제로 응답하는지 확인합니다.
+   도구 목록 본문 예시는 `{"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}`입니다.
    세션이 만료되거나 실패하면 기존 세션을 재사용하지 말고 4번부터 다시 연결합니다.
 6. 연결이 안 되면 상태 파일이 있는지, 중계가 켜져 있는지, Rider가 어느 계정으로 실행 중인지 순서대로 확인해 보고합니다.
    플러그인 설치와 Rider 재시작은 사용자 몫이므로 에이전트가 임의로 하지 않습니다.
@@ -190,7 +195,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 파일이 없으면 �
 중계 포트는 실행마다 달라질 수 있으므로 상태 파일에서 실제 값을 가져오고 하드코딩하지 않습니다.
 내부 MCP 엔드포인트도 하드코딩하지 않고 플러그인이 Rider에서 가져옵니다.
 
-2026-12-16 확인에서는 VM에서 tailnet 호스트 이름 `pc`와 상태 파일의 중계 포트로 `http://pc:<중계 포트>/stream`에 MCP `initialize`를 보내 연결을 확인했습니다.
+2026-12-16 확인에서는 VM에서 Tailscale 상태로 확인한 tailnet 호스트 이름과 상태 파일의 중계 포트로 MCP `initialize`를 보내 연결을 확인했습니다.
 2026-12-17 라이브 확인에서는 Windows-MCP 새 도구 설명이 `tools/list`에 반영됐고 `Batch`가 동작했습니다.
 화면 조작권은 바깥 호출이 끝나는 즉시 해제됐습니다.
 rider-mcp-bridge 1.0.1도 라이브에서 도구 133개가 조회됐고 `batch_call`이 동작했습니다.
@@ -202,7 +207,6 @@ Windows-MCP `Terminal` visible 창도 같은 날 라이브로 확인했습니다
 호스트 이름은 이 PC의 tailnet 이름이므로, 다른 PC에서는 Tailscale 상태로 실제 이름을 확인합니다.
 연결 뒤에는 도구 목록 조회로 실제로 응답하는지 확인합니다.
 세션이 만료되면 기존 세션을 재사용하지 말고 처음부터 다시 연결합니다.
-프로토콜 세부 절차는 이 문서에 복사하지 않습니다.
 플러그인 도구 사용법, 호출 예시, 인자 설명의 원본은 MCP `tools/list`의 도구 설명과 인자 스키마입니다.
 플러그인을 왜 만들었는지와 경계, 복구 절차는 [rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge) 저장소 문서가 원본입니다.
 위 날짜 있는 라이브 확인은 연결이 동작했다는 기록이며, 기능 목록의 원본은 각 저장소 문서입니다.
