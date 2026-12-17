@@ -108,7 +108,9 @@ At the tool-choosing stage, order the work so calls unrelated to earlier results
 Capture only when text cannot settle the question.
 Layout breakage, overlapping elements, color and rendering, and the actual screen state are cases that must be seen.
 Check file contents, logs, git status, process state, and setting values as text, and do not capture them.
-Capture is allowed when the text lookup and the actual screen are suspected to differ, when the text lookup is empty and only the screen can confirm it, when the user asks for a screen check, or when visual verification is needed after an edit.
+Capture is allowed when the text lookup and the actual screen are suspected to differ.
+It is also allowed when the text lookup is empty and only the screen can confirm it.
+The same applies when the user asks for a screen check or when visual verification is needed after an edit.
 When capturing, narrowing to the target window and area is the default.
 Capture widely only when the window cannot be identified, and narrow down and re-check once it is identified.
 
