@@ -56,11 +56,9 @@ hash-registry/
 
 The tool original is the `src/HashId` module in the WindowsMcpCs repository, called as the server tool `HashId`.
 The commands are `update`, `check`, `new-id`, `get`, `define`, `expand`, `substitute`, and `assign`.
-Read commands (`check`, `get`, `expand`, `new-id`) need no permission setting, and write commands follow `HashId.<command>` authorization rules.
-The registry location is given with the `registry_root` call argument.
-Whether to put `[hash_id] registry_root` in the config is not decided yet, so do not add it to the live config before that decision.
+Read commands (`check`, `get`, `expand`, `new-id`) need no permission setting, and write commands follow the `FileSystem.write` authorization rule because they are a subset of filesystem writes.
+The registry location is set in `[hash_id] registry_root` in the config, and the `registry_root` call argument can override it.
 The tool's own description is the original for command details.
-`tools/hash_id/hash_id.py` in muse-local-setup-log is a Python version doing the same work, and whether to delete it is not decided yet.
 
 1. When a new hash is needed, the tool checks all existing `define` and `section` entries and picks a non-duplicate value.
 2. For agent documents whose headings lack hashes, the tool attaches visible hashes.

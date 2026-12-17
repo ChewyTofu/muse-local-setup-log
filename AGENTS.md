@@ -551,8 +551,8 @@ muse-local-setup-log.slnx
   The solution registration used to inspect the Markdown documents in Rider.
 linked-solutions.txt
   Other solutions the rider-mcp-bridge plugin opens together with this solution. Paths are relative to this folder.
-tools/hash_id/hash_id.py / test_hash_id.py
-  The hash ID tool and its tests. Registry files live under hash-registry/, split per repository and audience.
+hash-registry/
+  Hash registry files, split per repository and audience. The hash tool original is the `src/HashId` module in WindowsMcpCs.
 .gitignore
   Excludes `.idea/` and other Rider and .NET byproducts.
 ```
@@ -618,8 +618,7 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
 
 The open-decisions section of each local folder's root `AGENTS.md` is the original for all open decisions in the four local folders, and the current list is as follows.
 - muse-local-setup-log: adopting a project spellcheck dictionary (the item above)
-- WindowsMcpCs: whether to make `config.toml` read-only to the restricted account `muse`, and whether to put `[hash_id] registry_root` in the config
-- Whether to delete the separate HashId solution and the Python hash tool (the hash tool original is the WindowsMcpCs module, and the separate solution is already excluded from the linked list)
+- WindowsMcpCs: no open decisions
 - rider-mcp-bridge: relay proxy authentication structure, old tag and release cleanup, whether to delete the unregistered actions
 - Unreal-Notes: no open decisions
 The procedure and reporting for removing and reflecting an open decision once decided follow [the Open-decision management section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#open-decision-management).

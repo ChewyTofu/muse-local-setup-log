@@ -548,8 +548,8 @@ muse-local-setup-log.slnx
   Rider에서 Markdown 문서를 검사하기 위한 솔루션 등록입니다.
 linked-solutions.txt
   이 솔루션을 열면 rider-mcp-bridge 플러그인이 함께 여는 다른 솔루션 목록입니다. 경로는 이 폴더 기준 상대 경로입니다.
-tools/hash_id/hash_id.py / test_hash_id.py
-  해시 ID 도구와 테스트입니다. 등록 파일은 hash-registry/ 아래 저장소별, 대상별로 둡니다.
+hash-registry/
+  해시 등록 파일을 저장소별, 대상별로 둡니다. 해시 도구 원본은 WindowsMcpCs의 `src/HashId` 모듈입니다.
 .gitignore
   `.idea/` 등 Rider와 .NET 부산물을 제외합니다.
 ```
@@ -614,8 +614,7 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 WindowsMcpCs, rider-mcp-bridge, 
 
 네 로컬 폴더 전체 미결은 각 로컬 폴더 루트 `AGENTS.ko.md`의 미결 절이 원본이며, 현재 목록은 다음과 같습니다.
 - muse-local-setup-log: 프로젝트 맞춤법 사전 도입 (위 항목)
-- WindowsMcpCs: 같은 config ACL 결정과 `[hash_id] registry_root`를 config에 넣을지
-- HashId 별도 솔루션과 Python 해시 도구를 지울지 (해시 도구는 WindowsMcpCs 모듈이 원본이며, 별도 솔루션은 연결 목록에서 이미 제외됨)
+- WindowsMcpCs: 미결 없음
 - rider-mcp-bridge: 중계 프록시 인증 구조, 옛 태그와 릴리스 정리, 미등록 액션 삭제 여부
 - Unreal-Notes: 미결 없음
 결정이 내려졌을 때 미결을 지우고 반영하는 절차와 보고 방법은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 미결 관리 절](GenDocs/work-rules.ko.md#미결-관리)을 따릅니다.

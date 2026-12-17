@@ -56,11 +56,9 @@ hash-registry/
 
 도구 원본은 WindowsMcpCs 저장소의 `src/HashId` 모듈이며, 서버 도구 `HashId`로 호출합니다.
 명령은 `update`, `check`, `new-id`, `get`, `define`, `expand`, `substitute`, `assign`입니다.
-읽기 명령(`check`, `get`, `expand`, `new-id`)은 권한 설정이 필요 없고, 쓰기 명령은 `HashId.<명령>` 인가 규칙을 따릅니다.
-등록 위치는 호출 인자 `registry_root`로 지정합니다.
-config에 `[hash_id] registry_root`를 넣을지는 아직 결정하지 않았으므로, 결정 전에는 라이브 config에 임의로 추가하지 않습니다.
+읽기 명령(`check`, `get`, `expand`, `new-id`)은 권한 설정이 필요 없고, 쓰기 명령은 파일시스템 쓰기의 하위이므로 `FileSystem.write` 인가 규칙을 따릅니다.
+등록 위치는 config의 `[hash_id] registry_root`에 설정돼 있으며, 호출 인자 `registry_root`로 덮어쓸 수 있습니다.
 명령 세부 사용법은 도구 자체 설명이 원본입니다.
-muse-local-setup-log의 `tools/hash_id/hash_id.py`는 같은 일을 하는 Python판이며, 지울지는 아직 결정하지 않았습니다.
 
 1. 새 해시가 필요하면 도구가 기존 `define`과 `section` 전체와 대조해 중복 없는 값을 뽑습니다.
 2. 제목에 해시가 없는 에이전트용 문서는 도구가 보이는 해시를 붙입니다.
