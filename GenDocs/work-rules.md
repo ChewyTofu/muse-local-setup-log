@@ -30,14 +30,18 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 
 ### Location
 
-| Work | Absolute path of the checkpoint file |
+| Work | Checkpoint file path (relative to each repository root) |
 | --- | --- |
-| Windows-MCP local folder work | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md` |
-| rider-mcp-bridge local folder work | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
-| muse-local-setup-log local folder work | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
-| Unreal-Notes local folder work | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| Windows-MCP local folder work | `checkpoint.md` at the Windows-MCP root |
+| rider-mcp-bridge local folder work | `checkpoint.md` at the rider-mcp-bridge root |
+| muse-local-setup-log local folder work | `checkpoint.md` at the muse-local-setup-log root |
+| Unreal-Notes local folder work | `checkpoint.md` at the Unreal-Notes root |
 | Goal work | `~/workspace/goals/<goal folder name>/hidden_files/checkpoint.md` in the Muse workspace (when the goal folder name is unknown, find and check all matches of `~/workspace/goals/*/hidden_files/checkpoint.md`) |
 | Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
+
+For the absolute root paths verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
+This table is intentionally copied into muse-local-setup-log/AGENTS.md and the gate in muse-local-setup-log/GenDocs/memory.md as well.
+That is because checkpoints must be findable before the documents are read; when copies disagree, treat this table as the original and fix the copies.
 
 - Never add `checkpoint.md` to git and never commit `checkpoint.md`.
   Put `checkpoint.md` in the `.gitignore` of the four local folders so it is not added by mistake.
@@ -54,7 +58,7 @@ Write `none` instead of leaving an item empty.
 # checkpoint.md — <work name>
 
 - Updated at: <YYYY-MM-DD HH:MM KST>
-- Work folder: <absolute path of the work folder>
+- Work folder: <work folder root-relative name and verified actual absolute path>
 - Last commit: <commit hash or none>
 
 ## Current state
@@ -77,7 +81,7 @@ Write `none` instead of leaving an item empty.
 ### When to read
 
 - When starting work, first check whether `checkpoint.md` exists in the local folder being worked on.
-  If the local folder being worked on is not decided yet, check all four paths in the location table.
+  If the local folder being worked on is not decided yet, check all four root-relative paths in the location table.
 - If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on and with the actual file state.
   If `checkpoint.md` and the actual state differ, take the actual files and the `git status` result as the evidence, report the difference, and then correct `checkpoint.md` to the actual state.
 - If `checkpoint.md` does not exist, report that there is no record to take over, and create `checkpoint.md` before starting long work.

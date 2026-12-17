@@ -20,28 +20,32 @@ muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 가장 먼저 실린다.
 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는 아래 순서를 끝내기 전에는, 아래 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않는다.
 
-1. 첫 호출은 VM 홈 폴더 도우미 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`로 Windows-MCP 도구 목록을 조회하는 것이며, 응답이 오면 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`를 읽는다.
+1. 첫 호출은 VM 홈 폴더 도우미 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools`로 Windows-MCP 도구 목록을 조회하는 것이며, 응답이 오면 muse-local-setup-log 루트의 `AGENTS.ko.md`를 읽는다.
+   현재 PC 확인 값인 루트 위치는 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`이며, 그 위치에 없으면 실제 루트 위치를 확인해 보고한다.
    도우미 파일이나 등록된 연결이 없으면 연결을 임의로 만들지 말고 없는 전제 조건을 보고하고 멈춘다.
-2. `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.ko.md`를 읽는다.
+2. muse-local-setup-log 루트 기준 `GenDocs/work-rules.ko.md`를 읽는다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽는다.
 4. 아래 체크포인트 위치 표에서 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인한다.
    작업할 로컬 폴더를 아직 정하지 않았으면 표의 네 경로를 모두 확인한다.
    `checkpoint.md`가 있으면 끝까지 읽고, 작업할 로컬 폴더에서 실행한 `git status` 결과와 대조한 뒤에야 작업을 이어받는다.
    `checkpoint.md`가 없으면 이어받을 기록이 없다고 보고하고 새로 시작한다.
-5. 위 문서를 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 절대 경로를 적어 멈추고 보고한다.
+5. 위 문서를 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 루트 기준 경로와 확인한 실제 절대 경로를 적어 멈추고 보고한다.
    기억, 맥락 압축 요약, 이전 대화로 위 문서를 대신하지 않는다.
 
-| 작업할 로컬 폴더 | 체크포인트 파일 절대 경로 |
+| 작업할 로컬 폴더 | 체크포인트 파일 경로 (각 저장소 루트 기준) |
 | --- | --- |
-| Windows-MCP | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md` |
-| rider-mcp-bridge | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
-| Unreal-Notes | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| Windows-MCP | Windows-MCP 루트의 `checkpoint.md` |
+| rider-mcp-bridge | rider-mcp-bridge 루트의 `checkpoint.md` |
+| muse-local-setup-log | muse-local-setup-log 루트의 `checkpoint.md` |
+| Unreal-Notes | Unreal-Notes 루트의 `checkpoint.md` |
+
+현재 PC에서 확인한 각 루트 위치는 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 날짜 있는 확인 값을 쓴다.
+이 표는 문서를 읽기 전에도 체크포인트를 찾아야 해서 의도적으로 복사한 것이며, 원본은 muse-local-setup-log/GenDocs/work-rules.ko.md 위치 표다.
 | 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (목표 폴더 이름을 모르면 `~/workspace/goals/*/hidden_files/checkpoint.md` 패턴으로 모두 찾아 확인합니다) |
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 부트스트랩에서는 muse-local-setup-log/AGENTS.ko.md의 부트스트랩 절과 작업 시작 강제 규칙, work-rules의 작업 시작 순서와 체크포인트 절, 작업할 폴더의 `AGENTS.ko.md`를 먼저 읽고, 공통 문서 규칙은 문서를 고치기 전에, 연결 기록은 연결 실패나 Rider 작업 때 읽는다.
-체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.ko.md`의 작업 연속성 체크포인트 절이다.
+체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 muse-local-setup-log 루트 기준 `GenDocs/work-rules.ko.md`의 작업 연속성 체크포인트 절이다.
 
 ## 항상 지킬 것
 
@@ -53,18 +57,18 @@ Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴
 - 사용자의 미커밋 변경을 덮어쓰거나 되돌리지 않고, 삭제 전에는 대상 경로를 목록으로 확인한다.
 - 도구 인자의 원본은 MCP `tools/list` 설명과 스키마이며, 인자 이름을 추측하지 않고 긴 내용을 명령줄에 싣지 않는다.
 - 완료는 검증한 범위만 말하고, 중간 실패와 건너뛴 단계, 확인하지 못한 범위를 보고에서 빼지 않는다.
-- 완료 보고에는 바뀐 로컬 폴더와 문서를 절대 경로로 적고, 목록을 `등`으로 줄이지 않으며, 복사해 쓸 표와 문장은 파일로 준다.
+- 완료 보고에는 바뀐 로컬 폴더와 문서를 루트 기준 경로로 적고, 목록을 `등`으로 줄이지 않으며, 복사해 쓸 표와 문장은 파일로 준다.
 - 위임 지시에는 범위, 읽기 순서, 배치와 폴링 규칙, 체크포인트 절차를 넣는다.
 - 무료 토큰만 쓰고, 유료 플랜이나 유료 모델 사용을 전제로 하지 않는다.
   남은 토큰을 확인할 화면이 없으면 매번 묻지 않고, 유료 플랜이나 유료 모델 선택, 유료 커넥터나 API 호출, 구매나 결제처럼 유료 사용이 필요할 수 있는 작업을 시작하기 전에만 사용자에게 확인하며, 유료인지 애매하면 시작 전에 확인하고, 그 밖의 작업은 무료 범위라고 전제하지 말고 평소대로 진행한다.
 
 ## 사실
 
-- `~`는 Muse가 실행되는 VM 안의 Muse 홈 폴더이며, 사용자 Windows PC 경로는 `C:\`로 시작하는 절대 경로로 적는다.
+- `~`는 Muse가 실행되는 VM 안의 Muse 홈 폴더이며, 문서 안 경로는 각 저장소 루트 기준 상대 경로로 적고, 현재 PC 확인 값인 루트 절대 경로는 날짜 있는 기록으로만 구분한다.
 - 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 이름과 그 밖의 사용자 정보는 `~/USER.md`에 확인된 사실만 적는다.
 - 관리 대상은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더다.
 - PC 로컬 폴더가 원본이고, GitHub는 사용자가 push하기 전까지 낡을 수 있다.
-- 백업 템플릿은 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
+- 백업 템플릿은 muse-local-setup-log 루트 기준 `GenDocs/memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
 - 규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록에도 반영한다.
 - 맥락 압축 요약과 Muse 홈 폴더의 `~/MEMORY.md`가 다르면 `~/MEMORY.md`가 우선하며, 맥락 압축 요약으로 `~/MEMORY.md`를 다시 쓰지 않는다.
 - Muse 홈 폴더의 `~/MEMORY.md`가 훼손됐으면 백업 템플릿 코드 블록과 대조해 복구하고 차이를 보고한다.

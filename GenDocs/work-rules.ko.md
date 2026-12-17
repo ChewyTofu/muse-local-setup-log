@@ -30,12 +30,16 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 
 ### 위치
 
-| 작업 | 체크포인트 파일 절대 경로 |
+| 작업 | 체크포인트 파일 경로 (각 저장소 루트 기준) |
 | --- | --- |
-| Windows-MCP 로컬 폴더 작업 | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md` |
-| rider-mcp-bridge 로컬 폴더 작업 | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md` |
-| muse-local-setup-log 로컬 폴더 작업 | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md` |
-| Unreal-Notes 로컬 폴더 작업 | `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md` |
+| Windows-MCP 로컬 폴더 작업 | Windows-MCP 루트의 `checkpoint.md` |
+| rider-mcp-bridge 로컬 폴더 작업 | rider-mcp-bridge 루트의 `checkpoint.md` |
+| muse-local-setup-log 로컬 폴더 작업 | muse-local-setup-log 루트의 `checkpoint.md` |
+| Unreal-Notes 로컬 폴더 작업 | Unreal-Notes 루트의 `checkpoint.md` |
+
+현재 PC에서 확인한 각 루트의 절대 경로는 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 날짜 있는 확인 값을 씁니다.
+이 표는 muse-local-setup-log/AGENTS.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md 관문에도 의도적으로 복사돼 있습니다.
+문서를 읽기 전에도 체크포인트를 찾아야 하기 때문이며, 복사본이 어긋나면 이 표를 원본으로 보고 복사본을 고칩니다.
 | 목표 작업 | Muse 작업 공간의 `~/workspace/goals/<목표 폴더 이름>/hidden_files/checkpoint.md` (목표 폴더 이름을 모르면 `~/workspace/goals/*/hidden_files/checkpoint.md` 패턴으로 모두 찾아 확인합니다) |
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
@@ -54,7 +58,7 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 # checkpoint.md — <작업 이름>
 
 - 갱신 시각: <YYYY-MM-DD HH:MM KST>
-- 작업 폴더: <작업 폴더 절대 경로>
+- 작업 폴더: <작업 폴더 루트 기준 이름과 확인한 실제 절대 경로>
 - 마지막 커밋: <커밋 해시 또는 없음>
 
 ## 현재 상태
@@ -77,11 +81,11 @@ muse-local-setup-log/GenDocs/work-rules.ko.md는 Windows-MCP, rider-mcp-bridge, 
 ### 읽는 시점
 
 - 작업을 시작할 때 작업할 로컬 폴더의 `checkpoint.md` 존재를 먼저 확인합니다.
-  작업할 로컬 폴더를 아직 정하지 않았으면 위치 표의 네 경로를 모두 확인합니다.
+  작업할 로컬 폴더를 아직 정하지 않았으면 위치 표의 네 루트 기준 경로를 모두 확인합니다.
 - `checkpoint.md`가 있으면 끝까지 읽고, 작업할 로컬 폴더에서 실행한 `git status` 결과와 실제 파일 상태에 대조합니다.
   `checkpoint.md`와 실제 상태가 다르면 실제 파일과 `git status` 결과를 근거로 삼고, 차이를 보고한 뒤 `checkpoint.md`를 실제 상태로 고칩니다.
 - `checkpoint.md`가 없으면 이어받을 기록이 없다고 보고하고, 긴 작업을 시작하기 전에 새로 만듭니다.
-- 다른 에이전트에게 작업을 맡길 때는 지시문에 체크포인트 파일 절대 경로를 적습니다.
+- 다른 에이전트에게 작업을 맡길 때는 지시문에 체크포인트 파일의 루트 기준 경로와 확인한 실제 절대 경로를 적습니다.
   맡은 에이전트는 작업을 시작할 때 그 경로의 `checkpoint.md`를 읽고, 단계가 끝날 때마다 갱신합니다.
 
 ### 갱신 시점

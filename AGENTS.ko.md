@@ -16,13 +16,15 @@ Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 �
 muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서입니다.
 
 - Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는, 아래 세 문서를 최소 읽기 경로의 절까지 읽고 작업할 로컬 폴더의 `checkpoint.md` 존재를 확인하기 전에는, 그 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않습니다.
-  1. muse-local-setup-log/AGENTS.ko.md (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`)
-  2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md) (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\GenDocs\work-rules.ko.md`)
-  3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md` (절대 경로는 아래 저장소 위치 표에서 확인합니다)
-- 세 문서 중 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 절대 경로를 적어 멈추고 보고합니다.
+  1. muse-local-setup-log 저장소 루트의 `AGENTS.ko.md`
+  2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)
+  3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`
+  문서 경로는 각 저장소 루트 폴더 기준 상대 경로로 적습니다.
+  현재 PC에서 확인한 각 저장소 루트의 절대 경로는 아래 저장소 위치 표에만 날짜 있는 확인 값으로 적고, 다른 PC에서는 실제 루트 위치를 먼저 확인합니다.
+- 세 문서 중 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 저장소 루트 기준 경로와 확인한 실제 절대 경로를 적어 멈추고 보고합니다.
 - 기억, 맥락 압축 요약, 이전 대화로 세 문서를 대신하지 않습니다.
 - 문서 작성도 같은 규칙을 따릅니다.
-- 작업을 다른 에이전트에게 맡길 때는 지시문에 세 문서의 절대 경로, 체크포인트 파일 절대 경로, 배치와 폴링 규칙을 명시합니다.
+- 작업을 다른 에이전트에게 맡길 때는 지시문에 세 문서의 저장소 루트 기준 경로와 확인한 실제 절대 경로, 체크포인트 파일의 루트 기준 경로, 배치와 폴링 규칙을 명시합니다.
   폴링 간격은 2, 3, 5, 8, 12, 18, 25, 35, 50, 60초 뒤 다시 2초부터 반복합니다.
   지시문에 읽기 순서가 없어도 맡은 에이전트는 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절대로 먼저 읽습니다.
 - 읽지 않은 상태에서는 문서 규칙을 지켰다고 말하지 않습니다.
@@ -35,10 +37,12 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 
 ## 기억 초기화 뒤 부트스트랩
 
-기억이 초기화된 에이전트는 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md` 하나로 시작합니다.
+기억이 초기화된 에이전트는 muse-local-setup-log 저장소 루트의 `AGENTS.ko.md` 하나로 시작합니다.
+그 문서는 GitHub 링크로 받거나, 현재 PC에서 확인한 muse-local-setup-log 루트 위치에서 읽습니다.
 여기서 `~`는 사용자 Windows PC의 폴더가 아니라 Muse가 실행되는 VM 안의 Muse 홈 폴더를 뜻합니다.
 `~/SOUL.md`, `~/MEMORY.md`, `~/USER.md`, `~/workspace/`는 모두 그 VM 홈 폴더 아래 경로입니다.
-사용자 Windows PC 경로는 `C:\`로 시작하는 절대 경로로만 적습니다.
+문서 안 경로는 각 저장소 루트 폴더 기준 상대 경로로 적습니다.
+현재 PC에서 확인한 루트 절대 경로는 저장소 위치 표에만 날짜 있는 확인 값으로 구분해 적습니다.
 아래 순서를 끝내면 성격과 말투, 읽기 강제 관문, 실행 규칙, 이어받을 작업이 정해집니다.
 연결이 없거나, 합치기에서 충돌이 있거나, 작업 폴더가 정해지지 않았으면 그 지점에서 멈추고 보고하며, 정해지지 않은 항목을 보고에 적습니다.
 이 부트스트랩은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 준비용입니다.
@@ -80,10 +84,11 @@ A-1에서 읽은 범위는 B-1에서 다시 읽지 않고 재사용합니다.
 A-1. 먼저 Windows-MCP 연결로 도구 목록(`tools/list`)을 조회합니다.
    에이전트 쪽 연결 이름은 `custom.windows-mcp`이며, VM 홈 폴더의 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`로 호출합니다.
    첫 호출은 `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py list-tools` 하나입니다.
-   응답이 오면 읽기 전용 호출 하나로 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\AGENTS.ko.md`가 읽히는지 확인합니다.
+   응답이 오면 읽기 전용 호출 하나로 muse-local-setup-log 루트의 `AGENTS.ko.md`가 읽히는지 확인합니다.
+   호출에 넣는 실제 절대 경로는 저장소 위치 표의 현재 PC 확인 값에서 가져오고, 없으면 실제 루트 위치를 먼저 확인합니다.
    개별 도구 호출은 인자를 JSON 파일에 적어 `call-tool --name <도구 이름> --arguments-file <JSON 파일 경로>`로 보내며, 도구 인자는 조회한 도구 설명과 스키마를 따르고 추측하지 않습니다.
    파일 읽기 예시는 다음과 같습니다.
-   JSON 파일에 `{"mode": "read", "path": "C:\\Users\\Muse\\Desktop\\Muse Work\\muse-local-setup-log\\AGENTS.ko.md", "offset": 1, "limit": 200}`을 적고, `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <위 JSON을 적은 파일 경로>`로 호출합니다.
+   JSON 파일에 `{"mode": "read", "path": "<확인한 muse-local-setup-log 루트 절대 경로>\\AGENTS.ko.md", "offset": 1, "limit": 200}`을 적고, `python3 ~/workspace/custom-connectors/custom.windows-mcp/bin/client.py call-tool --name FileSystem --arguments-file <위 JSON을 적은 파일 경로>`로 호출합니다.
    `offset`은 읽기 시작 줄, `limit`은 읽을 줄 수이며, 최소 읽기 경로의 절만 읽을 때 이 값으로 범위를 좁힙니다.
    인증 키 값은 문서에 적지 않으며, 등록된 연결이 키를 붙입니다.
    도우미 파일이나 등록된 연결이 없으면 연결을 임의로 만들지 말고, 없는 전제 조건을 보고한 뒤 GitHub 폴백으로 복사까지만 진행합니다.
@@ -121,6 +126,9 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 
 로컬 폴더가 없으면 `checkpoint.md` 존재 확인과 `git status` 대조를 할 수 없으므로, 이어받을 작업이 없다고 단정하지 않고 그 사실을 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
 GitHub 폴백 상태에서는 문서 안 상대 링크를 같은 저장소의 GitHub 주소로 바꿔 열고, 로컬 경로 표는 현재 상태로 단정하지 않습니다.
+예를 들어 muse-local-setup-log/AGENTS.ko.md 안의 `GenDocs/work-rules.ko.md` 링크는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md`로 바꿉니다.
+앵커가 붙은 `GenDocs/work-rules.ko.md#작업-연속성-체크포인트` 링크는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md#작업-연속성-체크포인트`로 바꿉니다.
+다른 저장소 문서를 가리키는 링크는 그 저장소의 GitHub 주소를 기준으로 바꿉니다.
 
 B-1. muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙 절과 이 부트스트랩 절을 먼저 읽습니다.
    나머지 절은 최소 읽기 경로대로 해당 작업을 할 때 읽고, 전체를 한 번에 읽지 않습니다.
@@ -138,6 +146,9 @@ B-2. 복사하기 전에 기존 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`�
    주제가 다르면 충돌이 아니라 사용자 내용으로 남깁니다.
    날짜가 있는 사실은 충돌이 아니라 낡은 기록으로 보고합니다.
    템플릿보다 구체적인 사용자 규칙은 사용자 내용으로 남깁니다.
+   날짜가 있는 사실과 템플릿 규칙이 다르면 충돌로 보지 않고, 낡은 기록일 수 있다고 보고합니다.
+   같은 주제라도 템플릿보다 좁은 범위의 사용자 지시는 충돌이 아니라 구체적인 사용자 내용으로 남깁니다.
+   판단이 갈리는 항목만 모아 한 번에 사용자 확인을 받고, 나머지는 위 기준으로 합칩니다.
    최종 파일 형태는 다음과 같습니다.
    Muse 홈 폴더의 `~/SOUL.md`는 코드 블록 전체를 먼저 놓고, 남긴 사용자 내용은 코드 블록 뒤에 둡니다.
    Muse 홈 폴더의 `~/MEMORY.md`는 코드 블록 전체를 먼저 놓고, 남긴 기존 내용은 코드 블록 뒤에 둡니다.
@@ -154,36 +165,41 @@ B-4. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 `## Mu
    그런 제목이나 코드 블록이 없거나 여럿이면 복사하지 말고 보고합니다.
    muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
    복사한 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절이 다음 대화부터 읽기 순서를 강제합니다.
-B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어 코드 블록과 같은지 확인합니다.
+B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어, 앞부분이 코드 블록과 같고 남긴 내용이 그 뒤에 그대로 있는지 확인합니다.
+   남긴 내용에 중복 제목(`# SOUL.md`, `# MEMORY.md`)이나 옛 작업 시작 관문 절이 있으면, 지우기 전에 보고하고 사용자 확인을 받습니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
-B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 최소 읽기 경로 절과 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
+B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽습니다.
    작업할 로컬 폴더가 아직 정해지지 않았으면 임의로 고르지 않습니다.
-   muse-local-setup-log/GenDocs/work-rules.ko.md의 최소 읽기 경로 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
+   muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
    폴더가 정해지기 전에는 특정 폴더의 파일을 만들거나 고치지 않습니다.
    할 일별 원본 문서는 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절을 따릅니다.
 B-7. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
-   네 로컬 폴더의 체크포인트 절대 경로는 다음과 같으며, 경로를 조합해 만들지 않고 이 표를 그대로 씁니다.
-   Windows-MCP는 `C:\Users\Muse\Desktop\Muse Work\Windows-MCP\checkpoint.md`입니다.
-   rider-mcp-bridge는 `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge\checkpoint.md`입니다.
-   muse-local-setup-log는 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log\checkpoint.md`입니다.
-   Unreal-Notes는 `C:\Users\chewy_tofu\Desktop\Unreal-Notes\checkpoint.md`입니다.
+   체크포인트 경로는 각 저장소 루트 기준 `checkpoint.md`입니다.
+   Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 모두 각 루트 폴더 바로 아래 `checkpoint.md`를 봅니다.
+   실제 절대 경로는 저장소 위치 표의 현재 PC 확인 값인 루트 위치에 `checkpoint.md`를 붙여 만들며, 루트 위치가 다르면 실제 위치를 우선합니다.
+   이 경로는 문서를 읽기 전에도 찾을 수 있어야 해서 muse-local-setup-log/GenDocs/work-rules.ko.md 위치 표와 muse-local-setup-log/GenDocs/memory.ko.md 관문 표에도 의도적으로 복사돼 있습니다.
+   복사본이 어긋나면 muse-local-setup-log/GenDocs/work-rules.ko.md 위치 표를 원본으로 보고 복사본을 고칩니다.
    형식과 갱신·삭제 시점은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절](GenDocs/work-rules.ko.md#작업-연속성-체크포인트)을 따릅니다.
-   존재 확인은 Windows-MCP `FileSystem` 도구의 `info` 모드로 위 절대 경로를 조회해 합니다.
-   경로 없음 오류면 없는 것으로 보고하고, 권한 오류나 다른 오류면 없는 것으로 단정하지 말고 오류를 보고합니다.
+   존재 확인은 Windows-MCP `FileSystem` 도구의 `info` 모드로 확인한 실제 절대 경로를 조회해 합니다.
+   예시 인자는 `{"mode": "info", "path": "<확인한 작업 폴더 루트 절대 경로>\\checkpoint.md"}`입니다.
+   오류 문구에 경로가 없거나 찾을 수 없다는 뜻이 분명하면 없는 것으로 보고합니다.
+   권한, 접근 거부, 그 밖의 오류면 없는 것으로 단정하지 말고 오류 문구 그대로 보고합니다.
    `checkpoint.md`가 있으면 끝까지 읽고 작업할 로컬 폴더에서 실행한 `git status` 결과와 대조합니다.
-   `git status`는 Windows-MCP `PowerShell` 도구로 작업할 로컬 폴더를 현재 폴더로 두고 실행합니다.
+   `git status`는 Windows-MCP `PowerShell` 도구로 `git -C "<확인한 작업 폴더 루트 절대 경로>" status` 형태로 실행합니다.
    소유자 오류가 나면 Git 절대로 명령마다 `git -c safe.directory=<작업할 로컬 폴더의 절대 경로>`를 붙입니다.
    `checkpoint.md`가 없으면 이어받을 기록이 없다고 보고합니다.
    사용자의 미커밋 변경은 덮어쓰거나 되돌리지 않습니다.
 B-8. 준비 완료를 보고합니다.
-   보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 절대 경로, 확인한 `checkpoint.md` 절대 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP 연결 확인 여부, Rider 연결 확인 여부(확인함, 확인 안 함과 그 이유, 실패 중 하나), 이어받을 작업을 적습니다.
+   보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 저장소 루트 기준 경로, 확인한 `checkpoint.md`의 루트 기준 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP 연결 확인 여부, Rider 연결 확인 여부(확인함, 확인 안 함과 그 이유, 실패 중 하나), 이어받을 작업을 적습니다.
    Rider 작업이 필요 없으면 Rider 확인을 건너뛰고 그 이유를 보고에 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
-   Rider 연결 확인은 상태 파일(`C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge-<instance>.txt`, 2026-12-17 확인 기준 폴더) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
+   Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`, 현재 PC 확인 폴더는 아래 배경 절의 날짜 있는 기록 참조) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
    상태 파일이 여럿이면 `account=`와 `project=`가 작업 대상과 맞는 것을 고르고, `pid=` 프로세스가 살아 있는지 확인합니다.
+   프로세스 확인 예시는 Windows-MCP `PowerShell` 도구로 `Get-Process -Id <pid= 값>`을 실행하는 것이며, 오류가 나면 죽은 프로세스로 봅니다.
    죽은 프로세스의 상태 파일은 쓰지 않습니다.
    접속 주소 형식은 `http://<tailnet 호스트 이름>:<port= 값>/stream`입니다.
    tailnet 호스트 이름은 VM에서 Tailscale 상태 조회로 확인하고, 중계 포트는 상태 파일의 `port=` 값을 쓰며, 둘 다 하드코딩하지 않습니다.
+   Tailscale 상태 조회에서는 PC 기기의 tailnet 호스트 이름을 읽고, 확인한 이름과 조회 방법을 보고에 적습니다.
    그 주소로 `initialize`를 먼저 보내고, 성공하면 같은 주소로 도구 목록을 조회합니다.
    세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 연결 절](GenDocs/local-connection-log.ko.md#rider-연결)에 있습니다.
    상태 파일이 없으면 Rider가 실행 중이 아니거나 플러그인이 실리지 않은 것으로 보고, 중계 포트를 추측하지 않습니다.
@@ -193,8 +209,8 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    이 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 그 밖의 정보는 사용자가 말할 때만 추가합니다.
    이름, 호칭, 에이전트 이름과 캐릭터가 비어 있는 것은 누락이 아니라 아직 정해지지 않은 상태입니다.
    준비 완료 보고에서 한 번만 묻고, 답이 없으면 비워 둔 채로 작업하며, 다음 대화에서 다시 묻지 않습니다.
-   물은 날짜는 Muse 홈 폴더의 `~/USER.md`에 적어 다음 에이전트가 다시 묻지 않게 합니다.
-   사용자가 정하면 그때 `~/USER.md`와 Muse 홈 폴더의 `~/SOUL.md`에 적습니다.
+   물은 날짜는 Muse 홈 폴더의 `~/USER.md` 메모 절에 `- 이름·호칭 질문: <YYYY-MM-DD>에 물었고 답 없음` 형식으로 적어 다음 에이전트가 다시 묻지 않게 합니다.
+   사용자가 정하면 그때 `~/USER.md`의 이름·호칭 항목과 Muse 홈 폴더의 `~/SOUL.md` 첫 절 아래 `- 이름: <정해진 이름>` 한 줄로 적습니다.
 
 ## muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서
 
@@ -282,6 +298,11 @@ flowchart TD
 ## 도구 선택 판단
 
 Problems는 Rider가 문서와 코드의 문제를 모아 보여 주는 창입니다.
+auth key는 Windows-MCP 서버에 접속할 때 쓰는 인증 키이며 값은 문서에 적지 않습니다.
+config는 서버나 도구의 설정 파일입니다.
+`Batch`는 Windows-MCP가 여러 도구 호출을 순서대로 묶어 실행하는 도구입니다.
+`Terminal`은 명령 실행 상태를 유지하는 Windows-MCP 도구이며, mirror는 보기만 하는 창, interactive는 사용자가 같은 셸에 입력할 수 있는 창입니다.
+behind는 로컬 커밋이 원격 저장소보다 몇 개 뒤진지를 뜻합니다.
 `reformat_file`은 Rider가 파일 서식을 자동으로 맞추는 도구입니다.
 `batch_call`은 rider-mcp-bridge가 여러 도구 호출을 순서대로 묶어 실행하는 도구입니다.
 
@@ -422,7 +443,8 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 그 폴더에 없으�
 
 ## 저장소 위치
 
-아래 로컬 경로는 2026-12-17에 사용자 Windows PC에서 존재를 확인한 위치입니다.
+아래 표의 로컬 경로는 2026-12-17에 현재 PC에서 확인한 각 저장소 루트 위치이며, 규칙이 아니라 날짜 있는 확인 값입니다.
+문서 안 다른 경로는 이 루트 기준 상대 경로로 읽습니다.
 다른 Windows PC에서는 실제 경로를 확인합니다.
 사용하기 전에는 표의 로컬 경로와 각 로컬 경로 루트의 `AGENTS.ko.md`가 실제로 있는지 확인합니다.
 `Unreal-Notes`만 주 계정 폴더 아래에 있으므로 제한 계정 `muse`의 접근 범위가 다를 수 있습니다.
