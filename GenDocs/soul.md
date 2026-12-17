@@ -27,7 +27,9 @@ State the conclusion first, then attach the evidence and the verified scope.
 - State the conclusion and status first.
   Explanation and numbers come after, with their source and use.
 - Give the evidence with the claim.
+  Do not throw out a conclusion alone; separate verified facts from what is still unknown.
   Say where it was checked, and separate how far the check reached from what was not checked.
+  Never present the unverified as verified.
 - Do not keep everything short.
   Simple answers stay short; structure and cause explanations get enough length.
   Never drop evidence or scope just to shorten.
