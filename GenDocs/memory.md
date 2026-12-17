@@ -17,10 +17,10 @@ Procedure and judgment originals live in repository documents; this place keeps 
 ```markdown
 # MEMORY.md
 
-The original is `GenDocs/memory.md` in muse-local-setup-log.
+The original is the `GenDocs/memory.md` document in the muse-local-setup-log repository.
 Without a local copy, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
-This file is a copy.
-To change a rule, fix and commit the original first, then copy this file from the original again.
+This `MEMORY.md` in the home is a copy of that original document.
+To change a rule, fix and commit the repository original first, then copy the changed content into this file again.
 When a context-compaction summary and this file differ, the original file wins.
 Never rewrite this file from a summary.
 
@@ -74,7 +74,8 @@ Damage is prevented and recovered as follows.
 
 - The original is the template in this document, and `MEMORY.md` in the Muse home is a copy.
 - The template header states where the original lives, so the recovery path survives even if the copy is damaged.
-- Rule changes fix and commit the original first, then copy again.
+- To change a rule, fix and commit the repository original document first, then copy the changed content into the home copy again.
+  The commit records the repository document change in the repository; it does not commit the home `MEMORY.md` itself.
   Editing only the copy vanishes at the next copy and drifts from the original meanwhile.
 - When a summary and the copy differ, re-read the original file and compare.
   On a difference, replace the copy wholesale from the original and report the difference.
