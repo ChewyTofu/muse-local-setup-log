@@ -555,6 +555,8 @@ hash-registry/
   Hash registry files, split per repository and audience. The hash tool original is the `src/HashId` module in WindowsMcpCs.
 .gitignore
   Excludes `.idea/` and other Rider and .NET byproducts.
+.gitattributes
+  The line-ending policy shared by the four local folders. Text files are fixed to LF.
 ```
 
 - `.idea/` is local configuration created by Rider and is not committed.
@@ -600,6 +602,9 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
 - If no identity is configured, do not change the global config; add `-c user.name=Muse -c user.email=muse@localhost` to the commit command only.
   Recent commits are authored by `Muse <muse@localhost>`.
 - Do not change the global git config on your own.
+- The `.gitattributes` file at each local folder root is the source of the line-ending policy.
+  Text files are fixed to LF in both the repository and the working tree, only `.bat` and `.cmd` files keep CRLF, and binary files are never converted.
+  Do not leave line endings to personal git settings such as `core.autocrlf`.
 - Amending a commit that is already on the remote makes the branch diverge and requires a force push.
 - Amend only when instructed, and report that result.
 - The user reviews and pushes themselves.

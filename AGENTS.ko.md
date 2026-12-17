@@ -552,6 +552,8 @@ hash-registry/
   해시 등록 파일을 저장소별, 대상별로 둡니다. 해시 도구 원본은 WindowsMcpCs의 `src/HashId` 모듈입니다.
 .gitignore
   `.idea/` 등 Rider와 .NET 부산물을 제외합니다.
+.gitattributes
+  네 로컬 폴더 공통 줄바꿈 정책입니다. 텍스트 파일은 LF로 고정합니다.
 ```
 
 - `.idea/`는 Rider가 만드는 로컬 설정이며 커밋하지 않습니다.
@@ -596,6 +598,9 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 WindowsMcpCs, rider-mcp-bridge, 
 - 신원이 없으면 전역 설정을 바꾸지 말고 커밋 명령에만 `-c user.name=Muse -c user.email=muse@localhost`를 붙입니다.
   최근 커밋의 작성자는 `Muse <muse@localhost>`입니다.
 - 전역 git 설정을 임의로 바꾸지 않습니다.
+- 줄바꿈 정책의 원본은 각 로컬 폴더 루트의 `.gitattributes`입니다.
+  텍스트 파일은 저장소와 작업 트리 모두 LF로 고정하고, `.bat`과 `.cmd`만 CRLF로 두며, 바이너리 파일은 변환하지 않습니다.
+  줄바꿈을 `core.autocrlf` 같은 개인 git 설정에 맡기지 않습니다.
 - 이미 원격에 올라간 커밋을 amend하면 원격과 갈라져 강제 push가 필요해집니다.
 - amend는 지시가 있을 때만 하고, 그 결과를 보고합니다.
 - push는 사용자가 확인한 뒤 직접 합니다.
