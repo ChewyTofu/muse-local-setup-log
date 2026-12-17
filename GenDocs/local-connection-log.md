@@ -53,8 +53,9 @@ reports what is missing and waits for the user.
 
 Windows MCP can run arbitrary commands, so it never runs under the main user
 account. Folder ACLs on the `muse` account are the outer boundary.
-The config is `C:\Users\Muse\.windows-mcp\config.toml` in the restricted
-account's folder.
+The config is `.windows-mcp\config.toml` under the restricted account's home;
+the path verified on 2026-12-18 is `C:\Users\Muse\.windows-mcp\config.toml`.
+On another PC or account, check the actual home folder first.
 The server and `windows-mcp-cs auth` must run in a restricted-account terminal
 to read and write that config.
 Run from the main account, they see a different config in the main account's
@@ -183,8 +184,9 @@ firewall.
    Serve is on and its proxy target port matches the config port.
    A 401 from running it under the restricted account is not evidence that
    Serve is off.
-4. In the config `C:\Users\Muse\.windows-mcp\config.toml`, check only the
-   transport, host, port, excluded tools, active mode, and whether an auth key
+4. In the config under the restricted account's home (`.windows-mcp\config.toml`),
+   check only the transport, host, port, excluded tools, active mode, and
+   whether an auth key
    exists. Do not print the key value, and do not rewrite the whole config.
 5. On the Rider side, check in order: the state file exists, `port=` is not
    `stopped`, the `pid=` process is alive, and which account Rider runs under.

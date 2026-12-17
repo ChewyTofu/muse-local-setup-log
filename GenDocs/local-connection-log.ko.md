@@ -50,7 +50,8 @@ VM 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`입
 Windows MCP는 임의의 명령을 실행할 수 있으므로 주 사용자 계정으로
 실행하지 않습니다.
 `muse` 계정의 접근 범위는 폴더 ACL이 바깥 경계입니다.
-config는 제한 계정 폴더의 `C:\Users\Muse\.windows-mcp\config.toml`입니다.
+config는 제한 계정 홈 아래 `.windows-mcp\config.toml`이며, 2026-12-18 확인 경로는 `C:\Users\Muse\.windows-mcp\config.toml`입니다.
+다른 PC나 다른 계정에서는 실제 홈 폴더를 먼저 확인합니다.
 서버와 `windows-mcp-cs auth`는 제한 계정 터미널에서 실행해야 이 config를
 읽고 씁니다.
 주 계정에서 실행하면 주 계정 폴더의 다른 config를 보게 됩니다.
@@ -161,7 +162,7 @@ client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --hos
 3. 주 계정 터미널에서 `tailscale serve status`로 Serve가 켜져 있고
    프록시 대상 포트가 config의 포트와 같은지 확인합니다.
    제한 계정에서 실행한 401 오류는 Serve가 꺼졌다는 증거가 아닙니다.
-4. config `C:\Users\Muse\.windows-mcp\config.toml`에서 transport, host,
+4. 제한 계정 홈 아래 config(`.windows-mcp\config.toml`)에서 transport, host,
    port, 제외 도구, 활성 모드와 auth key 존재 여부만 확인합니다.
    키 값은 출력하지 않고, config를 통째로 다시 쓰지 않습니다.
 5. Rider 쪽이면 상태 파일이 있는지, `port=`가 `stopped`가 아닌지,
