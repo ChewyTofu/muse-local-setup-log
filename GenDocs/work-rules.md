@@ -84,7 +84,7 @@ Write `none` instead of leaving an item empty.
 ### When to read
 
 - When starting work, first check whether `checkpoint.md` exists in the local folder being worked on.
-  If the local folder being worked on is not decided yet, check all six root-relative paths in the location table.
+  If the local folder being worked on is not decided yet, check all four root-relative paths in the location table.
 - If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on and with the actual file state.
   If `checkpoint.md` and the actual state differ, take the actual files and the `git status` result as the evidence, report the difference, and then correct `checkpoint.md` to the actual state.
 - If `checkpoint.md` does not exist, report that there is no record to take over, and create `checkpoint.md` before starting long work.

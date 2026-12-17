@@ -29,7 +29,7 @@ During bootstrap after a memory reset, follow the step A and step B order in mus
 3. Read `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections.
    The minimum reading path is set by the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md, and it does not mean reading the documents in full.
 4. Check whether `checkpoint.md` exists at the path for the local folder being worked on in the checkpoint location table below.
-   If the local folder being worked on is not decided yet, check all six paths in the table.
+   If the local folder being worked on is not decided yet, check all four paths in the table.
    If `checkpoint.md` exists, read it to the end and compare it with the `git status` result run in the local folder being worked on before taking the work over.
    If `checkpoint.md` does not exist, report that there is no record to take over and start fresh.
 5. If any document above cannot be read, do not start work; stop and report, naming the root-relative path of the document that could not be read and the actual absolute path checked.
