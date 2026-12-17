@@ -8,68 +8,68 @@
 
 ## Mandatory rule before starting work
 
-- Before starting work in any of the four repositories, read this `AGENTS.md` first.
-- Then read the [work rules](GenDocs/work-rules.md) and the target repository's `AGENTS.md`.
-- Do not create or edit files before reading these three documents.
+- Before starting work in any of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, read `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) first.
+- Then read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of the local folder being worked on.
+- Do not create or edit files before reading muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on.
 - The same applies to writing documents.
 - Memory, summaries, and earlier conversations do not replace the common documentation rules.
-- When delegating work to another agent, state in the instruction that these three documents must be read first.
-- Even if the instruction omits that, the delegated agent still reads them first under this rule.
+- When delegating work to another agent, state in the instruction that muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on must be read first.
+- Even if the instruction omits the reading order, the delegated agent still reads muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and AGENTS.md at the root of the local folder being worked on first.
 - Do not claim the documentation rules were followed if they were not read.
 
 ## Bootstrap after a memory reset
 
-An agent whose memory was reset starts from this document alone.
+An agent whose memory was reset starts from `AGENTS.md` at the root of the muse-local-setup-log local folder (`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) alone.
 It defines itself and finishes preparing to work in this order.
-This bootstrap prepares work in the four repositories.
-For other projects, follow that project's rules first.
+This bootstrap prepares work in the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+For projects outside Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes, follow the rules document at the root of the project being worked on first.
 
-Relative links open only inside this repository.
-Without the repository, fetch the same documents from the GitHub addresses below.
-The PC local copy is the original and GitHub can be stale until the user pushes, so prefer local when it exists.
+Relative links in muse-local-setup-log/AGENTS.md open only inside the muse-local-setup-log local folder.
+Without the muse-local-setup-log local folder, fetch the documents with the same names from the GitHub addresses below.
+The muse-local-setup-log local folder on the user's Windows PC is the original and the muse-local-setup-log GitHub repository can be stale until the user pushes, so prefer the muse-local-setup-log local folder when it exists.
 
-- SOUL template: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.md`
-- MEMORY template: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md`
-- Work rules: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.md`
+- muse-local-setup-log/GenDocs/soul.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.md`
+- muse-local-setup-log/GenDocs/memory.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md`
+- muse-local-setup-log/GenDocs/work-rules.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.md`
 
-1. Read this `AGENTS.md` to the end.
-2. Copy only the code block in the [SOUL.md template](GenDocs/soul.md) into `SOUL.md` in the Muse home.
-   Do not copy the whole document.
-3. Copy only the code block in the [MEMORY.md template](GenDocs/memory.md) into `MEMORY.md` in the Muse home.
-   Do not copy the whole document.
-4. If an existing `SOUL.md` or `MEMORY.md` has content, do not overwrite it.
-   Report the difference from the template first, and merge only after the user confirms.
-   Replace it directly only when it is empty or holds nothing but the default template.
-5. Read the two copied files back and check they match the templates.
-   Copies may load only from the next conversation, so do not claim they apply to this one; report that instead.
-6. Read the [work rules](GenDocs/work-rules.md) and the target repository's `AGENTS.md`.
-   For the original document per task, follow the link table in the MEMORY template.
-7. If work is being taken over, compare the work-continuity record with `git status`.
+1. Read muse-local-setup-log/AGENTS.md to the end.
+2. Copy only the code block in [muse-local-setup-log/GenDocs/soul.md](GenDocs/soul.md) into `~/SOUL.md` in the Muse home folder.
+   Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
+3. Copy only the code block in [muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md) into `~/MEMORY.md` in the Muse home folder.
+   Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
+4. If an existing `~/SOUL.md` or `~/MEMORY.md` in the Muse home folder has content, do not overwrite it.
+   Report the difference from the code block in muse-local-setup-log/GenDocs/soul.md or muse-local-setup-log/GenDocs/memory.md first, and merge only after the user confirms.
+   Replace `~/SOUL.md` or `~/MEMORY.md` directly only when the file is empty or holds nothing but the default template.
+5. Read `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder back and check they match the code blocks in muse-local-setup-log/GenDocs/soul.md and muse-local-setup-log/GenDocs/memory.md.
+   `~/SOUL.md` and `~/MEMORY.md` may load only from the next conversation, so do not claim they apply to the current conversation; report that instead.
+6. Read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) and `AGENTS.md` at the root of the local folder being worked on.
+   For the original document per task, follow the Purpose and reading order section of muse-local-setup-log/AGENTS.md.
+7. If work is being taken over, compare `checkpoint.md` at the root of the local folder being worked on with the `git status` result run in that local folder.
    Do not overwrite or revert the user's uncommitted changes.
-   Layout and format follow the [work-continuity record in the MEMORY.md template](GenDocs/memory.md#work-continuity-record).
+   Layout and format follow the [Work-continuity record section of muse-local-setup-log/GenDocs/memory.md](GenDocs/memory.md#work-continuity-record).
 8. Report that preparation is complete.
-   The report states whether copying happened, which documents were actually read, whether the PC and Rider connections were checked, and what work is being taken over.
-   If a connection is down, follow the check order in the [local connection log](GenDocs/local-connection-log.md), and do not start PC work before checking.
+   The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the absolute paths of documents actually read, whether the Windows-MCP and Rider connections to the user's Windows PC were checked, and what work is being taken over.
+   If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md), and do not start work on the user's Windows PC before checking.
 
-## Purpose and reading order
+## Purpose and reading order of muse-local-setup-log/AGENTS.md
 
-- This document is for agents.
-- The user-facing introduction and document list live in `README.md`.
-- Documents in this repository must be understandable without an agent's prior knowledge or memory of earlier conversations.
+- muse-local-setup-log/AGENTS.md is for agents.
+- The user-facing introduction and document list live in muse-local-setup-log/README.md.
+- Documents in the muse-local-setup-log local folder must be understandable without an agent's prior knowledge or memory of earlier conversations.
 - If content can only be interpreted with prior knowledge, add that background to the document.
 - Separate dated records from current rules.
 - A dated record describes the state when it was checked and must not be stated as the current state.
 
 An agent starting new work reads in this order.
 
-1. Read this `AGENTS.md` for the common rules and overall structure.
-2. Read the [work rules](GenDocs/work-rules.md) for the top-level work rules that apply to every repository.
-3. Read the target repository's `AGENTS.md` for that repository's own rules.
-4. Read the matching `GenDocs/` document for the topic.
-   For the PC connection, read the [local connection log](GenDocs/local-connection-log.md).
-   For Rider inspections, read [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
-   Read the tools log and connector catalog only as dated snapshots.
-5. Before committing, check the [verification checklist](GenDocs/verification-checklist.md).
+1. Read muse-local-setup-log/AGENTS.md for the common documentation rules and the overall structure of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+2. Read [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) for the top-level work rules that apply to Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+3. Read `AGENTS.md` at the root of the local folder being worked on for that local folder's own rules.
+4. Read the matching muse-local-setup-log/GenDocs/ document for the topic.
+   For the connection to the user's Windows PC, read [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
+   For Rider inspections, read [muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md](GenDocs/troubleshooting/rider-troubleshooting.md).
+   Read muse-local-setup-log/GenDocs/muse-tools-log.md and muse-local-setup-log/GenDocs/muse-connectors-log.md only as dated snapshots.
+5. Before committing, check [muse-local-setup-log/GenDocs/verification-checklist.md](GenDocs/verification-checklist.md).
 
 If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
@@ -77,8 +77,8 @@ Report verified facts and unverified scope separately, and fix stale documents w
 
 ## The whole picture
 
-An agent given only this document starts from the picture below.
-Connection details are in the [local connection log](GenDocs/local-connection-log.md).
+An agent given only muse-local-setup-log/AGENTS.md starts from the picture below.
+Connection details are in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
 
 ```mermaid
 flowchart LR
@@ -87,8 +87,8 @@ flowchart LR
     Win --> PC["Windows PC<br/>desktop, commands, files"]
     Muse -->|"per-instance relay"| Rider["Rider + rider-mcp-bridge<br/>(instance per account)"]
     Rider --> Proj["Open projects<br/>solutions, docs, code"]
-    Muse --> Docs["This repository AGENTS<br/>common-rules entry point"]
-    Docs --> Repos["Four repositories<br/>Windows-MCP, rider-mcp-bridge<br/>setup-log, Unreal-Notes"]
+    Muse --> Docs["muse-local-setup-log/AGENTS.md<br/>common documentation rules entry point"]
+    Docs --> Repos["Four local folders<br/>Windows-MCP, rider-mcp-bridge<br/>muse-local-setup-log, Unreal-Notes"]
 ```
 
 ## Why it is built this way
@@ -97,9 +97,9 @@ flowchart LR
 - PC work runs as the limited account `muse`, so folder ACLs form the safety boundary.
 - Windows-MCP has an authorization layer so each tool can be allowed, gated by approval, or denied.
 - Rider can be open for several accounts and projects, so relays are per instance and logs are per project.
-- Common rules live only in this repository, and other repositories only link to them.
+- Common documentation rules live only in muse-local-setup-log/AGENTS.md, and documents in the Windows-MCP, rider-mcp-bridge, and Unreal-Notes local folders only link to muse-local-setup-log/AGENTS.md.
   That keeps copies from drifting apart.
-- Korean documents are the source, and English documents are kept in sync.
+- Korean documents (`*.ko.md`) are the source, and English documents (`*.md`) are kept in sync.
 - The user pushes, installs plugins, and restarts servers.
   The agent commits only, and reports live application separately.
 
@@ -107,8 +107,8 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["1. Read this AGENTS"] --> B["2. Read the work rules"]
-    B --> C["3. Read the target repository AGENTS"]
+    A["1. Read muse-local-setup-log/AGENTS.md"] --> B["2. Read muse-local-setup-log/GenDocs/work-rules.md"]
+    B --> C["3. Read AGENTS.md at the root of the local folder being worked on"]
     C --> D["4. Check git status and real state"]
     D --> E{"Does the next step<br/>depend on a result?"}
     E -->|"No"| F["Run once as a batch"]
@@ -132,15 +132,15 @@ flowchart TD
 
 ## Choosing tools
 
-| Task                                       | First tool                   | How to decide                                                       |
-|--------------------------------------------|------------------------------|---------------------------------------------------------------------|
-| PC files, commands, screen checks          | Windows-MCP                  | It runs inside the limited-account boundary.                        |
-| Several PC steps in order                  | Windows-MCP `Batch`          | Batch only when steps can be decided in advance.                    |
-| Long commands, kept folder and environment | Windows-MCP `Terminal`       | Open a session only when state must persist.                        |
-| Several files at once                      | Bundled file transfer        | Do not call once per file; verify integrity by hash after transfer. |
-| Rider projects, builds, configurations     | Rider tools and `batch_call` | Distinguish account, instance, and project first.                   |
-| Markdown problem checks                    | Rider Problems window        | An empty result alone does not prove no problems.                   |
-| Document formatting                        | Manual alignment             | `reformat_file` cannot handle Solution Items documents.             |
+| Task                                         | First tool                     | How to decide                                                         |
+| -------------------------------------------- | ------------------------------ | --------------------------------------------------------------------- |
+| PC files, commands, screen checks            | Windows-MCP                    | It runs inside the limited-account boundary.                          |
+| Several PC steps in order                    | Windows-MCP `Batch`            | Batch only when steps can be decided in advance.                      |
+| Long commands, kept folder and environment   | Windows-MCP `Terminal`         | Open a session only when state must persist.                          |
+| Several files at once                        | Bundled file transfer          | Do not call once per file; verify integrity by hash after transfer.   |
+| Rider projects, builds, configurations       | Rider tools and `batch_call`   | Distinguish account, instance, and project first.                     |
+| Markdown problem checks                      | Rider Problems window          | An empty result alone does not prove no problems.                     |
+| Document formatting                          | Manual alignment               | `reformat_file` cannot handle Solution Items documents.               |
 
 - `Batch` and `batch_call` are independent.
   Neither batch can contain the other side's tools.
@@ -149,7 +149,7 @@ flowchart TD
 - Do not impose a result size limit without instruction.
   When a limit is needed, the caller decides it after stating the reason.
 - Do not guess tool argument names.
-  Follow [Common documentation rules](#common-documentation-rules) for where the source is.
+  Follow the [Common documentation rules section of muse-local-setup-log/AGENTS.md](#common-documentation-rules) for where the tool description and argument schema source is.
 - Do not hardcode ports or paths.
   Read the Rider relay port from the instance state file.
 
@@ -157,17 +157,17 @@ flowchart TD
 
 When rules conflict, the rule higher in the following order wins.
 
-1. The [work rules](GenDocs/work-rules.md) are the top-level execution, verification, and reporting rules for every repository.
-2. The common documentation rules and the Git section of this `AGENTS.md` come next.
-3. The repository-specific rules in each repository's `AGENTS.md` come next.
+1. [muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md) holds the top-level execution, verification, and reporting rules for the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+2. The Common documentation rules section and the Git section of muse-local-setup-log/AGENTS.md come next.
+3. The local-folder-specific rules in `AGENTS.md` at the root of the local folder being worked on come next.
 
-The work rules delegating the common git rules to the Git section of this document is not a conflict.
-In that case, apply the Git section as a level 2 rule.
-Each repository `AGENTS` links to the level 1 and level 2 rules above and adds only its own repository-specific rules.
-Do not copy common rules into other repositories.
-The Korean link for other repositories is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
-The English link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
-If the repository or default branch changes, first verify that these addresses match the actual remote.
+muse-local-setup-log/GenDocs/work-rules.md delegating the common git rules to the Git section of muse-local-setup-log/AGENTS.md is not a conflict.
+In that case, apply the Git section of muse-local-setup-log/AGENTS.md as a level 2 rule.
+`AGENTS.md` at the root of the Windows-MCP, rider-mcp-bridge, and Unreal-Notes local folders links to muse-local-setup-log/GenDocs/work-rules.md (level 1) and muse-local-setup-log/AGENTS.md (level 2) and adds only that local folder's own rules.
+Do not copy common documentation rules into documents in the Windows-MCP, rider-mcp-bridge, and Unreal-Notes local folders.
+The Korean muse-local-setup-log/AGENTS.ko.md link for documents in the Windows-MCP, rider-mcp-bridge, and Unreal-Notes local folders is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`.
+The English muse-local-setup-log/AGENTS.md link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
+If the muse-local-setup-log GitHub repository or its default branch changes, first verify that the muse-local-setup-log/AGENTS.ko.md and muse-local-setup-log/AGENTS.md addresses match the actual GitHub remote repository.
 
 ## Background
 
@@ -175,9 +175,9 @@ If the repository or default branch changes, first verify that these addresses m
 - Tailscale connects the VM and the user's Windows PC so work can happen on that PC.
 - Windows-MCP provides the desktop tools and command execution on the PC.
 - The rider-mcp-bridge plugin provides the Rider tools and relay.
-- The connection setup and cautions live in the [local connection log](GenDocs/local-connection-log.md).
-- This document alone is not enough to rebuild the whole connection.
-- Read that document first when changing or recovering the connection.
+- The connection setup and cautions live in [muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md).
+- muse-local-setup-log/AGENTS.md alone is not enough to rebuild the whole connection.
+- Read muse-local-setup-log/GenDocs/local-connection-log.md first when changing or recovering the connection.
 
 The PC has a main account, `chewy_tofu`, and a restricted account, `Muse`.
 Running Windows-MCP and the working Rider under the restricted `Muse` account is the safety boundary.
@@ -186,14 +186,14 @@ GUI tools that directly manipulate the screen can also manipulate apps running u
 So do not claim that the account boundary restricts every action.
 Never put secret values such as auth keys in documents, chat, or logs.
 
-There are four managed repositories.
-Read each repository's `README` and `AGENTS` for its detailed structure and own rules.
+The managed local folders are the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+Read `README.md` and `AGENTS.md` at the root of each local folder for that local folder's detailed structure and own rules.
 
 - `Windows-MCP`: a fork providing PC desktop tools, command execution, file transfer, per-tool authorization, and a config GUI.
 - `rider-mcp-bridge`: a plugin extending Rider's built-in MCP Server.
   It provides per-instance relay, build diagnostics, solution and run configuration tools, `batch_call`, and a call log.
-- `muse-local-setup-log`: this repository.
-  It holds the common documentation rules, the top-level work rules, the connection log, and dated snapshots.
+- `muse-local-setup-log`: the local folder containing muse-local-setup-log/AGENTS.md.
+  The muse-local-setup-log local folder holds the common documentation rules in muse-local-setup-log/AGENTS.md, the top-level work rules in muse-local-setup-log/GenDocs/work-rules.md, the connection log in muse-local-setup-log/GenDocs/local-connection-log.md, and dated snapshots.
 - `Unreal-Notes`: records of questions and answers about Unreal Engine structure, plus an agent research cache.
 
 Account, instance, and project are different distinctions.
@@ -203,31 +203,31 @@ A project is the solution or folder that Rider has open.
 Two accounts or two Riders can open the same project, so state which account, instance, and project a verification result came from.
 Distinguish instances by the rider-mcp-bridge per-instance state file `rider-mcp-bridge-<instance>.txt`.
 Do not guess the account, instance, or project without reading the state file.
-Follow [Rider connection in the local connection log](GenDocs/local-connection-log.md#rider-connection) for what each state file line means and for the relay connection method.
+Follow the [Rider connection section of muse-local-setup-log/GenDocs/local-connection-log.md](GenDocs/local-connection-log.md#rider-connection) for what each state file line means and for the relay connection method.
 
 ## Common documentation rules
 
-- This document is the source for common documentation rules across projects.
-- Follow the rule authority hierarchy section above for authority and conflict precedence.
+- muse-local-setup-log/AGENTS.md is the source for common documentation rules across the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+- Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md for authority and conflict precedence.
 
 Document roles are separated as follows.
 Do not write the same content in two documents.
 Write it in one source document and link to it from the others.
 
-| Document                   | Contains                                                                                 | Does not contain                                            | Edited by                                     |
-|----------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------|
-| `README`                   | User-facing introduction and full document list                                          | Agent rules, procedures, checklist items                    | Agent, English synced after the Korean source |
-| `AGENTS`                   | Agent entry point, reading order, authority hierarchy, structure, and working boundaries | User-facing introduction, topic procedures, checklist items | Agent, English synced after the Korean source |
-| `GenDocs/` topic documents | Explanation, records, and procedures for one topic                                       | Other topics, copies of rule sources                        | Agent, verified facts only                    |
-| `verification`             | Verification procedure and interpretation of its results                                 | Pre-commit item list, problem causes and workarounds        | Agent, updated after actual verification      |
-| `verification-checklist`   | Items to check before committing                                                         | Work rules, detailed verification procedure                 | Agent, English synced after the Korean source |
-| `troubleshooting/`         | Causes and workarounds for verified problems                                             | General usage, update criteria, conversion scope            | Agent, reproduced or verified problems only   |
-| `upstream-log`             | Whether upstream changes were adopted, and why                                           | Upstream code explanation, undecided adoption plans         | Agent, after the adoption decision            |
-| `work-rules`               | Top-level execution, verification, and reporting rules for every repository              | User-facing introduction, repository-specific rules         | Agent, only when a top-level rule changes     |
+| Document                                                                                            | Contains                                                                                   | Does not contain                                              | Edited by                                       |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------- |
+| `README.ko.md` and `README.md` at the root of each local folder                                     | User-facing introduction and full document list                                            | Agent rules, procedures, checklist items                      | Agent, English synced after the Korean source   |
+| `AGENTS.ko.md` and `AGENTS.md` at the root of each local folder                                     | Agent entry point, reading order, authority hierarchy, structure, and working boundaries   | User-facing introduction, topic procedures, checklist items   | Agent, English synced after the Korean source   |
+| `GenDocs/` topic documents in each local folder                                                     | Explanation, records, and procedures for one topic                                         | Other topics, copies of rule sources                          | Agent, verified facts only                      |
+| `GenDocs/verification.ko.md` and `GenDocs/verification.md` in each local folder                     | Verification procedure and interpretation of its results                                   | Pre-commit item list, problem causes and workarounds          | Agent, updated after actual verification        |
+| `GenDocs/verification-checklist.ko.md` and `GenDocs/verification-checklist.md` in each local folder | Items to check before committing                                                           | Work rules, detailed verification procedure                   | Agent, English synced after the Korean source   |
+| `GenDocs/troubleshooting/` documents in each local folder                                           | Causes and workarounds for verified problems                                               | General usage, update criteria, conversion scope              | Agent, reproduced or verified problems only     |
+| `GenDocs/upstream-log.ko.md` and `GenDocs/upstream-log.md` in each local folder                     | Whether upstream changes were adopted, and why                                             | Upstream code explanation, undecided adoption plans           | Agent, after the adoption decision              |
+| muse-local-setup-log/GenDocs/work-rules.ko.md and muse-local-setup-log/GenDocs/work-rules.md        | Top-level execution, verification, and reporting rules for every repository                | User-facing introduction, repository-specific rules           | Agent, only when a top-level rule changes       |
 
-- The table above separates roles for documents that exist.
-- Not every repository has every kind of document.
-- For example, this repository has no `verification` or `upstream-log`.
+- The document-role table in muse-local-setup-log/AGENTS.md separates roles for documents that exist.
+- Not every one of the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes has every kind of document.
+- For example, the muse-local-setup-log local folder has no `GenDocs/verification.md` or `GenDocs/upstream-log.md`.
 - Related Markdown documents include the note `> This project was built 100% by AI.`
 - Every managed document states its audience right after the AI note.
 - User-facing documents say `> Audience: this document is for users.` and agent-facing documents say `> Audience: this document is for agents.`
@@ -259,49 +259,49 @@ Write it in one source document and link to it from the others.
 - When asked to list everything, do not shorten the list with "etc."
 - In every project, put generated and topic documents under `GenDocs/`.
 - In a fork with an upstream README, put them under `.github/GenDocs/`.
-- Put troubleshooting documents under the matching `GenDocs/troubleshooting/`.
-- Each project `AGENTS` states that project's actual `GenDocs` location.
-- In a `.slnx`, register each document under a folder matching its actual path.
+- Put troubleshooting documents under `GenDocs/troubleshooting/` in the local folder being worked on.
+- `AGENTS.md` at the root of each local folder states that local folder's actual `GenDocs/` location.
+- In a document-registration `.slnx` solution file, register each document under a folder matching its actual path.
 - For example, `GenDocs/` documents go under `/GenDocs/`, and `.github/GenDocs/` documents go under `/.github/GenDocs/`.
 - Do not put every document under `/Solution Items/`.
 - Rider then hides the actual folders and shows only filenames, flattened.
-- Documents at the repository root may stay under `/Solution Items/`.
-- Do not list verification checklist items in the `AGENTS` body.
-- Keep the checklist in a separate document under `GenDocs/`, and put only a link to it in `AGENTS`.
-- In a fork, the separated checklist also lives under `.github/GenDocs/`.
-- When changing checklist items, edit the separated Korean document first, then match the English document.
-- Common work rules, such as status polling intervals, live in this repository's `GenDocs/work-rules.ko.md` and `GenDocs/work-rules.md`.
-- Other projects link to those rules instead of copying them.
+- Documents at the root of a local folder may stay under `/Solution Items/` in the document-registration `.slnx` solution file.
+- Do not list verification checklist items in the body of `AGENTS.md` at the root of a local folder.
+- Keep the verification checklist in `GenDocs/verification-checklist.md` in each local folder, and put only a link to `GenDocs/verification-checklist.md` in `AGENTS.md` at the root of that local folder.
+- In the Windows-MCP fork, the verification checklist also lives at `.github/GenDocs/verification-checklist.md`.
+- When changing verification checklist items, edit `GenDocs/verification-checklist.ko.md` first, then match `GenDocs/verification-checklist.md`.
+- Common work rules, such as status polling intervals, live in muse-local-setup-log/GenDocs/work-rules.ko.md and muse-local-setup-log/GenDocs/work-rules.md.
+- Documents in the Windows-MCP, rider-mcp-bridge, and Unreal-Notes local folders link to muse-local-setup-log/GenDocs/work-rules.md instead of copying the rules in muse-local-setup-log/GenDocs/work-rules.md.
 
 ## Repository locations
 
-The local paths below were confirmed to exist on this PC on 2026-12-17.
-Check the actual path on another PC.
-Before using one, verify that the local path and its `AGENTS.ko.md` actually exist.
+The local paths below were confirmed to exist on the user's Windows PC on 2026-12-17.
+Check the actual path on another Windows PC.
+Before using a local path in the table, verify that the local path and `AGENTS.ko.md` at the root of that local path actually exist.
 Only `Unreal-Notes` is under the main account folder, so the restricted `Muse` account may have different access to it.
 
-| Repository           | Local path                                               | AGENTS.ko.md                                                                             | GitHub                                                                              |
-|----------------------|----------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| Windows-MCP          | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`            | [AGENTS.ko.md](https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.ko.md)          | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                   |
-| rider-mcp-bridge     | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge` | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)     | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)         |
-| muse-local-setup-log | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`   | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md) | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log) |
-| Unreal-Notes         | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`               | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)         | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                 |
+| Repository             | Local path                                                 | AGENTS.ko.md                                                                               | GitHub                                                                                |
+| ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Windows-MCP            | `C:\Users\Muse\Desktop\Muse Work\Windows-MCP`              | [AGENTS.ko.md](https://github.com/ChewyTofu/Windows-MCP/blob/main/AGENTS.ko.md)            | [ChewyTofu/Windows-MCP](https://github.com/ChewyTofu/Windows-MCP)                     |
+| rider-mcp-bridge       | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge`   | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)       | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)           |
+| muse-local-setup-log   | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`     | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md)   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log)   |
+| Unreal-Notes           | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`                 | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)           | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                   |
 
 ## Structure
 
 - Keep `README.ko.md` and `README.md` at the repository root.
 - In a fork with an upstream README, put fork user documentation in `.github/README.ko.md` and `.github/README.md`.
-- This repository is not a fork, so its README stays at the root.
-- This repository's generated documents live under `GenDocs/`.
-- When creating a new Markdown document, add its README link and register it in `muse-local-setup-log.slnx`.
-- When moving or renaming a document, update the README, cross-links, and `.slnx` paths.
+- The muse-local-setup-log local folder is not a fork, so muse-local-setup-log/README.ko.md and muse-local-setup-log/README.md stay at the root of the muse-local-setup-log local folder.
+- Generated documents in the muse-local-setup-log local folder live under muse-local-setup-log/GenDocs/.
+- When creating a new Markdown document in the muse-local-setup-log local folder, add the new document link to muse-local-setup-log/README.md and register the new document in muse-local-setup-log/muse-local-setup-log.slnx.
+- When moving or renaming a document in the muse-local-setup-log local folder, update muse-local-setup-log/README.md, document cross-links, and muse-local-setup-log/muse-local-setup-log.slnx paths.
 - Search all documents for stale filenames and links.
 
-The current layout of this repository is as follows.
+The current layout of the muse-local-setup-log local folder is as follows.
 
 ```text
 AGENTS.ko.md / AGENTS.md
-  The common documentation rules, plus this repository's structure and working boundaries.
+  The common documentation rules, plus the structure and working boundaries of the muse-local-setup-log local folder.
 README.ko.md / README.md
   The repository introduction and the full document index.
 GenDocs/local-connection-log.ko.md / .md
@@ -314,9 +314,9 @@ GenDocs/muse-connectors-log.ko.md / .md
 GenDocs/work-rules.ko.md / .md
   The top-level execution, verification, and reporting rules for agents.
 GenDocs/soul.ko.md / .md
-  The personality and tone template to copy into SOUL.md in the Muse home, with writing rules.
+  The personality and tone template to copy into ~/SOUL.md in the Muse home folder, with writing rules.
 GenDocs/memory.ko.md / .md
-  The one-line rule template to copy into MEMORY.md in the Muse home, with writing rules and the work-continuity record layout.
+  The one-line rule template to copy into ~/MEMORY.md in the Muse home folder, with writing rules and the work-continuity record layout.
 GenDocs/verification-checklist.ko.md / .md
   Only the items to check before committing.
 GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
@@ -338,30 +338,30 @@ muse-local-setup-log.slnx
 ## Rider and MCP
 
 - Do not judge Markdown inspections by empty results from `lint_files` and similar tools alone.
-- Follow [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md) for verified problem causes and workarounds.
-- Update that document only when Rider or MCP tool behavior is verified to differ from its description, a cause and workaround are newly verified, or an existing workaround changes.
-- Do not put one-off errors or unverified guesses in that document.
+- Follow [muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md](GenDocs/troubleshooting/rider-troubleshooting.md) for verified problem causes and workarounds.
+- Update muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md only when Rider or MCP tool behavior is verified to differ from its description, a cause and workaround are newly verified, or an existing workaround changes.
+- Do not put one-off errors or unverified guesses in muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md.
 - Distinguish the actual account, instance, and project when verifying.
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.
 
 ## Verification, reporting, and failure reporting
 
-The source for verification and reporting is [Verification and reporting in the work rules](GenDocs/work-rules.md#verification-and-reporting).
-The rule against hiding failed tools and steps, skipped steps, and unverified scope is also in that section.
-Pre-commit items live only in the [verification checklist](GenDocs/verification-checklist.md) and are not repeated here.
-Verified Rider problem causes and workarounds live only in [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md).
+The source for verification and reporting is the [Verification and reporting section of muse-local-setup-log/GenDocs/work-rules.md](GenDocs/work-rules.md#verification-and-reporting).
+The rule against hiding failed tools and steps, skipped steps, and unverified scope is also in the Verification and reporting section of muse-local-setup-log/GenDocs/work-rules.md.
+Pre-commit items live only in [muse-local-setup-log/GenDocs/verification-checklist.md](GenDocs/verification-checklist.md) and are not repeated in muse-local-setup-log/AGENTS.md.
+Verified Rider problem causes and workarounds live only in [muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.md](GenDocs/troubleshooting/rider-troubleshooting.md).
 
 ## Git
 
-This section is the common git rules for every repository.
-Follow the rule authority hierarchy section above for authority.
+The Git section of muse-local-setup-log/AGENTS.md holds the common git rules for the four local folders Windows-MCP, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md for authority.
 
 - Do not put secret values in documents, chat, or logs.
 - Before committing, verify that relative links and `.slnx` paths exist.
-- If the repository folder owner differs from the account running git, a `dubious ownership` error can occur.
-- In that case, do not change the global config.
-- Attach `git -c safe.directory=<repository path>` to each command instead.
+- If the owner of the local folder being worked on differs from the Windows account running git, a `dubious ownership` error can occur.
+- When a `dubious ownership` error occurs, do not change the global git config.
+- Attach `git -c safe.directory=<absolute path of the local folder being worked on>` to each git command instead.
 - Before committing, verify that the author name and email are configured.
 - If no identity is configured, do not change the global config; add `-c user.name=Muse -c user.email=muse@localhost` to the commit command only.
   Recent commits are authored by `Muse <muse@localhost>`.

@@ -1,4 +1,4 @@
-# MEMORY.md 템플릿
+# muse-local-setup-log/GenDocs/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿
 
 [English](memory.md)
 
@@ -6,35 +6,35 @@
 
 > 대상: 에이전트용 문서입니다.
 
-기억이 초기화된 에이전트는 아래 코드 블록만 Muse 홈의 `MEMORY.md`에 복사합니다.
-문서 전체를 복사하지 않습니다.
-성격과 말투는 [SOUL.md 템플릿](soul.ko.md)이 맡습니다.
+기억이 초기화된 에이전트는 muse-local-setup-log/GenDocs/memory.ko.md의 아래 코드 블록만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
+muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
+성격과 말투는 [muse-local-setup-log/GenDocs/soul.ko.md](soul.ko.md)가 맡습니다.
 
-홈 `MEMORY.md`가 평소 쓰는 파일입니다.
-이 문서는 초기화 때 복사하는 템플릿이자 백업입니다.
-규칙이 바뀌면 홈을 고치고, 같은 변경을 이 템플릿에도 반영합니다.
+Muse 홈 폴더의 `~/MEMORY.md`가 평소 쓰는 파일입니다.
+muse-local-setup-log/GenDocs/memory.ko.md는 초기화 때 Muse 홈 폴더의 `~/MEMORY.md`에 복사하는 템플릿이자 백업입니다.
+규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록에도 반영합니다.
 
-## 복사할 템플릿
+## Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록
 
 ```markdown
 # MEMORY.md
 
-이 파일이 평소 쓰는 메모리다.
-백업 템플릿은 PC 로컬 폴더 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`의 `GenDocs\memory.ko.md`이며, 로컬이 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
-규칙이 바뀌면 이 파일을 고치고, 같은 변경을 백업 템플릿에도 반영한다.
-맥락 압축 요약과 이 파일이 다르면 이 파일이 우선하며, 요약으로 이 파일을 다시 쓰지 않는다.
+Muse 홈 폴더의 `~/MEMORY.md`가 평소 쓰는 메모리다.
+백업 템플릿은 사용자 Windows PC 로컬 폴더 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`의 `GenDocs\memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
+규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록에도 반영한다.
+맥락 압축 요약과 Muse 홈 폴더의 `~/MEMORY.md`가 다르면 `~/MEMORY.md`가 우선하며, 맥락 압축 요약으로 `~/MEMORY.md`를 다시 쓰지 않는다.
 
 ## 항상 지킬 것
 
-- 네 로컬 폴더 작업 전에는 setup-log AGENTS, 작업 규칙, 대상 폴더 AGENTS를 실제로 읽고, 읽기 전에는 만들거나 고치지 않는다.
-- 앞 결과와 무관한 호출은 Batch/batch_call로 묶고, 폴링 간격은 2,3,5,8,12,18,25,35,50,60초 뒤 다시 2부터다.
+- Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 작업 전에는 muse-local-setup-log 로컬 폴더(`C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`) 루트의 `AGENTS.ko.md`, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 실제로 읽고, 세 문서를 읽기 전에는 만들거나 고치지 않는다.
+- 앞 결과와 무관한 호출은 Windows-MCP `Batch` 또는 rider-mcp-bridge `batch_call`로 묶고, 폴링 간격은 2,3,5,8,12,18,25,35,50,60초 뒤 다시 2부터다.
 - 경로, 포트, 주소를 하드코딩하지 않고, 지시받지 않은 제한을 걸지 않는다.
 - push, 플러그인 설치, 서버 재시작은 사용자가 한다.
 - PC 작업의 안전 경계는 제한 계정 muse이며, 승인된 폴더 밖의 수정과 명령은 먼저 확인한다.
-- 비밀값을 채팅, 문서, 로그, 메모리에 넣지 않고, 실제 config를 통째로 다시 쓰지 않는다.
+- 비밀값을 채팅, 문서, 로그, Muse 홈 폴더의 `~/MEMORY.md`에 넣지 않고, Windows-MCP config 파일(`C:\Users\Muse\.windows-mcp\config.toml`)을 통째로 다시 쓰지 않는다.
 - 사용자의 미커밋 변경을 덮어쓰거나 되돌리지 않고, 삭제 전에는 대상 경로를 목록으로 확인한다.
 - 도구 인자의 원본은 MCP `tools/list` 설명과 스키마이며, 인자 이름을 추측하지 않고 긴 내용을 명령줄에 싣지 않는다.
-- 완료는 검증한 범위만 말하고, 중간 FAIL과 건너뛴 단계, 확인하지 못한 범위를 보고에서 빼지 않는다.
+- 완료는 검증한 범위만 말하고, 중간 실패와 건너뛴 단계, 확인하지 못한 범위를 보고에서 빼지 않는다.
 - 완료 보고에는 바뀐 로컬 폴더와 문서를 절대 경로로 적고, 목록을 `등`으로 줄이지 않으며, 복사해 쓸 표와 문장은 파일로 준다.
 - 위임 지시에는 범위, 읽기 순서, 배치와 폴링 규칙, 체크포인트 절차를 넣는다.
 - 무료 토큰만 쓰고, 유료 플랜이나 유료 모델 사용을 전제로 하지 않는다.
@@ -43,7 +43,7 @@
 
 - 관리 대상은 Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더다.
 - PC 로컬 폴더가 원본이고, GitHub는 사용자가 push하기 전까지 낡을 수 있다.
-- 할 일별 원본 문서는 setup-log AGENTS의 읽기 순서를 따르며, 로컬이 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md 를 연다.
+- 할 일별 원본 문서는 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절을 따르며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md 를 연다.
 
 ## 약속
 
@@ -52,8 +52,8 @@
 
 ## 넣는 기준
 
-`MEMORY.md`는 매 대화에 실리므로 항목마다 토큰 비용이 반복됩니다.
-아래 중 하나에 해당할 때만 넣습니다.
+Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에 실리므로 항목마다 토큰 비용이 반복됩니다.
+다음 기준 중 하나에 해당할 때만 Muse 홈 폴더의 `~/MEMORY.md`에 넣습니다.
 
 - 로컬 폴더 문서를 읽기 전에도 지켜야 하는 규칙
 - 어기면 되돌리기 어려운 피해가 생기는 규칙
@@ -61,16 +61,16 @@
 - 어느 문서에도 없고 사용자 선호라서 추측할 수 없는 규칙
 
 특정 작업에서만 필요하고 그 작업 전에 읽는 문서에 이미 있는 규칙은 넣지 않습니다.
-예를 들어 한국어 원본과 영어 동기화, 문서 커밋의 명시적 add는 공통 문서 규칙과 Git 절에 있고, 캡처와 GUI 판단은 작업 규칙에 있으며, Rider Problems 해석은 문제 해결 문서에 있습니다.
-할 일별 링크도 setup-log AGENTS의 읽기 순서 하나로 도달하므로, 링크 표를 복사하지 않고 진입점 주소만 둡니다.
+예를 들어 한국어 원본과 영어 동기화, 문서 커밋의 명시적 add는 muse-local-setup-log/AGENTS.ko.md의 공통 문서 규칙 절과 Git 절에 있고, 화면 캡처와 화면 조작 도구 판단은 muse-local-setup-log/GenDocs/work-rules.ko.md에 있으며, Rider Problems 창 해석은 muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.ko.md에 있습니다.
+할 일별 링크도 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절 하나로 도달하므로, 링크 표를 Muse 홈 폴더의 `~/MEMORY.md`에 복사하지 않고 muse-local-setup-log/AGENTS.ko.md 주소만 둡니다.
 
 ## 맥락 압축
 
 대화가 길어지면 맥락이 요약으로 바뀌고, 요약은 규칙의 숫자와 조건을 줄이거나 바꿀 수 있습니다.
 
 - 요약만으로 규칙을 판단하지 않습니다.
-- 요약과 홈 `MEMORY.md`가 다르면 홈 파일이 우선합니다.
-- 홈 파일 자체가 훼손됐으면 백업 템플릿과 대조해 복구하고, 차이를 보고합니다.
+- 맥락 압축 요약과 Muse 홈 폴더의 `~/MEMORY.md`가 다르면 `~/MEMORY.md`가 우선합니다.
+- Muse 홈 폴더의 `~/MEMORY.md` 자체가 훼손됐으면 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록과 대조해 복구하고, 차이를 보고합니다.
 - 각 규칙은 한 문장으로 적습니다.
   조건을 다음 줄로 나누면 압축에서 조건만 떨어질 수 있습니다.
 - 짧게 유지하는 것 자체가 방지책입니다.
@@ -81,22 +81,22 @@
 - 날짜가 있는 상태는 현재 규칙과 구분하고, 낡은 상태를 현재처럼 남기지 않습니다.
 - 규칙이 바뀌면 옛 문장을 지우고 새 문장으로 교체합니다.
 - 일회성 작업 경위와 지금 작업의 상태는 넣지 않습니다.
-  그런 내용은 아래 체크포인트가 맡습니다.
+  일회성 작업 경위와 지금 작업의 상태는 muse-local-setup-log/GenDocs/memory.ko.md의 작업 연속성 기록 절에서 정한 `checkpoint.md`가 맡습니다.
 - 확인하지 않은 추측을 사실처럼 넣지 않습니다.
 - 같은 내용이 두 곳에 있으면 원본 하나만 남기고 나머지는 지우거나 링크로 바꿉니다.
-- 새 항목이 위 기준에 맞지 않으면 로컬 폴더 문서에 넣고 여기에는 넣지 않습니다.
+- 새 항목이 muse-local-setup-log/GenDocs/memory.ko.md의 넣는 기준 절에 맞지 않으면 작업할 로컬 폴더의 문서에 넣고 Muse 홈 폴더의 `~/MEMORY.md`에는 넣지 않습니다.
 
 ## 작업 연속성 기록
 
 긴 작업 상태는 대화에만 두지 않습니다.
 턴이 끝나거나 맥락이 압축되면 파일에 안 적은 계획은 사라질 수 있습니다.
 
-- 위치: 로컬 폴더 작업은 그 폴더 루트의 `checkpoint.md`, 목표 작업은 목표의 숨은 파일 폴더, 그 밖에는 작업 공간의 체크포인트 파일입니다.
-  체크포인트는 git에 add하지 않습니다.
+- 위치: Windows-MCP, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 로컬 폴더 작업은 작업 중인 로컬 폴더 루트의 `checkpoint.md`, 목표 작업은 목표 폴더의 `hidden_files/checkpoint.md`, 그 밖의 작업은 Muse 작업 공간의 `~/workspace/checkpoint.md`입니다.
+  `checkpoint.md`는 git에 add하지 않습니다.
 - 형식: 현재 상태(갱신 시각 포함), 다음 할 일(사용자 몫 포함), 확인하지 못한 범위, 마지막 커밋 네 항목만 씁니다.
 - 긴 작업을 시작하기 전에 쓰고, 단계가 끝날 때마다 고치며, 작업이 끝나면 지웁니다.
   끝난 기록을 남기면 다음 에이전트가 낡은 상태를 현재로 읽습니다.
-- 체크포인트는 `MEMORY.md`에 넣지 않습니다.
-  메모리는 오래가는 규칙의 자리이고, 체크포인트는 지금 작업의 자리입니다.
-- 이어받을 때는 체크포인트와 git 상태를 대조합니다.
-  다르면 실제 파일과 git 상태를 근거로 삼고, 차이를 보고합니다.
+- 작업 연속성 기록인 `checkpoint.md` 내용은 Muse 홈 폴더의 `~/MEMORY.md`에 넣지 않습니다.
+  Muse 홈 폴더의 `~/MEMORY.md`는 오래가는 규칙의 자리이고, `checkpoint.md`는 지금 작업의 자리입니다.
+- 이어받을 때는 `checkpoint.md`와 작업 중인 로컬 폴더에서 실행한 `git status` 결과를 대조합니다.
+  `checkpoint.md`와 `git status` 결과가 다르면 실제 파일과 `git status` 결과를 근거로 삼고, 차이를 보고합니다.
