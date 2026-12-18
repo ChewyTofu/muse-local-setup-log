@@ -11,7 +11,7 @@ Its purpose is letting the agent read only the section it needs instead of a who
 The original document is JSON.
 It holds `order`, the list of section hashes in document order, and `sections`, section content keyed by hash; the clean hash-free markdown humans read is rendered (output) from it.
 
-## Notation [4d83f3]
+## Notation
 
 - A hash attaches to the whole section, not to the heading.
   The heading only represents that section.
@@ -29,7 +29,7 @@ It holds `order`, the list of section hashes in document order, and `sections`, 
 - User documents carry no hashes.
   User documents exist for humans to read, and the agent does not depend on them.
 
-## Registry Files [e3a978]
+## Registry Files
 
 Hash files live only in the muse-local-setup-log repository.
 Folders are split per repository, then again into agent and user.
@@ -59,7 +59,7 @@ hash-registry/
 - Registry files are not edited by hand.
   When documents change, the tool regenerates them.
 
-## Order of Use [8df298]
+## Order of Use
 
 The tool original is the `src/HashId` module in the WindowsMcpCs repository, called as the server tool `HashId`.
 The commands are `update`, `check`, `new-id`, `get`, `define`, `expand`, `substitute`, `assign`, `convert`, and `render`.
@@ -80,7 +80,7 @@ The tool's own description is the original for command details.
 6. Converting strings to hashes and expanding hashes back to the original strings are both the tool's job.
    Outputting clean hash-free markdown from the JSON original is `render`.
 
-## Scope [a69362]
+## Scope
 
 - The documents carrying hashes now are this document and its Korean version, in the legacy markdown form.
 - Real documents have not been converted to JSON yet.
@@ -90,7 +90,7 @@ The tool's own description is the original for command details.
   A hash present on only one side is a synchronization gap.
 - Sections without hashes do not enter the registry, so missing the tool never blocks reading documents.
 
-## Verification [54dd18]
+## Verification
 
 - Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry generation, check, and section lookup over JSON documents, and user-document conversion refusal.
 - Running registry generation and check against the real four repositories is the current state.
