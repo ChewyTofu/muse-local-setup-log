@@ -1,5 +1,166 @@
 {
-  "define": {},
-  "order": [],
-  "section": {}
+  "define": {
+    "05ccf3": "AGENTS.md",
+    "090611": "전체 그림",
+    "0d9ac7": "Common rules and this document's scope",
+    "1e5d43": "Git과 작업 경계",
+    "222d75": "Pre-commit Verification Checklist",
+    "4620b7": "GenDocs/verification-checklist.ko.hash.json",
+    "5124af": "Git and working boundary",
+    "5cd2a9": "AGENTS.ko.md",
+    "707efb": "Layout and registration",
+    "81bff0": "Purpose and workflow",
+    "83c094": "Pre-commit verification checklist",
+    "8737a8": "저장소 구조",
+    "8df169": "GenDocs/verification-checklist.hash.json",
+    "91422c": "이 저장소의 용도와 작업 흐름",
+    "973a6c": "GenDocs/User/",
+    "9c830b": "Code-line links",
+    "c30344": "GenDocs/AgentRef/",
+    "c7e78a": "코드 줄 링크",
+    "c8816d": "Document flow and re-verification against the latest version",
+    "cb5abb": "구조와 등록",
+    "cf2e0b": "공통 규칙과 이 문서의 범위",
+    "d3c516": "Repository layout",
+    "de329b": "문서 흐름과 최신 버전 재검증",
+    "e40d4b": "The big picture",
+    "e5dc23": "커밋 전 검증 체크리스트",
+    "ea0892": "AGENTS.ko.hash.json",
+    "eab936": "AGENTS.hash.json",
+    "fc084d": "Unreal-Notes"
+  },
+  "order": [
+    "5af9bc",
+    "8a8921",
+    "cfb43f",
+    "42ecc5",
+    "c97789",
+    "f45cbc",
+    "e7a71d",
+    "1d5274",
+    "0720e4",
+    "bc6360",
+    "9d7c7e",
+    "d31a62",
+    "2f699a"
+  ],
+  "section": {
+    "0720e4": {
+      "characters": 1160,
+      "document": "ea0892",
+      "format": "json",
+      "line": 9,
+      "lines": 31,
+      "repository": "fc084d",
+      "title": "c7e78a"
+    },
+    "1d5274": {
+      "characters": 930,
+      "document": "ea0892",
+      "format": "json",
+      "line": 8,
+      "lines": 33,
+      "repository": "fc084d",
+      "title": "c30344"
+    },
+    "2f699a": {
+      "characters": 952,
+      "document": "4620b7",
+      "format": "json",
+      "line": 1,
+      "lines": 24,
+      "repository": "fc084d",
+      "title": "e5dc23"
+    },
+    "42ecc5": {
+      "characters": 1105,
+      "document": "ea0892",
+      "format": "json",
+      "line": 4,
+      "lines": 29,
+      "repository": "fc084d",
+      "title": "090611"
+    },
+    "5af9bc": {
+      "characters": 86,
+      "document": "ea0892",
+      "format": "json",
+      "line": 1,
+      "lines": 8,
+      "repository": "fc084d",
+      "title": "5cd2a9"
+    },
+    "8a8921": {
+      "characters": 554,
+      "document": "ea0892",
+      "format": "json",
+      "line": 2,
+      "lines": 12,
+      "repository": "fc084d",
+      "title": "cf2e0b"
+    },
+    "9d7c7e": {
+      "characters": 855,
+      "document": "ea0892",
+      "format": "json",
+      "line": 11,
+      "lines": 22,
+      "repository": "fc084d",
+      "title": "1e5d43"
+    },
+    "bc6360": {
+      "characters": 152,
+      "document": "ea0892",
+      "format": "json",
+      "line": 10,
+      "lines": 5,
+      "repository": "fc084d",
+      "title": "cb5abb"
+    },
+    "c97789": {
+      "characters": 390,
+      "document": "ea0892",
+      "format": "json",
+      "line": 5,
+      "lines": 19,
+      "repository": "fc084d",
+      "title": "de329b"
+    },
+    "cfb43f": {
+      "characters": 1215,
+      "document": "ea0892",
+      "format": "json",
+      "line": 3,
+      "lines": 29,
+      "repository": "fc084d",
+      "title": "8737a8"
+    },
+    "d31a62": {
+      "characters": 87,
+      "document": "ea0892",
+      "format": "json",
+      "line": 12,
+      "lines": 3,
+      "repository": "fc084d",
+      "title": "e5dc23"
+    },
+    "e7a71d": {
+      "characters": 1020,
+      "document": "ea0892",
+      "format": "json",
+      "line": 7,
+      "lines": 45,
+      "repository": "fc084d",
+      "title": "973a6c"
+    },
+    "f45cbc": {
+      "characters": 723,
+      "document": "ea0892",
+      "format": "json",
+      "line": 6,
+      "lines": 17,
+      "repository": "fc084d",
+      "title": "91422c"
+    }
+  }
 }
