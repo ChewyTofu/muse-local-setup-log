@@ -29,9 +29,10 @@ The approved path for the VM-side agent is the registered connection
 Its entry order is bootstrap A-1 in
 [muse-local-setup-log/AGENTS.md](../AGENTS.md).
 The two C# clients below are a separate path, built and run from each repository.
-In particular, `WindowsMcpClient` can only make authenticated calls when the
-real token is set in an environment variable, and setting it is the user's job.
-Never extract the token from the config to feed this client.
+The default `WindowsMcpClient` credential path is the token in its client
+config file, and setting it is the user's job. Inside Muse, an additional
+mode receives a connector surrogate instead. Never extract the key from the
+server config to feed this client.
 The source for per-tool arguments and calling examples is the tool descriptions
 and `inputSchema` from the VM helper's and each client's `list-tools`; they are
 not copied here.
@@ -82,19 +83,29 @@ Both clients default to a 300-second timeout per request; change it with
 ## Running the Windows MCP client
 
 Give the endpoint with `--endpoint`, the `WINDOWS_MCP_ENDPOINT` environment
-variable, or a `--config <file>` JSON object (`endpoint`, `tokenEnv`,
-`timeoutSeconds`).
+variable, or a `--config <file>` JSON object (`endpoint`, `token`, `tokenEnv`,
+`timeoutSeconds`, `credentialSource`, `museConnectorName`, `museAuthdSocket`,
+`proxy`). Without `--config`, `~/.windows-mcp/client.json` is read when it exists.
 Remotely it is the Tailscale Serve HTTPS address with `/mcp` appended; on the
 same PC it is `http://127.0.0.1:<port from config>/mcp`.
 Confirm the actual address and port from the config and `tailscale serve status`.
 
-The auth token is read only from an environment variable.
-The default variable is `WINDOWS_MCP_TOKEN`; change it with `--token-env <name>`.
+The default credential path mirrors the server reading `auth_key` from its
+config file: the `token` entry of the client config file.
+Priority is config-file token first, then the environment token
+(default `WINDOWS_MCP_TOKEN`, changed with `--token-env <name>`).
+Explicit `--credential-source env` reads only the environment.
+Never commit a config file holding a token.
 With no token, or a mismatched one, the server returns HTTP 401.
 A 401 alone does not mean the server is down.
-The combination of the real token and the running server can only be verified
-once the user sets the real token in the environment variable.
-Without that setting, the VM-side agent uses the registered connection path.
+The additional `--credential-source muse-connector` path works only inside
+Muse. It fetches a surrogate from the connector auth socket fresh on every
+run and sends it as the Bearer header; the client never sees the real key
+and never caches or logs the surrogate.
+On 2026-12-18 the client (`net10.0`) was built in the Muse VM with SDK
+11.0.101 and verified in this mode against the running server: 22 tools from
+`list-tools`, `batch`, and file transfer sha256 match.
+Where the VM needs a proxy, pass the Tailscale proxy address with `--proxy <url>`.
 The verification record for all authenticated commands, and its scope, is in
 the [WindowsMcpCs README client section](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.md#client).
 

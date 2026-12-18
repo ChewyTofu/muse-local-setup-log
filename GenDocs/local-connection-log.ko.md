@@ -27,8 +27,9 @@ VM 쪽 에이전트의 승인된 경로는 등록된 연결 `custom.windows-mcp`
 VM 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`입니다.
 그 진입 순서는 [muse-local-setup-log/AGENTS.ko.md](../AGENTS.ko.md)의 부트스트랩 A-1을 따릅니다.
 아래 두 C# 클라이언트는 각 저장소에서 빌드해 실행하는 별도 경로입니다.
-특히 `WindowsMcpClient`는 실제 토큰이 환경 변수에 설정돼 있어야 인증 호출이 되며, 그 설정은 사용자 몫입니다.
-토큰을 config에서 꺼내 이 클라이언트에 넣지 않습니다.
+`WindowsMcpClient` 자격 증명 기본 경로는 클라이언트 설정 파일의 토큰이며,
+그 설정은 사용자 몫입니다. Muse 안에서는 추가 경로로 커넥터 대리 문자열을
+받는 모드도 쓸 수 있습니다. 서버 config에서 키를 꺼내 이 클라이언트에 넣지 않습니다.
 도구별 인자와 호출 예시의 원본은 VM 도우미와 각 클라이언트의 `list-tools`가 주는
 도구 설명과 `inputSchema`이며, 이 문서에 복사하지 않습니다.
 
@@ -77,17 +78,27 @@ Windows가 아닌 곳에서는 같은 폴더의 `.dll`을 `dotnet`으로 실행�
 ## Windows MCP 클라이언트 실행
 
 엔드포인트는 `--endpoint`, 환경 변수 `WINDOWS_MCP_ENDPOINT`, 또는
-`--config <파일>`의 JSON(`endpoint`, `tokenEnv`, `timeoutSeconds`)으로 줍니다.
+`--config <파일>`의 JSON(`endpoint`, `token`, `tokenEnv`, `timeoutSeconds`,
+`credentialSource`, `museConnectorName`, `museAuthdSocket`, `proxy`)으로 줍니다.
+`--config`를 생략하면 `~/.windows-mcp/client.json`이 있을 때 그 파일을 읽습니다.
 원격에서는 Tailscale Serve의 HTTPS 주소에 `/mcp`를 붙인 형태이고,
 같은 PC에서는 `http://127.0.0.1:<config의 포트>/mcp` 형태입니다.
 실제 주소와 포트는 config와 `tailscale serve status`로 확인합니다.
 
-인증 토큰은 환경 변수에서만 읽습니다.
-기본 변수 이름은 `WINDOWS_MCP_TOKEN`이고 `--token-env <이름>`으로 바꿉니다.
+자격 증명 기본 경로는 서버가 config 파일에서 `auth_key`를 읽는 것과 같게
+클라이언트 설정 파일의 `token` 항목입니다.
+우선순위는 설정 파일 토큰, 그다음 환경 변수 토큰
+(기본 `WINDOWS_MCP_TOKEN`, `--token-env <이름>`으로 변경)입니다.
+`--credential-source env`를 명시하면 환경 변수에서만 읽습니다.
+토큰이 든 설정 파일은 저장소에 커밋하지 않습니다.
 토큰이 없거나 어긋나면 서버가 HTTP 401을 반환합니다.
 401만으로 서버가 꺼졌다고 판단하지 않습니다.
-실제 토큰과 실행 중인 서버의 조합은 사용자가 환경 변수에 실제 토큰을 설정해야 확인할 수 있습니다.
-그 설정이 없으면 VM 쪽 에이전트는 등록된 연결 경로를 씁니다.
+추가 경로 `--credential-source muse-connector`는 Muse 안에서만 동작합니다.
+커넥터 인증 소켓에서 대리 문자열을 실행할 때마다 새로 받아 Bearer 헤더로 보내고,
+실제 키는 클라이언트가 보지 못하며 대리 문자열을 캐시하거나 기록하지 않습니다.
+2026-12-18에 Muse VM에서 SDK 11.0.101로 클라이언트(`net10.0`)를 빌드해
+이 모드로 실행 중인 서버의 `list-tools` 22개, `batch`, 파일 전송 sha256 일치를 확인했습니다.
+프록시가 필요한 VM 환경에서는 `--proxy <url>`로 Tailscale 프록시 주소를 줍니다.
 인증 포함 전 명령의 검증 기록과 확인 범위는
 [WindowsMcpCs README 클라이언트 절](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/README.ko.md#클라이언트)에 있습니다.
 
