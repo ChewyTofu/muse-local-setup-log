@@ -1,7 +1,5 @@
 {
-  "define": {
-    "88300c": "GenDocs/Agent/hash-id.ko.md"
-  },
+  "define": {},
   "section": {
     "01793c": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",

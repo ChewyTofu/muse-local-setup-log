@@ -1,3 +1,4 @@
+<!-- h:979264 -->
 # AGENTS.md
 
 [한국어](AGENTS.ko.md)
@@ -9,6 +10,7 @@
 This document is the entry point an agent with reset memory receives as a single GitHub link, then follows the linked documents to prepare work in the four local folders.
 The documents are split because links connect them, and not everything is copied into this one document.
 
+<!-- h:92c1ef -->
 ## Mandatory rule before starting work
 
 The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
@@ -39,6 +41,7 @@ muse-local-setup-log/AGENTS.md is the entry-point document that the gate points 
   If the gate section is missing, treat it as an omission rather than a conflict, insert the gate section from the code block in muse-local-setup-log/GenDocs/Agent/memory.md at the top of `~/MEMORY.md` in the Muse home folder without deleting existing content, and report that.
   If `~/MEMORY.md` in the Muse home folder cannot be edited, report that and follow the gate order directly in the current conversation.
 
+<!-- h:735cea -->
 ## Bootstrap after a memory reset
 
 An agent whose memory was reset starts from `AGENTS.md` at the root of the muse-local-setup-log repository alone.
@@ -252,6 +255,7 @@ B-9. User information lives in `~/USER.md` in the Muse home folder.
    Write the agent name by replacing the `- Name: not decided yet` line in `~/SOUL.md` in the Muse home folder with `- Name: <decided name>`.
    Add character and emoji one line each under that name line only when the user decides them.
 
+<!-- h:4583d5 -->
 ## Purpose and reading order of muse-local-setup-log/AGENTS.md
 
 - muse-local-setup-log/AGENTS.md is for agents.
@@ -261,6 +265,7 @@ B-9. User information lives in `~/USER.md` in the Muse home folder.
 - Separate dated records from current rules.
 - A dated record describes the state when it was checked and must not be stated as the current state.
 
+<!-- h:2a713c -->
 ### Finding by topic after preparation is complete
 
 The list below is the order for finding documents by topic after bootstrap preparation is complete; it is not a list that must all be read on top of the minimum reading path before preparation counts as done.
@@ -281,6 +286,7 @@ If a document differs from the actual state, do not fill the gap by guessing.
 Verify from evidence that can be checked directly, such as actual files, running programs, and git state.
 Report verified facts and unverified scope separately, and fix stale documents within the verified scope.
 
+<!-- h:d9cd8f -->
 ## The whole picture
 
 An agent given only muse-local-setup-log/AGENTS.md starts from the picture below.
@@ -297,6 +303,7 @@ flowchart LR
     Docs --> Repos["Four local folders<br/>WindowsMcpCs, rider-mcp-bridge<br/>muse-local-setup-log, Unreal-Notes"]
 ```
 
+<!-- h:79db18 -->
 ## Why it is built this way
 
 - The agent must work on a real PC and IDE outside its VM, so the connection stays inside Tailscale.
@@ -309,6 +316,7 @@ flowchart LR
 - The user pushes, installs plugins, and restarts servers.
   The agent commits only, and reports live application separately.
 
+<!-- h:77b17e -->
 ## Agent work flow
 
 ```mermaid
@@ -336,6 +344,7 @@ flowchart TD
 6. Do not hide failed steps or unverified scope.
 7. Add commit files explicitly, and do not push.
 
+<!-- h:f7d8d1 -->
 ## Choosing tools
 
 Problems is the Rider window that collects document and code problems in one place.
@@ -355,6 +364,7 @@ Format documents by manual alignment.
 Do not hardcode ports or paths.
 Read the Rider relay port from the instance state file.
 
+<!-- h:29c8a3 -->
 ## Rule authority hierarchy
 
 When what the user directly instructs now conflicts with a document rule, follow the user instruction and report the conflict.
@@ -372,6 +382,7 @@ The Korean muse-local-setup-log/AGENTS.ko.md link for documents in the WindowsMc
 The English muse-local-setup-log/AGENTS.md link is `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`.
 If the muse-local-setup-log GitHub repository or its default branch changes, first verify that the muse-local-setup-log/AGENTS.ko.md and muse-local-setup-log/AGENTS.md addresses match the actual GitHub remote repository.
 
+<!-- h:a36c85 -->
 ## Background
 
 - Muse is a personal AI agent running in its own VM.
@@ -418,6 +429,7 @@ Follow the [Running the Rider client section of muse-local-setup-log/GenDocs/Age
 The dated value for the state file check folder lives in bootstrap step B-8 and in the Running the Rider client section of muse-local-setup-log/GenDocs/Agent/local-connection-log.md, and is not copied again here.
 The location changes when the Signal folder setting changes, so when no state file is in the check folder, search by the file-name pattern and report the absolute path found.
 
+<!-- h:fabf36 -->
 ## Common documentation rules
 
 - muse-local-setup-log/AGENTS.md is the source for common documentation rules across the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
@@ -488,6 +500,7 @@ Write it in one source document and link to it from the others.
 - Common work rules, such as status polling intervals, live in muse-local-setup-log/GenDocs/Agent/work-rules.ko.md and muse-local-setup-log/GenDocs/Agent/work-rules.md.
 - Documents in the WindowsMcpCs, rider-mcp-bridge, and Unreal-Notes local folders link to muse-local-setup-log/GenDocs/Agent/work-rules.md instead of copying the rules in muse-local-setup-log/GenDocs/Agent/work-rules.md.
 
+<!-- h:1b5155 -->
 ## Repository locations
 
 The local paths in the table below are the root locations of each repository as verified on the current PC on 2026-12-18; they are dated verified values, not rules.
@@ -509,6 +522,7 @@ When a folder is not at a table path or the actual root differs, verify all four
 | muse-local-setup-log   | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`     | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md)   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log)   |
 | Unreal-Notes           | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`                 | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)           | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                   |
 
+<!-- h:49f00c -->
 ## Structure
 
 - Keep `README.ko.md` and `README.md` at the repository root.
@@ -567,6 +581,7 @@ hash-registry/
 - The connector catalog source is the system connector documents folder at the time it was checked.
 - If the source cannot be checked again, do not rewrite the date and counts as if they were current.
 
+<!-- h:30c23d -->
 ## Rider and MCP
 
 - Do not judge Markdown inspections by empty results from `lint_files` and similar tools alone.
@@ -577,6 +592,7 @@ hash-registry/
 - Report the verified scope and the unverified scope separately.
 - If Rider was not actually opened, do not claim that a Rider inspection was done.
 
+<!-- h:ca8b45 -->
 ## Verification, reporting, and failure reporting
 
 The source for verification and reporting is the [Verification and reporting section of muse-local-setup-log/GenDocs/Agent/work-rules.md](GenDocs/Agent/work-rules.md#verification-and-reporting).
@@ -584,6 +600,7 @@ The rule against hiding failed tools and steps, skipped steps, and unverified sc
 Pre-commit items live only in [muse-local-setup-log/GenDocs/Agent/verification-checklist.md](GenDocs/Agent/verification-checklist.md) and are not repeated in muse-local-setup-log/AGENTS.md.
 Verified Rider problem causes and workarounds live only in [muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.md](GenDocs/Agent/troubleshooting/rider-troubleshooting.md).
 
+<!-- h:befa7e -->
 ## Git
 
 The Git section of muse-local-setup-log/AGENTS.md holds the common git rules for the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
@@ -615,6 +632,7 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
 - Ahead/behind counts are values at the time they were checked.
 - Check them again before giving push commands.
 
+<!-- h:0ea5de -->
 ## Open decisions
 
 - Adopting a project spellcheck dictionary is still undecided by the user.

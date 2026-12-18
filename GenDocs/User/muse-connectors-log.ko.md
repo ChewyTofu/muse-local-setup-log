@@ -1,3 +1,4 @@
+<!-- h:49b2d2 -->
 # Muse 앱 커넥터 카탈로그
 
 [English](muse-connectors-log.md)
@@ -11,6 +12,7 @@
 설명 문구는 시스템 커넥터 문서의 원문을 한국어로 옮겼습니다.
 이 문서는 2026-12-15에 확인한 스냅샷이며, 현재 커넥터 목록과 다를 수 있습니다.
 
+<!-- h:4968a7 -->
 ## 가격 분류 기준
 
 가격은 2026-12-15 기준으로 각 서비스의 요금 정책을 조사해 분류했습니다.
@@ -27,6 +29,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 요금 정책은 바뀔 수 있으므로, 실제로 연결하기 전에 각 서비스의 가격 페이지를 다시 확인하는 편이 좋습니다.
 각 주제 안에서는 무료, 유료, 미확인 순서로 나열했습니다.
 
+<!-- h:6015be -->
 ## 여행·예약 (68개)
 
 무료 57개, 유료 11개, 미확인 0개입니다.
@@ -102,6 +105,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Vritto (`vritto`)                                                     | 유료 | 활성화된 Vritto 모듈에서 작업, 메모, 쇼핑 목록, 연락처, 여행 등 기록을 찾고 만들고 수정합니다. 변경 제안을 검토하고 개요를 확인하며 공개 참조 데이터를 조회합니다.                                                                  | 유료 구독 필요(체험만 무료) [출처](https://vritto.app/)                                                                                |
 | Zendesk (`zendesk`)                                                   | 유료 | Zendesk 지원 티켓: 고객 티켓을 찾아 요약하고, 티켓을 만들고, 답글을 추가하며, 상태, 우선순위, 담당자, 그룹을 업데이트합니다. 사용자, 조직, 채팅, SLA 정책, 만족도 평...                                                             | 구독 필요                                                                                                                              |
 
+<!-- h:ebde3d -->
 ## 쇼핑·결제·배달 (73개)
 
 무료 58개, 유료 13개, 미확인 2개입니다.
@@ -182,6 +186,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Body Trainer (`body_trainer`)                     | 미확인 | Body Trainer 계정을 연결해 칼로리, 다량영양소, 미량영양소를 추적하고, 설명 입력이나 바코드 스캔으로 음식을 기록하며, 텍스트나 사진으로 AI 영양 추정치를 받고, 보...                                                 | AI 크레딧 소모하나 무료 지급·요금제 확인 불가 [출처](https://tedix.dev/apps/body-trainer/)                             |
 | SOS Invoice (`sos_invoice`)                       | 미확인 | SOS Invoice로 청구서와 견적을 만들고 관리하며 결제와 지출을 기록하고 재고를 추적하며 사업 재정을 검토합니다. 청구서나 견적을 작성해 발행하고 고객에게 이메일로 보내며 확인합니다...                                 | 무료 요금제 사용 가능 범위 확인 불가 [출처](https://www.appbrain.com/app/sos-invoicing-inventory/com.srlatch.invoices) |
 
+<!-- h:ef343e -->
 ## 미디어·콘텐츠 제작 (86개)
 
 무료 54개, 유료 32개, 미확인 0개입니다.
@@ -275,6 +280,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | The Prompting Company (`the_prompting_company`)             | 유료 | The Prompting Company로 AI 답변 엔진이 제품을 어떻게 이야기하는지 봅니다. Muse가 경쟁사 대비 점유율, 인용 출처, 감성, 트래픽을 보여주고, 추적 중인 프롬프트·주제·보기 등을 관리할 수...                        | 유료 구독 필요 [출처](https://promptingcompany.com/agents/pricing)                                                                                                                         |
 | Xero (`xero`)                                               | 유료 | Xero 재무 보고서·청구서·비용 청구·연락처·은행 거래를 읽습니다.                                                                                                                                                 | 유료 구독 필요                                                                                                                                                                             |
 
+<!-- h:7dd1c6 -->
 ## 건강·운동 (16개)
 
 무료 10개, 유료 6개, 미확인 0개입니다.
@@ -298,6 +304,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Withings (`withings`)                         | 유료 | 사용자의 Withings 체중 및 기타 신체 측정값, 혈압, 심박수, 걸음 수, 활동, 수면, 운동, ECG 기록 및 기기를 읽습니다.                                                                     | 앱은 무료이나 2026-10-12 이후 생성 계정은 무료 API 앱에 데이터 공유 시 유료 Withings+ 멤버십 필요 [출처](https://static.withings.com/content/api/plans/plans.html) |
 | Workouter (`workouter`)                       | 유료 | Workouter로 구조화된 운동을 만들고 관리해 Apple Watch로 보낼 수 있습니다. 저장된 운동을 나열하고 단일 목표 운동(시간, 거리, 에너지 또는 개방형)이나 인터벌 운동을 만들 수 있습니다... | Pro 계정 필요                                                                                                                                                      |
 
+<!-- h:bea58e -->
 ## 금융·비즈니스 (35개)
 
 무료 18개, 유료 17개, 미확인 0개입니다.
@@ -340,6 +347,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | VODER (`voder`)                                       | 유료 | Xero, QuickBooks Online, MYOB 또는 FreshBooks의 회계 데이터에 대해 쉬운 말로 질문합니다.                                                                                                                                             | Xero 연동 구독 필요 (일부 무료 베타) [출처](https://voder.ai/pricing/)                                                                     |
 | Vurbalize (`vurbalize`)                               | 유료 | Vurbalize는 Vurbalize 계정을 연결해 웹사이트 채팅 성과에 대해 쉬운 말로 질문할 수 있게 합니다. 주요 KPI를 가져와 이전 기간과 비교하고, 어떤 캠페인과 트래픽 소스가 기여했는지 확인할 수 있습니다...                                  | 무료 요금제 없음, 유료 플랜 [출처](https://vangal.com/saas-valuations/company/vurbalize-ai)                                                |
 
+<!-- h:ba1135 -->
 ## 생산성·업무 (47개)
 
 무료 33개, 유료 14개, 미확인 0개입니다.
@@ -394,6 +402,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Trust & Will (`trustandwill`)               | 유료 | 사용자의 Trust & Will 계정 연결 및 유산 계획 상태를 확인합니다.                                                                                                                                                                     | 유언·신탁 플랜 구매 필요 [출처](https://trustandwill.com/learn/is-trust-and-will-a-subscription)                                                                         |
 | Zoom (`zoom`)                               | 유료 | Zoom 회의를 예약·수정·취소하고 녹화, 녹취록 및 요약을 읽으며 Zoom 공식 서버를 통해 Team Chat, Canvas, Tasks, Whiteboard 및 Revenue Accelerator를 사용합니다.                                                                        | MCP는 Zoom Workplace Pro 이상 유료 라이선스 필요 [출처](https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/)                                                    |
 
+<!-- h:e06402 -->
 ## 개발·데이터 (9개)
 
 무료 6개, 유료 3개, 미확인 0개입니다.
@@ -410,6 +419,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Glassnode (`glassnode`)                    | 유료 | 암호화폐 시장 데이터, 온체인 지표 및 Glassnode 리서치를 탐색합니다.                                                                                                                                                   | 유료 구독 필요 [출처](https://coinradardaily.com/companies/glassnode)                                      |
 | 1Password (`onepassword`)                  | 유료 | Muse 브라우저에서 웹사이트에 로그인하기 위해 1Password 비밀번호 관리자에 저장된 로그인을 선택합니다.                                                                                                                  | 구독 필요 (체험만 무료)                                                                                    |
 
+<!-- h:e776dc -->
 ## 생활·지역 (2개)
 
 무료 2개, 유료 0개, 미확인 0개입니다.
@@ -419,6 +429,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Inkspired (`inkspired`) | 무료 | Muse를 Inkspired 계정에 연결해 전체 글쓰기 워크플로 전반에서 AI 도움을 받습니다. 독자가 어디서 이탈하고 왜 그런지 묻고, 댓글과 리뷰 요약을 받고, 챕터를 세계관과 대조해 incon...을 확인할 수 있습니다. | 무료 요금제, 커넥터는 계정 로그인으로 이용 [출처](https://getinkspired.com/en/connectors/) |
 | Opendoor (`opendoor`)   | 무료 | Opendoor 주택 가치, 매도 비교 및 모기지 견적                                                                                                                                                           | 상품·서비스 결제 별도                                                                      |
 
+<!-- h:6c4267 -->
 ## 기타 (10개)
 
 무료 9개, 유료 0개, 미확인 1개입니다.
@@ -436,6 +447,7 @@ API나 MCP 호출에 비용이 들거나, 유료 크레딧이나 유료 요금�
 | Uber (Courier) (`uber_courier`)                 | 무료   | Uber 계정을 이용해 Uber Courier 배송을 견적·예약·추적·취소합니다.          | 상품·서비스 결제 별도                                                                                                   |
 | TAI - Ecosistema Inteligente (`tai_ecosistema`) | 미확인 | TAI - Ecosistema Inteligente로 가맹점 활동을 검토하고 캠페인을 관리합니다. | 요금 정보 확인 불가                                                                                                     |
 
+<!-- h:0a9253 -->
 ## 참고
 
 이 목록은 2026-12-15에 시스템 커넥터 문서 폴더에서 확인한 것입니다.

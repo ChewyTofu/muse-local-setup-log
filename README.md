@@ -1,3 +1,4 @@
+<!-- h:a62423 -->
 # Muse Local Setup Log
 
 [한국어](README.ko.md)
@@ -9,6 +10,7 @@
 Logs and documents about collaborating with [Muse](https://muse.ai) (Meta's personal AI agent).
 They cover how it was connected to a local Windows PC and development tools.
 
+<!-- h:9ef647 -->
 ## At a glance
 
 This repository holds the connections and rules that let Muse work on the user's Windows PC and Rider safely.
@@ -28,6 +30,7 @@ flowchart LR
 - Why rules in one place: copies in each repository would drift apart.
 - Why the user pushes: remote publication happens only after user review.
 
+<!-- h:17f5f2 -->
 ## Documents
 
 - For agents: [Connecting Muse to a Local PC](GenDocs/Agent/local-connection-log.md)

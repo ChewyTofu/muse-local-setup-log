@@ -1,0 +1,25 @@
+{
+  "format": "hash-document/1",
+  "order": [
+    "a62423",
+    "9ef647",
+    "17f5f2"
+  ],
+  "sections": {
+    "a62423": {
+      "level": 1,
+      "title": "Muse Local Setup Log",
+      "body": "\n[한국어](README.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for users.\n\nLogs and documents about collaborating with [Muse](https://muse.ai) (Meta's personal AI agent).\nThey cover how it was connected to a local Windows PC and development tools.\n\n"
+    },
+    "9ef647": {
+      "level": 2,
+      "title": "At a glance",
+      "body": "\nThis repository holds the connections and rules that let Muse work on the user's Windows PC and Rider safely.\nA new agent can start by reading only the [agent rules](AGENTS.md).\n\n```mermaid\nflowchart LR\n    User[\"User\"] --> Muse[\"Muse agent\"]\n    Muse -->|\"Tailscale\"| Win[\"Windows-MCP<br/>(limited account)\"]\n    Win --> PC[\"Windows PC\"]\n    Muse -->|\"per-instance relay\"| Rider[\"Rider + plugin\"]\n    Rider --> Proj[\"Projects\"]\n    Muse --> Rules[\"Common rules<br/>(this repository)\"]\n```\n\n- Why a limited account: folder ACLs limit what the agent can reach.\n- Why rules in one place: copies in each repository would drift apart.\n- Why the user pushes: remote publication happens only after user review.\n\n"
+    },
+    "17f5f2": {
+      "level": 2,
+      "title": "Documents",
+      "body": "\n- For agents: [Connecting Muse to a Local PC](GenDocs/Agent/local-connection-log.md)\n  It covers Tailscale, Windows MCP with a limited account, and Rider MCP running under that account.\n- For users: [Muse Tools Log](GenDocs/User/muse-tools-log.md)\n  A snapshot confirmed on 2026-12-15, listing the tool functions Muse can call in a conversation, grouped by namespace.\n- For users: [Muse App Connector Catalog](GenDocs/User/muse-connectors-log.md)\n  A snapshot confirmed on 2026-12-15, listing the registered app connectors with what each one does and whether it is free or paid.\n- For agents: [Rider Troubleshooting](GenDocs/Agent/troubleshooting/rider-troubleshooting.md)\n  It records causes and workarounds for verified Rider problems.\n- For agents: [Work Rules](GenDocs/Agent/work-rules.md)\n  The top-level work rules for agents.\n- For agents: [What Belongs in SOUL.md](GenDocs/Agent/soul.md)\n  What goes into the character and tone file, and what does not.\n- For agents: [What Belongs in MEMORY.md](GenDocs/Agent/memory.md)\n  The one-line rule template for the memory loaded into every conversation, and its writing rules.\n- For users: [What SOUL and MEMORY Are](GenDocs/User/soul-and-memory.md)\n  Why personality and rules are separate, and how templates and copies work.\n- For agents: [Hash ID Tool](GenDocs/Agent/hash-id.md)\n  A tool that points at agent-document sections by hash so only the needed section is read and Korean/English synchronization is checked.\n- For agents: [Verification Checklist](GenDocs/Agent/verification-checklist.md)\n  It records what to check before committing.\n- For agents: [Agent Rules](AGENTS.md)\n  The common documentation rules and the entry point for agents.\n"
+    }
+  }
+}

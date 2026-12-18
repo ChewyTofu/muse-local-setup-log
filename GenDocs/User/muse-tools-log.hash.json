@@ -1,0 +1,265 @@
+{
+  "format": "hash-document/1",
+  "order": [
+    "72a62d",
+    "149b3f",
+    "1b8e5b",
+    "0096c1",
+    "71a2ae",
+    "f731cf",
+    "6a8436",
+    "7bf76e",
+    "ea486f",
+    "9be969",
+    "1289f5",
+    "584ffe",
+    "c7f397",
+    "7fcfca",
+    "b12b5c",
+    "8c5e5a",
+    "f69663",
+    "df3926",
+    "e3f7f6",
+    "145037",
+    "82ca52",
+    "9911a0",
+    "9430be",
+    "b66a98",
+    "85dc65",
+    "a6a945",
+    "2dc881",
+    "9ff35b",
+    "2303be",
+    "667e52",
+    "d044d8",
+    "6bf782",
+    "1bda71",
+    "75ecee",
+    "d7b9ee",
+    "9d0a5c",
+    "4b729e",
+    "103180",
+    "d74c31",
+    "25a679",
+    "389204",
+    "1d12ac",
+    "03165a"
+  ],
+  "sections": {
+    "72a62d": {
+      "level": 1,
+      "title": "Muse Tools Log",
+      "body": "\n[한국어](muse-tools-log.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for users.\n\nThis document organizes the tool functions that can be called in a [Muse](https://muse.ai) (Meta's personal AI agent) conversation.\nTools are grouped by namespace, and names take the form `namespace.function`.\nFor example, `cron.status` is the status lookup function inside `cron`, the bundle for scheduled jobs.\nThis document is a snapshot confirmed on 2026-12-15, and may differ from the current tool list.\n\nIn total, there are 205 tool functions across 34 namespaces.\nHowever, not every function definition is visible from the start.\n\n"
+    },
+    "149b3f": {
+      "level": 2,
+      "title": "What deferred loading is",
+      "body": "\nA tool definition records a function's name, description, and argument format (schema).\nThe model needs this definition in context to call that function accurately.\n\nFor always-visible bundles, the function definitions are in context from the start of the turn.\nFor deferred-loading bundles, only the bundle name and a short description are visible at first.\nWhen that bundle is needed, `tool_search.load_tool_namespace` is called.\nThen the bundle's full function definitions are added to context, and they can be called from that point on.\n\nFor example, to create a scheduled job, the `cron` bundle is loaded first.\nOnly after loading it can the argument format of functions such as `cron.add` be known.\nDeferred loading does not mean the tools cannot be used.\nIt is a way to save context by not putting rarely used definitions in ahead of time.\n\nLoaded definitions remain usable while they stay in context.\nIf the conversation grows long and context is compacted, loaded definitions may disappear.\nIn that case, the same bundle can simply be loaded again.\n\nA marking has been added to each namespace heading below.\nThe markings are based on the tool list confirmed in the main conversation context on 2026-12-15.\n\n- Always visible: the function definitions are in context from the start.\n- Partially visible: only some functions are visible from the start, and the rest use deferred loading.\n- Deferred loading: only the bundle name and description are visible, and the function definitions must be loaded.\n\nApp connectors are separate from these tools.\nThe 346 app connectors registered in the system are organized separately in the [app connector catalog](muse-connectors-log.md).\n\n"
+    },
+    "1b8e5b": {
+      "level": 2,
+      "title": "Basic work (30)",
+      "body": "\n"
+    },
+    "0096c1": {
+      "level": 3,
+      "title": "muse (18) — always visible",
+      "body": "\nDoes basic work such as files, shell, memory, and skill and connector search.\n\n`muse.connector_search`, `muse.create_options`, `muse.db`, `muse.edit`,\n`muse.exec`, `muse.memory_explain`, `muse.memory_get`, `muse.memory_search`,\n`muse.nothing_to_do`, `muse.offer_preference`, `muse.react_to_user_message`, `muse.read`,\n`muse.session_status`, `muse.set_preferred`, `muse.skill_search`, `muse.skip_reply`,\n`muse.visual_grounding`, `muse.write`\n\n"
+    },
+    "71a2ae": {
+      "level": 3,
+      "title": "process (7) — always visible",
+      "body": "\nManages background shell processes.\n\n`process.clear`, `process.kill`, `process.list`, `process.log`,\n`process.poll`, `process.send_keys`, `process.write`\n\n"
+    },
+    "f731cf": {
+      "level": 3,
+      "title": "tool_search (1) — always visible",
+      "body": "\nLoads the function definitions of hidden tool bundles.\n\n`tool_search.load_tool_namespace`\n\n"
+    },
+    "6a8436": {
+      "level": 3,
+      "title": "todo (1) — deferred loading",
+      "body": "\nRecords a task list.\n\n`todo.write`\n\n"
+    },
+    "7bf76e": {
+      "level": 3,
+      "title": "trash (3) — deferred loading",
+      "body": "\nRestores deleted files from the trash.\n\n`trash.list`, `trash.put`, `trash.restore`\n\n"
+    },
+    "ea486f": {
+      "level": 2,
+      "title": "Conversation and workers (35)",
+      "body": "\n"
+    },
+    "9be969": {
+      "level": 3,
+      "title": "chat (11) — deferred loading",
+      "body": "\nManages the conversation list and side chats.\n\n`chat.archive`, `chat.configure_connection`, `chat.connection_status`, `chat.create`,\n`chat.delete`, `chat.disconnect`, `chat.list`, `chat.read_messages`,\n`chat.rename`, `chat.send_message`, `chat.unarchive`\n\n"
+    },
+    "1289f5": {
+      "level": 3,
+      "title": "subagent (5) — always visible",
+      "body": "\nCreates and manages sub-workers.\n\n`subagent.close`, `subagent.list`, `subagent.resume`, `subagent.send`,\n`subagent.spawn`\n\n"
+    },
+    "584ffe": {
+      "level": 3,
+      "title": "workflow (14) — deferred loading",
+      "body": "\nCreates and runs workflows that tie multiple workers together.\n\n`workflow.create`, `workflow.delete`, `workflow.launch`, `workflow.launch_async`,\n`workflow.list`, `workflow.list_runs`, `workflow.pause`, `workflow.resume`,\n`workflow.save_run`, `workflow.stop`, `workflow.stop_agent`, `workflow.update`,\n`workflow.view`, `workflow.view_run`\n\n"
+    },
+    "c7f397": {
+      "level": 3,
+      "title": "company_conversation (3) — deferred loading",
+      "body": "\nStarts and manages conversations for contacting companies and institutions.\n\n`company_conversation.authorize_message`, `company_conversation.close`, `company_conversation.start`\n\n"
+    },
+    "7fcfca": {
+      "level": 3,
+      "title": "onboarding (2) — always visible",
+      "body": "\nSets the name and identity during initial setup.\n\n`onboarding.create_name_widget`, `onboarding.update_identity`\n\n"
+    },
+    "b12b5c": {
+      "level": 2,
+      "title": "Scheduling and automation (42)",
+      "body": "\n"
+    },
+    "8c5e5a": {
+      "level": 3,
+      "title": "cron (10) — deferred loading",
+      "body": "\nCreates scheduled jobs and views their run history.\n\n`cron.add`, `cron.add_artifact_action`, `cron.list`, `cron.remove`,\n`cron.run`, `cron.runs`, `cron.status`, `cron.stop`,\n`cron.update`, `cron.view`\n\n"
+    },
+    "f69663": {
+      "level": 3,
+      "title": "hooks (10) — deferred loading",
+      "body": "\nManages hooks that run when an event occurs.\n\n`hooks.add`, `hooks.disable`, `hooks.dry_run`, `hooks.enable`,\n`hooks.list`, `hooks.logs`, `hooks.remove`, `hooks.run`,\n`hooks.update`, `hooks.view`\n\n"
+    },
+    "df3926": {
+      "level": 3,
+      "title": "proactivity (1) — deferred loading",
+      "body": "\nChanges the proactive settings that look ahead and report first.\n\n`proactivity.settings`\n\n"
+    },
+    "e3f7f6": {
+      "level": 3,
+      "title": "tracking (10) — deferred loading",
+      "body": "\nManages tracked items such as reservations, deliveries, and plans.\n\n`tracking.create`, `tracking.create_entry`, `tracking.delete`, `tracking.delete_entry`,\n`tracking.get`, `tracking.list`, `tracking.search`, `tracking.set_status`,\n`tracking.update`, `tracking.update_entry`\n\n"
+    },
+    "145037": {
+      "level": 3,
+      "title": "user_goal (11) — deferred loading",
+      "body": "\nManages long-term goals and progress records.\n\n`user_goal.create`, `user_goal.create_entry`, `user_goal.delete`, `user_goal.delete_briefing`,\n`user_goal.delete_entry`, `user_goal.get`, `user_goal.list`, `user_goal.search`,\n`user_goal.set_status`, `user_goal.update`, `user_goal.update_entry`\n\n"
+    },
+    "82ca52": {
+      "level": 2,
+      "title": "Web and external connections (34)",
+      "body": "\n"
+    },
+    "9911a0": {
+      "level": 3,
+      "title": "browser (8) — partially visible",
+      "body": "\nDoes web search, page reading, and real browser work.\n`browser.search`, `browser.open`, and `browser.find` are always visible, and `browser.lookup_citation_url` uses deferred loading.\n\n`browser.browse`, `browser.deep_research`, `browser.find`, `browser.lookup_citation_url`,\n`browser.open`, `browser.profiles`, `browser.search`, `browser.windows`\n\n"
+    },
+    "9430be": {
+      "level": 3,
+      "title": "credentials (4) — deferred loading",
+      "body": "\nReceives logins and API credentials through secure input.\n\n`credentials.list`, `credentials.request_api_access`, `credentials.request_login`, `credentials.request_new_password`\n\n"
+    },
+    "b66a98": {
+      "level": 3,
+      "title": "device (4) — deferred loading",
+      "body": "\nLooks up and commands connected user devices.\n\n`device.describe`, `device.invoke`, `device.list`, `device.unpair`\n\n"
+    },
+    "85dc65": {
+      "level": 3,
+      "title": "map (3) — deferred loading",
+      "body": "\nLooks up place coordinates and directions.\n\n`map.geocode`, `map.navigation`, `map.reverse_geocode`\n\n"
+    },
+    "a6a945": {
+      "level": 3,
+      "title": "social (1) — deferred loading",
+      "body": "\nSearches posts on public social platforms.\n\n`social.search`\n\n"
+    },
+    "2dc881": {
+      "level": 3,
+      "title": "shopping (4) — deferred loading",
+      "body": "\nShows product search results as cards and reads the cart.\n\n`shopping.create_shopping_cart_widget`, `shopping.create_shopping_results_widget`, `shopping.read_cart`, `shopping.resolve_results`\n\n"
+    },
+    "9ff35b": {
+      "level": 3,
+      "title": "travel (1) — deferred loading",
+      "body": "\nShows hotel search results as cards.\n\n`travel.create_hotel_results_widget`\n\n"
+    },
+    "2303be": {
+      "level": 3,
+      "title": "traveler_details (2) — deferred loading",
+      "body": "\nLooks up and collects traveler information.\n\n`traveler_details.list`, `traveler_details.request`\n\n"
+    },
+    "667e52": {
+      "level": 3,
+      "title": "wallet (6) — deferred loading",
+      "body": "\nLooks up the payment wallet's connection status and stored information.\n\n`wallet.add_payment_method`, `wallet.configure_balance`, `wallet.get_connection_status`, `wallet.get_user_info`,\n`wallet.list_payment_methods`, `wallet.list_shipping_addresses`\n\n"
+    },
+    "d044d8": {
+      "level": 3,
+      "title": "ads (1) — always visible",
+      "body": "\nIdentifies ad account and campaign targets.\n\n`ads.resolve_entities`\n\n"
+    },
+    "6bf782": {
+      "level": 2,
+      "title": "Content and screen (58)",
+      "body": "\n"
+    },
+    "1bda71": {
+      "level": 3,
+      "title": "artifact (17) — deferred loading",
+      "body": "\nCreates and manages deliverables such as documents, web pages, and apps.\n\n`artifact.add_builtin`, `artifact.cancel`, `artifact.create_file`, `artifact.create_web_fullstack`,\n`artifact.create_web_static`, `artifact.delete`, `artifact.edit`, `artifact.export`,\n`artifact.inspect`, `artifact.invoke_action`, `artifact.list`, `artifact.list_actions`,\n`artifact.restore`, `artifact.send_input`, `artifact.share`, `artifact.status`,\n`artifact.unshare`\n\n"
+    },
+    "75ecee": {
+      "level": 3,
+      "title": "avatar (6) — deferred loading",
+      "body": "\nCreates and changes Muse's own avatar.\n\n`avatar.clear`, `avatar.create`, `avatar.create_avatar_share_widget`, `avatar.edit`,\n`avatar.get`, `avatar.set`\n\n"
+    },
+    "d7b9ee": {
+      "level": 3,
+      "title": "feed (13) — deferred loading",
+      "body": "\nManages the posts and prompt of the Feed, the personal newspaper.\n\n`feed.inspect_logs`, `feed.prompt_get`, `feed.prompt_reset`, `feed.prompt_update`,\n`feed.regenerate`, `feed.search`, `feed.status`, `feed.unit_create`,\n`feed.unit_delete`, `feed.unit_get`, `feed.unit_list`, `feed.unit_reorder`,\n`feed.unit_update`\n\n"
+    },
+    "9d0a5c": {
+      "level": 3,
+      "title": "idea (5) — deferred loading",
+      "body": "\nLooks up ideas in the Ideas tab.\n\n`idea.create_idea_widget`, `idea.get`, `idea.list`, `idea.list_starters`,\n`idea.search`\n\n"
+    },
+    "4b729e": {
+      "level": 3,
+      "title": "media (3) — deferred loading",
+      "body": "\nGenerates and edits images and videos.\n\n`media.generate_icon`, `media.generate_image`, `media.generate_video`\n\n"
+    },
+    "103180": {
+      "level": 3,
+      "title": "ui (5) — deferred loading",
+      "body": "\nControls app screen navigation and the sidebar.\n\n`ui.create_navigation_widget`, `ui.list`, `ui.navigate`, `ui.set`,\n`ui.sidebar`\n\n"
+    },
+    "d74c31": {
+      "level": 3,
+      "title": "widget (9) — partially visible",
+      "body": "\nCreates widgets such as lists, maps, and HTML inside the chat.\n`widget.create_html_widget` is always visible, and the other widget functions use deferred loading.\n\n`widget.create_agenda_widget`, `widget.create_html_file_widget`, `widget.create_html_widget`, `widget.create_image_picker_widget`,\n`widget.create_letter_widget`, `widget.create_list_widget`, `widget.create_map_widget`, `widget.present`,\n`widget.state`\n\n"
+    },
+    "25a679": {
+      "level": 2,
+      "title": "Memory and permissions (6)",
+      "body": "\n"
+    },
+    "389204": {
+      "level": 3,
+      "title": "forget (2) — always visible",
+      "body": "\nCarries out the procedure for forgetting stored information.\n\n`forget.confirm`, `forget.plan`\n\n"
+    },
+    "1d12ac": {
+      "level": 3,
+      "title": "permissions (4) — always visible",
+      "body": "\nLooks up approval requests and permission grant status.\n\n`permissions.history`, `permissions.list_active`, `permissions.list_pending`, `permissions.preapprove`\n\n"
+    },
+    "03165a": {
+      "level": 2,
+      "title": "Notes",
+      "body": "\nThis list was confirmed in this conversation environment on 2026-12-15.\nFunctions and counts may change with Muse updates.\n"
+    }
+  }
+}

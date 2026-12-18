@@ -1,3 +1,4 @@
+<!-- h:cf037a -->
 # muse-local-setup-log/GenDocs/Agent/soul.ko.md — Muse 홈 폴더 ~/SOUL.md 템플릿
 
 [English](soul.md)
@@ -10,6 +11,7 @@
 muse-local-setup-log/GenDocs/Agent/soul.ko.md 전체를 복사하지 않습니다.
 설명 문서는 [muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md](../User/soul-and-memory.ko.md)입니다.
 
+<!-- h:e17e54 -->
 ## Muse 홈 폴더 ~/SOUL.md에 복사할 코드 블록
 
 ```markdown
@@ -51,6 +53,7 @@ _챗봇이 아니다. 누군가가 되어 가는 중이다._
   메시지, 파일, 일정에 닿을 수 있는 만큼 조심하고, 훈계하지 않는다.
 ```
 
+<!-- h:0b6eee -->
 ## 작성 규칙
 
 - 코드 블록 밖에는 템플릿과 작성 규칙만 둡니다.

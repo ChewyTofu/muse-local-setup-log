@@ -1,3 +1,4 @@
+<!-- h:49b2d2 -->
 # Muse App Connector Catalog
 
 [한국어](muse-connectors-log.ko.md)
@@ -11,6 +12,7 @@ Each connector is a dedicated toolset that connects a service so Muse can use it
 The descriptions are taken from the original system connector documents.
 This document is a snapshot confirmed on 2026-12-15, and may differ from the current connector list.
 
+<!-- h:4968a7 -->
 ## Pricing classification criteria
 
 Pricing was classified by researching each service's pricing policy as of 2026-12-15.
@@ -27,6 +29,7 @@ The result is 247 free, 96 paid, and 3 unknown.
 Pricing policies can change, so it is best to check each service's pricing page again before actually connecting it.
 Within each topic, entries are listed in the order free, paid, then unknown.
 
+<!-- h:6015be -->
 ## Travel & bookings (68)
 
 57 free, 11 paid, 0 unknown.
@@ -102,6 +105,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Vritto (`vritto`)                                                     | Paid  | Find, create and update tasks, notes, shopping lists, contacts, trips and other records in enabled Vritto modules. Review change proposals, get an overview,...  | Paid subscription required (trial only free) [Source](https://vritto.app/)                                                                                                        |
 | Zendesk (`zendesk`)                                                   | Paid  | Support tickets in Zendesk: find and summarize a customer's tickets, create tickets, add replies, and update status, priority, assignee, or group. Also reads... | Subscription required                                                                                                                                                             |
 
+<!-- h:ebde3d -->
 ## Shopping, payments & delivery (73)
 
 58 free, 13 paid, 2 unknown.
@@ -182,6 +186,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Body Trainer (`body_trainer`)                     | Unknown | Body Trainer connects your Body Trainer account so you can track calories, macros, and micronutrients; log food by typing a description or scanning a barcode... | Consumes AI credits, but free allowance and pricing plan could not be confirmed [Source](https://tedix.dev/apps/body-trainer/)             |
 | SOS Invoice (`sos_invoice`)                       | Unknown | SOS Invoice lets you create and manage invoices and estimates, record payments and expenses, track inventory, and review your business finances. You can draf... | Scope of free plan availability could not be confirmed [Source](https://www.appbrain.com/app/sos-invoicing-inventory/com.srlatch.invoices) |
 
+<!-- h:ef343e -->
 ## Media & content creation (86)
 
 54 free, 32 paid, 0 unknown.
@@ -275,6 +280,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | The Prompting Company (`the_prompting_company`)             | Paid  | See how AI answer engines talk about your product with The Prompting Company. Muse can show share of voice against competitors, cited sources, sentiment and...      | Paid subscription required [Source](https://promptingcompany.com/agents/pricing)                                                                                                                                 |
 | Xero (`xero`)                                               | Paid  | ## Connect an account                                                                                                                                                | Paid subscription required                                                                                                                                                                                       |
 
+<!-- h:7dd1c6 -->
 ## Health & fitness (16)
 
 10 free, 6 paid, 0 unknown.
@@ -298,6 +304,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Withings (`withings`)                         | Paid  | - Run `/opt/hatch/bin/withings` to read the user's Withings account. Every command returns JSON.                                                                 | App is free, but accounts created after 2026-10-12 require paid Withings+ membership to share data with free API apps [Source](https://static.withings.com/content/api/plans/plans.html) |
 | Workouter (`workouter`)                       | Paid  | Workouter lets you build and manage structured workouts and deliver them to your Apple Watch. You can list your saved workouts, create single-goal workouts (... | Pro account required                                                                                                                                                                     |
 
+<!-- h:bea58e -->
 ## Finance & business (35)
 
 18 free, 17 paid, 0 unknown.
@@ -340,6 +347,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | VODER (`voder`)                                       | Paid  | Ask plain-language questions about your accounting data from Xero, QuickBooks Online, MYOB, or FreshBooks.                                                       | Subscription required for Xero integration (some free beta) [Source](https://voder.ai/pricing/)                                                                                           |
 | Vurbalize (`vurbalize`)                               | Paid  | Vurbalize connects your Vurbalize account so you can ask questions about your website chat performance in plain language. You can pull headline KPIs and comp... | No free plan, paid plans [Source](https://vangal.com/saas-valuations/company/vurbalize-ai)                                                                                                |
 
+<!-- h:ba1135 -->
 ## Productivity & work (47)
 
 33 free, 14 paid, 0 unknown.
@@ -394,6 +402,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Trust & Will (`trustandwill`)               | Paid  | Check the connection and estate-plan status of the user's Trust & Will account.                                                                                    | Purchase of a will/trust plan required [Source](https://trustandwill.com/learn/is-trust-and-will-a-subscription)                                                                                                         |
 | Zoom (`zoom`)                               | Paid  | - Zoom reaches the user's meetings, recordings, transcripts and summaries, plus Team Chat, Canvas, Tasks, Whiteboard and Revenue Accelerator, through Zoom's...    | MCP requires a paid license of Zoom Workplace Pro or higher [Source](https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/)                                                                                       |
 
+<!-- h:e06402 -->
 ## Development & data (9)
 
 6 free, 3 paid, 0 unknown.
@@ -410,6 +419,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Glassnode (`glassnode`)                    | Paid  | Explore cryptocurrency market data, on-chain metrics, and Glassnode research.                                                                                    | Paid subscription required [Source](https://coinradardaily.com/companies/glassnode)                                |
 | 1Password (`onepassword`)                  | Paid  | - Sign in to websites in the Muse browser using logins stored in the user's 1Password vault.                                                                     | Subscription required (only trial is free)                                                                         |
 
+<!-- h:e776dc -->
 ## Life & local (2)
 
 2 free, 0 paid, 0 unknown.
@@ -419,6 +429,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Inkspired (`inkspired`) | Free  | Connect Muse to your Inkspired account to get AI help across your entire writing workflow. Ask where readers drop off and why, get summaries of comments and... | Free plan, connector available by logging in to account [Source](https://getinkspired.com/en/connectors/) |
 | Opendoor (`opendoor`)   | Free  | Opendoor home value, selling comparisons, and mortgage estimates                                                                                                | Goods/services paid for separately                                                                        |
 
+<!-- h:6c4267 -->
 ## Other (10)
 
 9 free, 0 paid, 1 unknown.
@@ -436,6 +447,7 @@ Within each topic, entries are listed in the order free, paid, then unknown.
 | Uber (Courier) (`uber_courier`)                 | Free    | - Request local deliveries through Uber, which connects users with independent couriers. The user must be the sender or recipient. Use `/opt/hatch/bin/uber-c... | Goods/services paid for separately                                                                                                            |
 | TAI - Ecosistema Inteligente (`tai_ecosistema`) | Unknown | Review merchant activity and manage campaigns with TAI - Ecosistema Inteligente.                                                                                 | Pricing information could not be verified                                                                                                     |
 
+<!-- h:0a9253 -->
 ## Notes
 
 This list was checked against the system connector documents folder on 2026-12-15.

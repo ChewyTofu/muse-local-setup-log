@@ -1,3 +1,4 @@
+<!-- h:e55c56 -->
 # muse-local-setup-log/GenDocs/Agent/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿
 
 [English](memory.md)
@@ -10,6 +11,7 @@
 muse-local-setup-log/GenDocs/Agent/memory.ko.md 전체를 복사하지 않습니다.
 설명 문서는 [muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md](../User/soul-and-memory.ko.md)입니다.
 
+<!-- h:2e9ba3 -->
 ## Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록
 
 ```markdown
@@ -82,6 +84,7 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
   약속이 생기면 한 줄씩 적고, 끝나면 그 줄을 지운다.
 ```
 
+<!-- h:5e3533 -->
 ## 작성 규칙
 
 - 코드 블록 밖에는 템플릿과 작성 규칙만 둡니다.

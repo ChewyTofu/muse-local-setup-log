@@ -1,3 +1,4 @@
+<!-- h:7f9346 -->
 # Connecting Muse to a Local PC
 
 [한국어](local-connection-log.ko.md)
@@ -37,6 +38,7 @@ The source for per-tool arguments and calling examples is the tool descriptions
 and `inputSchema` from the VM helper's and each client's `list-tools`; they are
 not copied here.
 
+<!-- h:77eefd -->
 ## Prerequisites
 
 If any of this state is missing, the agent does not create it on its own; it
@@ -62,6 +64,7 @@ to read and write that config.
 Run from the main account, they see a different config in the main account's
 folder.
 
+<!-- h:19f02e -->
 ## Building the clients
 
 Both clients target `net10.0` and are platform-independent.
@@ -80,6 +83,7 @@ Off Windows, run the `.dll` in the same folder with `dotnet`.
 Both clients default to a 300-second timeout per request; change it with
 `--timeout-seconds <seconds>`.
 
+<!-- h:01793c -->
 ## Running the Windows MCP client
 
 Give the endpoint with `--endpoint`, the `WINDOWS_MCP_ENDPOINT` environment
@@ -125,6 +129,7 @@ Bundle calls that do not depend on earlier results into `batch`.
 A bundle-transfer manifest is `[{"local_path": "...", "remote_path": "..."}]`.
 Confirm the connection with `list-tools`, then one read-only call.
 
+<!-- h:a09628 -->
 ## Running the Rider client
 
 First find the state file, `rider-mcp-bridge-<instance>.txt`.
@@ -182,6 +187,7 @@ call tools with the Rider account's permissions.
 Keep it reachable only inside a trusted network and limit its range with a
 firewall.
 
+<!-- h:c62ba6 -->
 ## When the connection drops: check order
 
 1. Run `list-tools` with the client and classify the result.

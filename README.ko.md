@@ -1,3 +1,4 @@
+<!-- h:a62423 -->
 # Muse 로컬 셋업 로그
 
 [English](README.md)
@@ -9,6 +10,7 @@
 [Muse](https://muse.ai)(Meta의 개인 AI 에이전트)와 협업한 기록과 문서입니다.
 로컬 Windows PC와 개발 도구에 어떻게 연결했는지를 다룹니다.
 
+<!-- h:9ef647 -->
 ## 한눈에 보기
 
 Muse가 사용자의 Windows PC와 Rider를 안전하게 다루기 위한 연결과 규칙을 정리한 저장소입니다.
@@ -28,6 +30,7 @@ flowchart LR
 - 왜 규칙이 한 곳인가: 저장소마다 복사하면 규칙이 서로 어긋나기 때문입니다.
 - 왜 push를 사용자가 하는가: 원격 반영은 사용자가 확인한 뒤 직접 하기 위해서입니다.
 
+<!-- h:17f5f2 -->
 ## 문서
 
 - 에이전트용: [Muse를 로컬 PC에 연결하기](GenDocs/Agent/local-connection-log.ko.md)

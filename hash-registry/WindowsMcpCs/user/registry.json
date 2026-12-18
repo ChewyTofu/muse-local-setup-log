@@ -1,4 +1,73 @@
 {
   "define": {},
-  "section": {}
+  "section": {
+    "080c2c": {
+      "document": "GenDocs/User/windows-mcp-config-gui.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "08b257": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "10b31e": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "1aa10b": {
+      "document": "GenDocs/User/windows-mcp-config-gui.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "288099": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "306ca0": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "38a8e1": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "5453b3": {
+      "document": "GenDocs/User/windows-mcp-config-gui.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "6a3365": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "757e67": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "8f03ae": {
+      "document": "GenDocs/User/windows-mcp-config-gui.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "9969ad": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "9c9f2f": {
+      "document": "GenDocs/User/windows-mcp-config-gui.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "a21647": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "c3a398": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "e5b7c4": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    },
+    "f8881a": {
+      "document": "README.ko.hash.json",
+      "repository": "WindowsMcpCs"
+    }
+  }
 }

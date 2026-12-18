@@ -1,3 +1,4 @@
+<!-- h:cf037a -->
 # muse-local-setup-log/GenDocs/Agent/soul.md — template for ~/SOUL.md in the Muse home folder
 
 [한국어](soul.ko.md)
@@ -10,6 +11,7 @@ Copy only the code block below into `~/SOUL.md` in the Muse home folder.
 Do not copy the whole muse-local-setup-log/GenDocs/Agent/soul.md document.
 The explanation document is [muse-local-setup-log/GenDocs/User/soul-and-memory.md](../User/soul-and-memory.md).
 
+<!-- h:e17e54 -->
 ## Code block to copy into ~/SOUL.md in the Muse home folder
 
 ```markdown
@@ -51,6 +53,7 @@ State the conclusion first, then attach the evidence and the verified scope.
   Handle the access to messages, files, and schedules with care, and do not preach.
 ```
 
+<!-- h:0b6eee -->
 ## Writing rules
 
 - Outside the code block, keep only the template and writing rules.

@@ -1,3 +1,4 @@
+<!-- h:73c22e -->
 # Work Rules
 
 [한국어](work-rules.ko.md)
@@ -10,6 +11,7 @@ muse-local-setup-log/GenDocs/Agent/work-rules.md is the original for the top-lev
 Follow the [Rule authority hierarchy section of muse-local-setup-log/AGENTS.md](../../AGENTS.md#rule-authority-hierarchy) for authority and conflict precedence.
 The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder, and muse-local-setup-log/GenDocs/Agent/work-rules.md is the execution rules read next.
 
+<!-- h:8447b8 -->
 ## Work-start order
 
 1. Read muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/Agent/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
@@ -24,12 +26,14 @@ The first gate that enforces reading is the Work-start gate section of `~/MEMORY
 5. Do not rewrite a live config file wholesale.
    Change only the items being changed, preserve everything else as is, and check a backup and the diff before saving.
 
+<!-- h:ab8982 -->
 ## Work-continuity checkpoint
 
 Do not keep long-running work state only in the conversation.
 When a turn ends or the context is compacted, a plan that was not written to a file can disappear.
 The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 
+<!-- h:5af263 -->
 ### Location
 
 | Work | Checkpoint file path (relative to each repository root) |
@@ -52,6 +56,7 @@ That is because checkpoints must be findable before the documents are read; when
 - Never create a checkpoint under a different name.
   A different name means the next agent cannot find the checkpoint.
 
+<!-- h:9ce964 -->
 ### Format
 
 Use the headings and order below as-is.
@@ -81,6 +86,7 @@ Write `none` instead of leaving an item empty.
 - <push, installation, restart, or other work the user must do, or none>
 ```
 
+<!-- h:a23a9e -->
 ### When to read
 
 - When starting work, first check whether `checkpoint.md` exists in the local folder being worked on.
@@ -91,6 +97,7 @@ Write `none` instead of leaving an item empty.
 - When delegating work to another agent, state the repository-root-relative path and the verified absolute path of the checkpoint file in the instruction.
   The delegated agent reads `checkpoint.md` at that path when starting work and updates `checkpoint.md` whenever a step finishes.
 
+<!-- h:5f9c30 -->
 ### When to update
 
 - Create `checkpoint.md` before starting long work.
@@ -99,6 +106,7 @@ Write `none` instead of leaving an item empty.
 - Do not put checkpoint content into `~/MEMORY.md` in the Muse home folder.
   `~/MEMORY.md` in the Muse home folder is the place for long-lived rules, and `checkpoint.md` is the place for the work in progress.
 
+<!-- h:9740c3 -->
 ### When to delete
 
 - Delete `checkpoint.md` after the work is finished and the completion report is done.
@@ -106,6 +114,7 @@ Write `none` instead of leaving an item empty.
 - Do not delete `checkpoint.md` while the work is unfinished.
   In the `checkpoint.md` of stopped work, write the reason for stopping and the condition for resuming under Current state.
 
+<!-- h:bc4c30 -->
 ## Batched calls
 
 If the next call can be decided without seeing the previous call's result, do not call them one by one.
@@ -121,12 +130,14 @@ Decide explicitly before the call whether to continue past a failure and whether
 Do not copy detailed usage such as step-result checks, stopping behavior, or limit arguments into documents, per [Common documentation rules](../../AGENTS.md#common-documentation-rules).
 
 
+<!-- h:93010a -->
 ## Polling for status
 
 When there is no direct completion signal and status must be checked repeatedly, increase the interval between checks in this order: 2, 3, 5, 8, 12, 18, 25, 35, 50, and 60 seconds.
 After 60 seconds, repeat the same sequence again from 2 seconds.
 Starting with a long wait makes a job that finishes in a few seconds look slow.
 
+<!-- h:a93964 -->
 ## Choosing tools and judging efficiency
 
 Choose a tool by token saving, speed, and performance together.
@@ -138,6 +149,7 @@ For example, widen the read range when a ranged read does not give enough contex
 Conversely, do not do a full read or a capture that contributes nothing to accuracy.
 Before calling, decide whether the target is inside an open project or outside it, whether text can settle the question, whether the whole thing is needed, and whether the call depends on an earlier result.
 
+<!-- h:0be49c -->
 ### Code and documents inside a project
 
 For code and documents inside an open Rider project, the default is to find the location with Rider search, read only the needed range, edit in place, and check with Problems.
@@ -157,6 +169,7 @@ Before switching, first confirm that the miss is not caused by picking the wrong
 When search does not find it, check whether the search term and scope are right and whether the file is outside the project, then move to a direct check.
 Even in a direct check, narrow down the file and range instead of fetching everything.
 
+<!-- h:6bacf3 -->
 ### Outside the project and the running environment
 
 Files outside the project, git status and commits, process and server state, captures, and multi-file transfer default to Windows-MCP.
@@ -165,6 +178,7 @@ When several files move at once, use the multi-file transfer instead of calling 
 If Windows-MCP is not connected, do only what Rider can do and report the rest as a connection problem.
 Do not quietly shrink the checked scope because of a connection failure, and do not widen the scope through another tool as a workaround.
 
+<!-- h:fb06e8 -->
 ### When to keep a Terminal session open
 
 In effect, once the server starts, the agent starts a Windows-MCP `Terminal` session and begins work there.
@@ -214,6 +228,7 @@ If a lost connection drops a `run` response, do not re-run the command; recover 
 Run one client, execute only independent requests in parallel inside it, and keep result order as submission order.
 When subagents work in parallel, assign sessions separately per agent.
 
+<!-- h:7bf661 -->
 ### How much to read
 
 The default order is to narrow the location by search, then read only the needed range.
@@ -234,6 +249,7 @@ Re-check anyway when another agent or the user may have edited it in between, or
 Reduce result size by narrowing the read range.
 Do not impose a size limit the caller did not decide on for a stated reason and truncate the result.
 
+<!-- h:3028af -->
 ### Bundling and captures
 
 Whether to bundle or split follows the Batched calls section above and is not decided again here.
@@ -247,12 +263,14 @@ The same applies when the user asks for a screen check or when visual verificati
 When capturing, narrowing to the target window and area is the default.
 Capture widely only when the window cannot be identified, and narrow down and re-check once it is identified.
 
+<!-- h:77c37b -->
 ### When the judgment is unclear
 
 When unclear, check first with a small range or a cheap call, and widen only when that is not enough.
 But when the check call itself costs more, such as with a small file or when the whole is already known to be needed, read the needed range directly.
 When switching from the default tool to another, leave in the report why the original tool did not work and how the verified scope changed after the switch.
 
+<!-- h:0d1767 -->
 ## Verification and reporting
 
 - Lead a completion report with the status and conclusion in plain language.
@@ -268,6 +286,7 @@ When switching from the default tool to another, leave in the report why the ori
 - If a document differs from reality, verify from actual evidence, then fix the document.
 - Do not write unverified content into documents as a guess.
 
+<!-- h:3650f4 -->
 ## Open-decision management
 
 Items the user has not decided yet go in the open-decisions section of that local folder's root `AGENTS.md`.

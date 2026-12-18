@@ -1,4 +1,53 @@
 {
   "define": {},
-  "section": {}
+  "section": {
+    "022370": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "680688": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "6cea36": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "70ccd1": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "741a1b": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "7adf52": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "800891": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "a2dc9e": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "d13662": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "d46381": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "e6740f": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    },
+    "fcbee5": {
+      "document": "README.ko.hash.json",
+      "repository": "rider-mcp-bridge"
+    }
+  }
 }

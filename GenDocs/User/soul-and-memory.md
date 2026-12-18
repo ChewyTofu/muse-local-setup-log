@@ -1,3 +1,4 @@
+<!-- h:ab833e -->
 # muse-local-setup-log/GenDocs/User/soul-and-memory.md — what SOUL and MEMORY are
 
 [한국어](soul-and-memory.ko.md)
@@ -9,6 +10,7 @@
 This document explains where personality and rules live so that an agent whose memory was reset can define itself and start work.
 The agent templates and writing rules live in [muse-local-setup-log/GenDocs/Agent/soul.md](../Agent/soul.md) and [muse-local-setup-log/GenDocs/Agent/memory.md](../Agent/memory.md).
 
+<!-- h:6a5b6d -->
 ## At a glance
 
 The documents split into three kinds.
@@ -25,6 +27,7 @@ When a name is decided, only that line changes to the decided name.
 Personality and rules are separate because changing tone and changing work rules are different jobs.
 Mixed in one file, editing tone would shake the rules and editing rules would shake the tone.
 
+<!-- h:3b8da4 -->
 ## Template and copy
 
 muse-local-setup-log/GenDocs/Agent/soul.md and muse-local-setup-log/GenDocs/Agent/memory.md are template documents.
@@ -41,6 +44,7 @@ muse-local-setup-log/GenDocs/Agent/soul.md and muse-local-setup-log/GenDocs/Agen
 When a rule or the tone changes, edit the file in the Muse home folder and reflect the same change in the template code block.
 That way the next reset starts with the same personality and rules.
 
+<!-- h:fa3df2 -->
 ## Why MEMORY is the gate
 
 `~/MEMORY.md` in the Muse home folder loads first in every conversation.
@@ -50,6 +54,7 @@ The gate forbids other tool calls until muse-local-setup-log/AGENTS.md, muse-loc
 A rule that says "read the documents" cannot reach an agent that has not read the documents if the rule lives only inside those documents.
 `~/MEMORY.md` in the Muse home folder, loaded first, must enforce the reading for document separation to actually work.
 
+<!-- h:81d925 -->
 ## What belongs in MEMORY
 
 `~/MEMORY.md` in the Muse home folder loads into every conversation, so every item repeats its token cost.
@@ -65,6 +70,7 @@ Rules already present in a document read before a specific task, such as Korean-
 Link tables are not copied either.
 The Purpose and reading order section of muse-local-setup-log/AGENTS.md alone reaches every per-task original document.
 
+<!-- h:146158 -->
 ## Context compaction
 
 Long conversations turn into a summary, and a summary can shrink or alter a rule's numbers and conditions.
@@ -77,6 +83,7 @@ Each rule is one sentence for the same reason.
 Splitting a condition onto the next line lets compaction drop the condition alone.
 Keeping it short is itself a safeguard.
 
+<!-- h:71c21a -->
 ## Work continuity
 
 Current-work state never goes into `~/MEMORY.md` in the Muse home folder.
@@ -87,6 +94,7 @@ The original for `checkpoint.md` format, update timing, and deletion timing is t
 When work ends, `checkpoint.md` is deleted.
 A finished record left behind would make the next agent read stale state as current state.
 
+<!-- h:c58cb2 -->
 ## Order after a reset
 
 An agent whose memory was reset starts from muse-local-setup-log/AGENTS.md alone.

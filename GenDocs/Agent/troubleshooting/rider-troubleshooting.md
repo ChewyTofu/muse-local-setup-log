@@ -1,3 +1,4 @@
+<!-- h:377383 -->
 # Rider Troubleshooting
 
 [한국어](rider-troubleshooting.ko.md)
@@ -9,6 +10,7 @@
 This document contains only causes and workarounds for verified problems.
 Follow [Rider and MCP in the agent rules](../../../AGENTS.md#rider-and-mcp) for the update criteria.
 
+<!-- h:5843e1 -->
 ## Markdown document inspection
 
 To inspect a documentation-only folder in Rider, create an empty `.slnx` solution and explicitly register each Markdown file.
@@ -18,6 +20,7 @@ The `**/*.md` wildcard was tested, but Rider did not include the files in the so
 Rider's bundled Markdown plugin checks links, heading anchors, tables, list numbering, and similar issues.
 If a file is not included in the solution, `lint_files` returns `File is not included in any project of the current solution`.
 
+<!-- h:f6a134 -->
 ## MCP inspection results
 
 In a test on 2026-12-16, a file contained broken links, heading anchors, link labels, a table, and list numbering.
@@ -29,6 +32,7 @@ Instead, open the file in the editor and read `Problems View` with `rider_tool_w
 The window ID is `Problems View`, not `Problems`.
 The file must be open, and the File tab in the Problems window must point to that file.
 
+<!-- h:9e9388 -->
 ## Reformatting and reading the Problems window
 
 Verified on 2026-12-16 in the Rider instance running as the `muse` account.

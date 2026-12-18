@@ -1,3 +1,4 @@
+<!-- h:ab833e -->
 # muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md — SOUL과 MEMORY는 무엇인가
 
 [English](soul-and-memory.md)
@@ -9,6 +10,7 @@
 기억이 초기화된 에이전트가 자신을 정의하고 작업을 시작할 수 있게, 성격과 규칙을 어디에 두는지를 설명하는 문서입니다.
 에이전트용 템플릿과 작성 규칙은 [muse-local-setup-log/GenDocs/Agent/soul.ko.md](../Agent/soul.ko.md)와 [muse-local-setup-log/GenDocs/Agent/memory.ko.md](../Agent/memory.ko.md)에 있습니다.
 
+<!-- h:6a5b6d -->
 ## 한눈에 보기
 
 문서는 세 종류로 나뉩니다.
@@ -25,6 +27,7 @@
 성격과 규칙을 나눈 이유는, 말투를 바꾸는 일과 작업 규칙을 바꾸는 일이 서로 다른 일이기 때문입니다.
 한 파일에 섞으면 말투를 고칠 때 규칙이 함께 흔들리고, 규칙을 고칠 때 말투가 함께 흔들립니다.
 
+<!-- h:3b8da4 -->
 ## 템플릿과 복사본
 
 muse-local-setup-log/GenDocs/Agent/soul.ko.md와 muse-local-setup-log/GenDocs/Agent/memory.ko.md는 템플릿 문서입니다.
@@ -41,6 +44,7 @@ muse-local-setup-log/GenDocs/Agent/soul.ko.md와 muse-local-setup-log/GenDocs/Ag
 규칙이나 말투가 바뀌면 Muse 홈 폴더의 파일을 고치고, 같은 변경을 템플릿 코드 블록에도 반영합니다.
 그래야 다음 초기화 때도 같은 성격과 규칙으로 시작합니다.
 
+<!-- h:fa3df2 -->
 ## MEMORY가 관문인 이유
 
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 먼저 실립니다.
@@ -50,6 +54,7 @@ Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 �
 문서를 읽으라는 규칙이 문서 안에만 있으면, 문서를 읽지 않은 에이전트에게는 그 규칙이 닿지 않습니다.
 가장 먼저 실리는 Muse 홈 폴더의 `~/MEMORY.md`가 읽기를 강제해야 문서 분리가 실제로 동작합니다.
 
+<!-- h:81d925 -->
 ## MEMORY에 무엇을 넣는가
 
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에 실리므로 항목마다 토큰 비용이 반복됩니다.
@@ -65,6 +70,7 @@ Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에 실리므로 항목마다 토�
 링크 표도 복사하지 않습니다.
 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절 하나로 할 일별 원본 문서에 도달하기 때문입니다.
 
+<!-- h:146158 -->
 ## 맥락 압축
 
 대화가 길어지면 맥락이 요약으로 바뀌고, 요약은 규칙의 숫자와 조건을 줄이거나 바꿀 수 있습니다.
@@ -77,6 +83,7 @@ Muse 홈 폴더의 `~/MEMORY.md` 자체가 훼손됐으면 백업 템플릿 코�
 조건을 다음 줄로 나누면 압축에서 조건만 떨어질 수 있습니다.
 짧게 유지하는 것 자체가 방지책입니다.
 
+<!-- h:71c21a -->
 ## 작업 연속성
 
 지금 작업의 상태는 Muse 홈 폴더의 `~/MEMORY.md`에 넣지 않습니다.
@@ -87,6 +94,7 @@ Muse 홈 폴더의 `~/MEMORY.md` 자체가 훼손됐으면 백업 템플릿 코�
 작업이 끝나면 `checkpoint.md`를 지웁니다.
 끝난 기록을 남기면 다음 에이전트가 낡은 상태를 현재 상태로 읽기 때문입니다.
 
+<!-- h:c58cb2 -->
 ## 초기화 뒤 순서
 
 기억이 초기화된 에이전트는 muse-local-setup-log/AGENTS.ko.md 하나로 시작합니다.

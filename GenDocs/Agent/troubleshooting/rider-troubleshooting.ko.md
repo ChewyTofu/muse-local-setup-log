@@ -1,3 +1,4 @@
+<!-- h:377383 -->
 # Rider 문제 해결
 
 [English](rider-troubleshooting.md)
@@ -9,6 +10,7 @@
 확인된 문제의 원인과 우회 방법만 적습니다.
 업데이트 기준은 [에이전트 규칙의 Rider와 MCP](../../../AGENTS.ko.md#rider와-mcp)를 따릅니다.
 
+<!-- h:5843e1 -->
 ## Markdown 문서 검사
 
 문서만 있는 폴더를 Rider에서 검사하려면 빈 `.slnx` 솔루션을 만들고 Markdown 파일을 명시적으로 등록합니다.
@@ -18,6 +20,7 @@
 Rider의 번들 Markdown 플러그인은 링크, 제목 앵커, 표, 목록 번호 등을 검사합니다.
 파일이 솔루션에 포함되지 않으면 `lint_files`가 `File is not included in any project of the current solution`을 반환합니다.
 
+<!-- h:f6a134 -->
 ## MCP 검사 결과
 
 2026-12-16 시험에서는 깨진 링크, 제목 앵커, 링크 라벨, 표, 목록 번호를 넣은 파일이 Rider Problems 창에 문제로 표시됐습니다.
@@ -28,6 +31,7 @@ Rider의 번들 Markdown 플러그인은 링크, 제목 앵커, 표, 목록 번�
 창 ID는 `Problems`가 아니라 `Problems View`입니다.
 파일이 열려 있고 Problems 창의 File 탭이 그 파일을 가리켜야 합니다.
 
+<!-- h:9e9388 -->
 ## 서식 적용과 Problems 창 읽기
 
 2026-12-16에 `muse` 계정 Rider에서 확인한 내용입니다.

@@ -1,3 +1,4 @@
+<!-- h:979264 -->
 # AGENTS.ko.md
 
 [English](AGENTS.md)
@@ -9,6 +10,7 @@
 이 문서는 기억이 초기화된 에이전트가 GitHub 링크 하나로 받아, 링크된 문서들을 따라 읽으며 네 로컬 폴더 작업을 준비하는 진입점입니다.
 문서가 나뉘어 있는 것은 링크로 연결되기 때문이며, 이 문서 하나에 모든 내용을 복사하지 않습니다.
 
+<!-- h:92c1ef -->
 ## 작업 시작 강제 규칙
 
 읽기 강제의 첫 관문은 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절입니다.
@@ -39,6 +41,7 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
   관문 절이 없으면 충돌이 아니라 누락으로 보고, 기존 내용을 지우지 않은 채 muse-local-setup-log/GenDocs/Agent/memory.ko.md 코드 블록의 관문 절을 Muse 홈 폴더의 `~/MEMORY.md` 맨 앞에 넣고 그 사실을 보고합니다.
   Muse 홈 폴더의 `~/MEMORY.md`를 고칠 수 없으면 그 사실을 보고하고, 현재 대화에서는 관문 순서를 직접 따라 읽습니다.
 
+<!-- h:735cea -->
 ## 기억 초기화 뒤 부트스트랩
 
 기억이 초기화된 에이전트는 muse-local-setup-log 저장소 루트의 `AGENTS.ko.md` 하나로 시작합니다.
@@ -252,6 +255,7 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    에이전트 이름은 Muse 홈 폴더의 `~/SOUL.md`의 `- 이름: 아직 정해지지 않음` 줄을 `- 이름: <정해진 이름>`으로 바꿔 적습니다.
    캐릭터와 이모지는 사용자가 정할 때만 그 이름 줄 아래에 한 줄씩 추가합니다.
 
+<!-- h:4583d5 -->
 ## muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서
 
 - muse-local-setup-log/AGENTS.ko.md는 에이전트용입니다.
@@ -261,6 +265,7 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
 - 날짜가 있는 기록과 현재 규칙을 구분합니다.
 - 날짜가 있는 기록은 확인 당시의 상태이며, 현재 상태로 단정하지 않습니다.
 
+<!-- h:2a713c -->
 ### 준비 완료 뒤 주제별 찾기
 
 아래 목록은 부트스트랩 준비 완료 뒤 주제별로 찾을 문서 순서이며, 최소 읽기 경로에 더해 전부 읽어야 준비가 끝나는 목록이 아닙니다.
@@ -281,6 +286,7 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
 실제 파일, 실행 중인 프로그램, git 상태처럼 직접 확인할 수 있는 근거로 확인합니다.
 확인한 사실과 확인하지 못한 범위를 나눠 보고하고, 낡은 문서는 확인한 범위 안에서 고칩니다.
 
+<!-- h:d9cd8f -->
 ## 전체 그림
 
 muse-local-setup-log/AGENTS.ko.md 하나만 받은 에이전트는 아래 그림으로 전체를 먼저 파악합니다.
@@ -297,6 +303,7 @@ flowchart LR
     Docs --> Repos["네 로컬 폴더<br/>WindowsMcpCs · rider-mcp-bridge<br/>muse-local-setup-log · Unreal-Notes"]
 ```
 
+<!-- h:79db18 -->
 ## 왜 이렇게 만들었는가
 
 - 에이전트가 VM 밖의 실제 PC와 IDE를 다뤄야 해서, 연결을 Tailscale 안으로 제한했습니다.
@@ -309,6 +316,7 @@ flowchart LR
 - push와 플러그인 설치, 서버 재시작은 사용자가 직접 합니다.
   에이전트는 커밋까지만 하고, 라이브 적용 여부를 따로 보고합니다.
 
+<!-- h:77b17e -->
 ## 에이전트 작업 흐름
 
 ```mermaid
@@ -336,6 +344,7 @@ flowchart TD
 6. 실패한 단계와 확인하지 못한 범위를 숨기지 않습니다.
 7. 커밋할 파일은 명시적으로 add하고, push는 하지 않습니다.
 
+<!-- h:f7d8d1 -->
 ## 도구 선택 판단
 
 Problems는 Rider가 문서와 코드의 문제를 모아 보여 주는 창입니다.
@@ -355,6 +364,7 @@ Markdown 문제 검사는 Rider Problems 창을 쓰고, 빈 결과만으로 문�
 포트와 경로는 하드코딩하지 않습니다.
 Rider 중계 포트는 인스턴스 상태 파일에서 읽습니다.
 
+<!-- h:29c8a3 -->
 ## 규칙 권한 위계
 
 사용자가 지금 직접 지시한 내용이 문서 규칙과 충돌하면, 사용자 지시를 우선하고 충돌 사실을 보고합니다.
@@ -372,6 +382,7 @@ WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에서 muse-
 muse-local-setup-log/AGENTS.md 영어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`입니다.
 muse-local-setup-log GitHub 저장소나 기본 브랜치가 바뀌면 위 두 주소가 실제 GitHub 원격 저장소와 맞는지 먼저 확인합니다.
 
+<!-- h:a36c85 -->
 ## 배경
 
 - Muse는 자체 VM에서 실행되는 개인 AI 에이전트입니다.
@@ -417,6 +428,7 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 상태 파일 확인 폴더의 날짜 있는 값은 부트스트랩 B-8과 muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 Rider 클라이언트 실행 절에 있으며, 여기서 다시 복사하지 않습니다.
 Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없으면 파일명 패턴으로 찾고 찾은 절대 경로를 보고합니다.
 
+<!-- h:fabf36 -->
 ## 공통 문서 규칙
 
 - muse-local-setup-log/AGENTS.ko.md가 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 공통 문서 규칙 원본입니다.
@@ -485,6 +497,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 - 상태 확인 폴링 간격 같은 공통 작업 규칙은 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 muse-local-setup-log/GenDocs/Agent/work-rules.md에 둡니다.
 - WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 규칙을 복사하지 않고 링크합니다.
 
+<!-- h:1b5155 -->
 ## 저장소 위치
 
 아래 표의 로컬 경로는 2026-12-18에 현재 PC에서 확인한 각 저장소 루트 위치이며, 규칙이 아니라 날짜 있는 확인 값입니다.
@@ -506,6 +519,7 @@ muse-local-setup-log/GenDocs/Agent/memory.ko.md 관문의 muse-local-setup-log �
 | muse-local-setup-log   | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`     | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md)   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log)   |
 | Unreal-Notes           | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`                 | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)           | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                   |
 
+<!-- h:49f00c -->
 ## 구조
 
 - `README.ko.md`와 `README.md`는 저장소 루트에 둡니다.
@@ -564,6 +578,7 @@ hash-registry/
 - 커넥터 카탈로그의 출처는 확인 당시 시스템 커넥터 문서 폴더입니다.
 - 출처를 다시 확인할 수 없으면 날짜와 개수를 현재 값처럼 바꾸지 않습니다.
 
+<!-- h:30c23d -->
 ## Rider와 MCP
 
 - Markdown 검사는 `lint_files` 등의 빈 결과만으로 판단하지 않습니다.
@@ -574,6 +589,7 @@ hash-registry/
 - 확인한 범위와 확인하지 않은 범위를 나눠 보고합니다.
 - Rider를 실제로 열지 않았으면 Rider 검사를 했다고 말하지 않습니다.
 
+<!-- h:ca8b45 -->
 ## 검증·보고·실패 보고
 
 검증과 보고의 원본은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 검증과 보고 절](GenDocs/Agent/work-rules.ko.md#검증과-보고)입니다.
@@ -581,6 +597,7 @@ hash-registry/
 커밋 전 항목은 [muse-local-setup-log/GenDocs/Agent/verification-checklist.ko.md](GenDocs/Agent/verification-checklist.ko.md)에만 적고 muse-local-setup-log/AGENTS.ko.md에 중복해 나열하지 않습니다.
 확인된 Rider 문제의 원인과 우회는 [muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md](GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md)에만 적습니다.
 
+<!-- h:befa7e -->
 ## Git
 
 muse-local-setup-log/AGENTS.ko.md의 Git 절이 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 공통 git 규칙입니다.
@@ -611,6 +628,7 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 WindowsMcpCs, rider-mcp-bridge, 
 - ahead/behind 숫자는 확인한 시점의 값입니다.
 - push 명령을 안내할 때는 그 시점에 다시 확인합니다.
 
+<!-- h:0ea5de -->
 ## 미결
 
 - 프로젝트 맞춤법 사전 도입은 사용자가 아직 결정하지 않았습니다.

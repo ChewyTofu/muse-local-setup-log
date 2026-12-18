@@ -1,3 +1,4 @@
+<!-- h:7fdd37 -->
 # 검증 체크리스트
 
 [English](verification-checklist.md)

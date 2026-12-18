@@ -1,3 +1,4 @@
+<!-- h:e55c56 -->
 # muse-local-setup-log/GenDocs/Agent/memory.md — template for ~/MEMORY.md in the Muse home folder
 
 [한국어](memory.ko.md)
@@ -10,6 +11,7 @@ Copy only the code block below into `~/MEMORY.md` in the Muse home folder.
 Do not copy the whole muse-local-setup-log/GenDocs/Agent/memory.md document.
 The explanation document is [muse-local-setup-log/GenDocs/User/soul-and-memory.md](../User/soul-and-memory.md).
 
+<!-- h:2e9ba3 -->
 ## Code block to copy into ~/MEMORY.md in the Muse home folder
 
 ```markdown
@@ -82,6 +84,7 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
   When a commitment arises, write one line per commitment and delete the line when it ends.
 ```
 
+<!-- h:5e3533 -->
 ## Writing rules
 
 - Outside the code block, keep only the template and writing rules.

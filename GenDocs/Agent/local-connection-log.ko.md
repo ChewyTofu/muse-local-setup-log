@@ -1,3 +1,4 @@
+<!-- h:7f9346 -->
 # Muse를 로컬 PC에 연결하기
 
 [English](local-connection-log.md)
@@ -33,6 +34,7 @@ VM 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`입
 도구별 인자와 호출 예시의 원본은 VM 도우미와 각 클라이언트의 `list-tools`가 주는
 도구 설명과 `inputSchema`이며, 이 문서에 복사하지 않습니다.
 
+<!-- h:77eefd -->
 ## 전제 조건
 
 아래 상태가 없으면 에이전트가 임의로 만들지 않고, 무엇이 없는지 보고한 뒤
@@ -57,6 +59,7 @@ config는 제한 계정 홈 아래 `.windows-mcp\config.toml`이며, 2026-12-18 
 읽고 씁니다.
 주 계정에서 실행하면 주 계정 폴더의 다른 config를 보게 됩니다.
 
+<!-- h:19f02e -->
 ## 클라이언트 빌드
 
 두 클라이언트 모두 `net10.0`이라 플랫폼에 묶이지 않습니다.
@@ -75,6 +78,7 @@ Windows가 아닌 곳에서는 같은 폴더의 `.dll`을 `dotnet`으로 실행�
 제한 시간은 두 클라이언트 모두 요청마다 기본 300초이며,
 `--timeout-seconds <초>`로 바꿉니다.
 
+<!-- h:01793c -->
 ## Windows MCP 클라이언트 실행
 
 엔드포인트는 `--endpoint`, 환경 변수 `WINDOWS_MCP_ENDPOINT`, 또는
@@ -118,6 +122,7 @@ client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/m
 묶음 전송 목록 파일은 `[{"local_path": "...", "remote_path": "..."}]` 형태입니다.
 연결 확인은 `list-tools` 뒤에 읽기 전용 호출 하나로 합니다.
 
+<!-- h:a09628 -->
 ## Rider 클라이언트 실행
 
 먼저 상태 파일 `rider-mcp-bridge-<instance>.txt`를 찾습니다.
@@ -162,6 +167,7 @@ client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --hos
 권한으로 도구를 호출할 수 있습니다.
 신뢰할 수 있는 네트워크 안에서만 열고 방화벽으로 닿는 범위를 제한합니다.
 
+<!-- h:c62ba6 -->
 ## 연결이 끊겼을 때 확인 순서
 
 1. 클라이언트로 `list-tools`를 조회하고 결과를 분류합니다.

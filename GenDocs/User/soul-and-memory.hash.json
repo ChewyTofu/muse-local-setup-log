@@ -1,0 +1,55 @@
+{
+  "format": "hash-document/1",
+  "order": [
+    "ab833e",
+    "6a5b6d",
+    "3b8da4",
+    "fa3df2",
+    "81d925",
+    "146158",
+    "71c21a",
+    "c58cb2"
+  ],
+  "sections": {
+    "ab833e": {
+      "level": 1,
+      "title": "muse-local-setup-log/GenDocs/User/soul-and-memory.md — what SOUL and MEMORY are",
+      "body": "\n[한국어](soul-and-memory.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for users.\n\nThis document explains where personality and rules live so that an agent whose memory was reset can define itself and start work.\nThe agent templates and writing rules live in [muse-local-setup-log/GenDocs/Agent/soul.md](../Agent/soul.md) and [muse-local-setup-log/GenDocs/Agent/memory.md](../Agent/memory.md).\n\n"
+    },
+    "6a5b6d": {
+      "level": 2,
+      "title": "At a glance",
+      "body": "\nThe documents split into three kinds.\n\n- `~/SOUL.md` in the Muse home folder holds personality and tone.\n  It loads into every conversation.\n- `~/MEMORY.md` in the Muse home folder holds must-not-forget one-line rules and the work-start gate.\n  It loads first in every conversation.\n- Documents in the muse-local-setup-log local folder hold the originals for procedures and explanation.\n  The agent reads them before work.\n\nWhen the agent name has not been decided yet, that state is written as it is on the name line of `~/SOUL.md` in the Muse home folder.\nWhen a name is decided, only that line changes to the decided name.\nPersonality and rules are separate because changing tone and changing work rules are different jobs.\nMixed in one file, editing tone would shake the rules and editing rules would shake the tone.\n\n"
+    },
+    "3b8da4": {
+      "level": 2,
+      "title": "Template and copy",
+      "body": "\nmuse-local-setup-log/GenDocs/Agent/soul.md and muse-local-setup-log/GenDocs/Agent/memory.md are template documents.\nOnly the code block in each document is copied into `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder.\nThe whole document is never copied.\n\nExplanation outside the code block is not copied, so it is read only once at reset and never in later conversations.\nContent needed in every conversation must therefore sit inside the code block.\nWriting explanation outside the code block is a design mistake.\nExplanation belongs in a separate user document such as muse-local-setup-log/GenDocs/User/soul-and-memory.md.\n\n`~/SOUL.md` and `~/MEMORY.md` in the Muse home folder are the files used day to day.\nmuse-local-setup-log/GenDocs/Agent/soul.md and muse-local-setup-log/GenDocs/Agent/memory.md are the templates copied at reset and the backup.\nWhen a rule or the tone changes, edit the file in the Muse home folder and reflect the same change in the template code block.\nThat way the next reset starts with the same personality and rules.\n\n"
+    },
+    "fa3df2": {
+      "level": 2,
+      "title": "Why MEMORY is the gate",
+      "body": "\n`~/MEMORY.md` in the Muse home folder loads first in every conversation.\nThe work-start gate therefore sits at the top of `~/MEMORY.md` in the Muse home folder.\nThe gate forbids other tool calls until muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/Agent/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on are read and the existence of `checkpoint.md` is checked.\n\nA rule that says \"read the documents\" cannot reach an agent that has not read the documents if the rule lives only inside those documents.\n`~/MEMORY.md` in the Muse home folder, loaded first, must enforce the reading for document separation to actually work.\n\n"
+    },
+    "81d925": {
+      "level": 2,
+      "title": "What belongs in MEMORY",
+      "body": "\n`~/MEMORY.md` in the Muse home folder loads into every conversation, so every item repeats its token cost.\nOnly items matching at least one of the following go in.\n\n- A rule that must hold even before the local folder documents are read\n- A rule whose violation causes damage that is hard to undo\n- A value such as numbers or an address that cannot be known before opening a link and is used in every task\n- A user preference that sits in no document\n\nFor example, the batch and polling interval numbers are used in every task, and the rule against loading long content onto a command line must hold from the first document-reading call, so both stay in `~/MEMORY.md` in the Muse home folder.\nRules already present in a document read before a specific task, such as Korean-original with English synchronization, explicit add in document commits, and screen-capture judgment, are not copied into `~/MEMORY.md` in the Muse home folder.\nLink tables are not copied either.\nThe Purpose and reading order section of muse-local-setup-log/AGENTS.md alone reaches every per-task original document.\n\n"
+    },
+    "146158": {
+      "level": 2,
+      "title": "Context compaction",
+      "body": "\nLong conversations turn into a summary, and a summary can shrink or alter a rule's numbers and conditions.\nRules are therefore never judged from the summary alone.\nWhen a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` in the Muse home folder wins.\nIf `~/MEMORY.md` in the Muse home folder itself is damaged, it is compared with the backup template code block, restored, and the difference is reported.\nThat rule itself is needed in every conversation, so it sits as one line inside the `~/MEMORY.md` code block in the Muse home folder.\n\nEach rule is one sentence for the same reason.\nSplitting a condition onto the next line lets compaction drop the condition alone.\nKeeping it short is itself a safeguard.\n\n"
+    },
+    "71c21a": {
+      "level": 2,
+      "title": "Work continuity",
+      "body": "\nCurrent-work state never goes into `~/MEMORY.md` in the Muse home folder.\nThe current state and next steps of work in progress belong in `checkpoint.md` at the root of the local folder being worked on.\nThe table of `checkpoint.md` locations sits inside the `~/MEMORY.md` code block in the Muse home folder.\nThe `checkpoint.md` file must be findable even before the documents are read.\nThe original for `checkpoint.md` format, update timing, and deletion timing is the [Work-continuity checkpoint section of muse-local-setup-log/GenDocs/Agent/work-rules.md](../Agent/work-rules.md#work-continuity-checkpoint).\nWhen work ends, `checkpoint.md` is deleted.\nA finished record left behind would make the next agent read stale state as current state.\n\n"
+    },
+    "c58cb2": {
+      "level": 2,
+      "title": "Order after a reset",
+      "body": "\nAn agent whose memory was reset starts from muse-local-setup-log/AGENTS.md alone.\nThe code block in muse-local-setup-log/GenDocs/Agent/soul.md is copied into `~/SOUL.md` in the Muse home folder, and the code block in muse-local-setup-log/GenDocs/Agent/memory.md is copied into `~/MEMORY.md` in the Muse home folder.\nThen muse-local-setup-log/GenDocs/Agent/work-rules.md and `AGENTS.md` at the root of the local folder being worked on are read, and `checkpoint.md` is checked.\nThe detailed order lives in the Bootstrap after a memory reset section of muse-local-setup-log/AGENTS.md.\n"
+    }
+  }
+}
