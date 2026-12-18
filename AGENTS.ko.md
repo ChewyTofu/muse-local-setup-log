@@ -487,7 +487,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 
 ## 저장소 위치
 
-아래 표의 로컬 경로는 2026-12-17에 현재 PC에서 확인한 각 저장소 루트 위치이며, 규칙이 아니라 날짜 있는 확인 값입니다.
+아래 표의 로컬 경로는 2026-12-18에 현재 PC에서 확인한 각 저장소 루트 위치이며, 규칙이 아니라 날짜 있는 확인 값입니다.
 루트 절대 경로의 원본은 이 표 하나입니다.
 muse-local-setup-log/GenDocs/memory.ko.md 관문의 muse-local-setup-log 루트 값은 문서를 읽기 전 진입을 위한 의도적 복사본이며, 이 표와 다르면 이 표를 우선하고 복사본을 고칩니다.
 `hash-registry/config.json`과 `linked-solutions.txt`의 상대 경로는 도구가 읽는 기계용 복사본이며, 루트가 바뀌면 이 표와 함께 맞춥니다.
@@ -502,7 +502,7 @@ muse-local-setup-log/GenDocs/memory.ko.md 관문의 muse-local-setup-log 루트 
 | 저장소                    | 로컬 경로                                                      | AGENTS.ko.md                                                                               | GitHub                                                                                |
 | ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | WindowsMcpCs           | `C:\Users\Muse\Desktop\Muse Work\WindowsMcpCs`            | [AGENTS.ko.md](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/AGENTS.ko.md)            | [ChewyTofu/WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs)                     |
-| rider-mcp-bridge       | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge`   | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)       | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)           |
+| rider-mcp-bridge       | `C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge`         | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)       | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)           |
 | muse-local-setup-log   | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`     | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md)   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log)   |
 | Unreal-Notes           | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`                 | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)           | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                   |
 

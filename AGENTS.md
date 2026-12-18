@@ -490,7 +490,7 @@ Write it in one source document and link to it from the others.
 
 ## Repository locations
 
-The local paths in the table below are the root locations of each repository as verified on the current PC on 2026-12-17; they are dated verified values, not rules.
+The local paths in the table below are the root locations of each repository as verified on the current PC on 2026-12-18; they are dated verified values, not rules.
 This table is the single source for absolute root paths.
 The muse-local-setup-log root value in the gate in muse-local-setup-log/GenDocs/memory.md is an intentional copy for entry before the documents are read; when it differs from this table, this table wins and the copy is corrected.
 The relative paths in `hash-registry/config.json` and `linked-solutions.txt` are machine-readable copies read by tools; when a root changes, update them together with this table.
@@ -505,7 +505,7 @@ When a folder is not at a table path or the actual root differs, verify all four
 | Repository             | Local path                                                 | AGENTS.ko.md                                                                               | GitHub                                                                                |
 | ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | WindowsMcpCs           | `C:\Users\Muse\Desktop\Muse Work\WindowsMcpCs`            | [AGENTS.md](https://github.com/ChewyTofu/WindowsMcpCs/blob/main/AGENTS.md)                  | [ChewyTofu/WindowsMcpCs](https://github.com/ChewyTofu/WindowsMcpCs)                     |
-| rider-mcp-bridge       | `C:\Users\Muse\Desktop\Muse Work\Rider\rider-mcp-bridge`   | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)       | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)           |
+| rider-mcp-bridge       | `C:\Users\Muse\Desktop\Muse Work\rider-mcp-bridge`         | [AGENTS.ko.md](https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md)       | [ChewyTofu/rider-mcp-bridge](https://github.com/ChewyTofu/rider-mcp-bridge)           |
 | muse-local-setup-log   | `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`     | [AGENTS.ko.md](https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md)   | [ChewyTofu/muse-local-setup-log](https://github.com/ChewyTofu/muse-local-setup-log)   |
 | Unreal-Notes           | `C:\Users\chewy_tofu\Desktop\Unreal-Notes`                 | [AGENTS.ko.md](https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md)           | [ChewyTofu/Unreal-Notes](https://github.com/ChewyTofu/Unreal-Notes)                   |
 
