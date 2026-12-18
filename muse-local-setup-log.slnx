@@ -1,32 +1,48 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path="AGENTS.ko.md" />
+    <File Path="AGENTS.ko.hash.json" />
     <File Path="AGENTS.md" />
+    <File Path="AGENTS.hash.json" />
     <File Path="README.ko.md" />
     <File Path="README.md" />
     <File Path="linked-solutions.txt" />
   </Folder>
   <Folder Name="/GenDocs/">
+    <File Path="GenDocs/local-connection-log.hash.json" />
+    <File Path="GenDocs/local-connection-log.ko.hash.json" />
     <File Path="GenDocs/local-connection-log.ko.md" />
     <File Path="GenDocs/local-connection-log.md" />
     <File Path="GenDocs/muse-connectors-log.ko.md" />
     <File Path="GenDocs/muse-connectors-log.md" />
     <File Path="GenDocs/muse-tools-log.ko.md" />
     <File Path="GenDocs/muse-tools-log.md" />
+    <File Path="GenDocs/memory.hash.json" />
+    <File Path="GenDocs/memory.ko.hash.json" />
     <File Path="GenDocs/memory.ko.md" />
     <File Path="GenDocs/memory.md" />
+    <File Path="GenDocs/soul.hash.json" />
+    <File Path="GenDocs/soul.ko.hash.json" />
     <File Path="GenDocs/soul.ko.md" />
     <File Path="GenDocs/soul.md" />
     <File Path="GenDocs/soul-and-memory.ko.md" />
     <File Path="GenDocs/soul-and-memory.md" />
+    <File Path="GenDocs/work-rules.hash.json" />
+    <File Path="GenDocs/work-rules.ko.hash.json" />
     <File Path="GenDocs/work-rules.ko.md" />
     <File Path="GenDocs/work-rules.md" />
+    <File Path="GenDocs/hash-id.hash.json" />
+    <File Path="GenDocs/hash-id.ko.hash.json" />
     <File Path="GenDocs/hash-id.ko.md" />
     <File Path="GenDocs/hash-id.md" />
+    <File Path="GenDocs/verification-checklist.hash.json" />
+    <File Path="GenDocs/verification-checklist.ko.hash.json" />
     <File Path="GenDocs/verification-checklist.ko.md" />
     <File Path="GenDocs/verification-checklist.md" />
   </Folder>
   <Folder Name="/GenDocs/troubleshooting/">
+    <File Path="GenDocs/troubleshooting/rider-troubleshooting.hash.json" />
+    <File Path="GenDocs/troubleshooting/rider-troubleshooting.ko.hash.json" />
     <File Path="GenDocs/troubleshooting/rider-troubleshooting.ko.md" />
     <File Path="GenDocs/troubleshooting/rider-troubleshooting.md" />
   </Folder>
