@@ -64,6 +64,7 @@ folder.
 ## Building the clients
 
 Both clients target `net10.0` and are platform-independent.
+Building needs a .NET SDK that can target `net10.0` (10 or newer), and running needs the .NET 10 runtime.
 Build from each repository root.
 
 ```cmd
