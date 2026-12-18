@@ -77,7 +77,7 @@ The tool's own description is the original for command details.
    With `--substitute`, define strings are also replaced by `[[h:hash]]`.
 3. After editing documents, the tool regenerates the registry files.
    File locations update automatically then.
-4. Before committing, the tool checks duplicate hashes, Korean/English synchronization gaps, unknown references, stale registries, and hashes in user documents.
+4. Before committing, the tool checks duplicate hashes, empty sections with no body, Korean/English synchronization gaps, unknown references, stale registries, and hashes in user documents.
 5. The agent gives the tool one hash and receives the section body or defined string.
 6. Converting strings to hashes and expanding hashes back to the original strings are both the tool's job.
    Outputting clean hash-free markdown from the JSON original is `render`.
@@ -94,7 +94,7 @@ The tool's own description is the original for command details.
 
 ## Verification
 
-- Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry location cache, body return, unknown-hash error, registry regeneration, Korean/English shared hashes, and user-document conversion refusal.
+- Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry location cache, body return, unknown-hash error, registry regeneration, empty-section check, Korean/English shared hashes, and user-document conversion refusal.
 - Running registry generation and check against the real four repositories is the current state.
 - Documents without an audience marker are skipped during check and their count is reported.
   Skipped documents are not hash targets.
