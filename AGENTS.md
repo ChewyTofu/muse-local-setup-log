@@ -342,7 +342,7 @@ Problems is the Rider window that collects document and code problems in one pla
 An auth key is the authentication key used to connect to the Windows-MCP server; never write its value in documents.
 Config is a settings file for a server or tool.
 `Batch` is the Windows-MCP tool that runs several tool calls in order as one batch.
-`Terminal` is the Windows-MCP tool that keeps command execution state; mirror is a view-only window, and interactive is a window where the user can type into the same shell.
+`Terminal` is the Windows-MCP tool that keeps command execution state in a pipe shell session; mirror is a view-only display window.
 Behind means how many commits the local repository is behind the remote repository.
 `reformat_file` is the Rider tool that automatically reformats a file.
 `batch_call` is the rider-mcp-bridge tool that runs several tool calls in order as one batch.

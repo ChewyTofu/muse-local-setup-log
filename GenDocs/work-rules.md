@@ -200,15 +200,19 @@ Even if one command finished the job, leave the session open and reuse it for la
 When a problem occurs in a session, do not look for the cause only inside the session.
 Run the same command or a status check through the original one-shot `PowerShell` call, and separate whether the problem comes from the session state or from the command itself.
 
-When opening a session, open it with `visible=true` and `window_mode="interactive"` by default.
-That lets the user type into the same shell midway.
-This is an agent usage rule, not a change to the tool code's own defaults.
+A session is a pipe shell, opened with a visible mirror window by default.
+A mirror window is only a display, not the session itself, and the user cannot type into it.
+Whether a window is visible and whether a session is open are checked separately.
+Open without a window only when the user says so.
+The interactive mode that shared a real console was removed, so do not use it.
 If the server needs a restart, tell the user; the user restarts it.
 
-- Use `window_mode="mirror"` only when display alone is enough.
-  A mirror window is only a display, not the session itself, and the user cannot type into it.
-  Whether a window is visible and whether a session is open are checked separately.
-- Open without a window only when the user says so.
+Run commands with `run` and receive the completed result in one call.
+Do not call `result` directly in the normal flow.
+`result` is only for client-internal recovery and segment renewal.
+If a lost connection drops a `run` response, do not re-run the command; recover it with `result` using the command ID chosen before the run.
+Run one client, execute only independent requests in parallel inside it, and keep result order as submission order.
+When subagents work in parallel, assign sessions separately per agent.
 
 ### How much to read
 

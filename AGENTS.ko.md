@@ -342,7 +342,7 @@ Problems는 Rider가 문서와 코드의 문제를 모아 보여 주는 창입�
 auth key는 Windows-MCP 서버에 접속할 때 쓰는 인증 키이며 값은 문서에 적지 않습니다.
 config는 서버나 도구의 설정 파일입니다.
 `Batch`는 Windows-MCP가 여러 도구 호출을 순서대로 묶어 실행하는 도구입니다.
-`Terminal`은 명령 실행 상태를 유지하는 Windows-MCP 도구이며, mirror는 보기만 하는 창, interactive는 사용자가 같은 셸에 입력할 수 있는 창입니다.
+`Terminal`은 파이프 셸 세션으로 명령 실행 상태를 유지하는 Windows-MCP 도구이며, mirror는 보기만 하는 표시 창입니다.
 behind는 로컬 커밋이 원격 저장소보다 몇 개 뒤진지를 뜻합니다.
 `reformat_file`은 Rider가 파일 서식을 자동으로 맞추는 도구입니다.
 `batch_call`은 rider-mcp-bridge가 여러 도구 호출을 순서대로 묶어 실행하는 도구입니다.
