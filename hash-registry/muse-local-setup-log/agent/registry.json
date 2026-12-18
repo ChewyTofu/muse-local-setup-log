@@ -353,11 +353,11 @@
       "title": "68126b"
     },
     "4d83f3": {
-      "characters": 537,
+      "characters": 444,
       "document": "8331c0",
       "format": "json",
       "line": 2,
-      "lines": 18,
+      "lines": 16,
       "repository": "2413d3",
       "title": "9c0d1f"
     },
@@ -596,11 +596,11 @@
       "title": "4aa4da"
     },
     "a69362": {
-      "characters": 250,
+      "characters": 199,
       "document": "8331c0",
       "format": "json",
       "line": 5,
-      "lines": 10,
+      "lines": 8,
       "repository": "2413d3",
       "title": "867543"
     },
@@ -686,7 +686,7 @@
       "title": "1add38"
     },
     "e3a978": {
-      "characters": 928,
+      "characters": 912,
       "document": "8331c0",
       "format": "json",
       "line": 3,

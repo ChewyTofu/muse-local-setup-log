@@ -18,12 +18,12 @@
     "4d83f3": {
       "level": 2,
       "title": "표기",
-      "body": "\n- 해시는 제목이 아니라 절 전체에 붙습니다.\n  제목은 그 절을 대표하는 표시일 뿐입니다.\n- 원본 JSON에서 절 해시는 `sections`의 키입니다.\n  제목 끝에 해시를 적는 표시는 없습니다.\n  옛 마크다운의 제목 끝 `[해시]`는 변환 입력으로만 받아들이고 새로 만들지 않습니다.\n- 본문 안 문자열 대체(Define)는 `[[h:해시]]`로 적습니다.\n  `h:` 접두사가 흔한 위키 링크 `[[ ]]` 표기와 충돌을 피합니다.\n  옛 `[[해시]]` 표기도 입력으로만 받아들이고 새로 만들지 않습니다.\n- 해시는 한 번 정하면 바꾸지 않는 무작위 값입니다.\n  내용 해시가 아니므로 문장을 고쳐도 값이 바뀌지 않습니다.\n- 순서 이름은 따로 두지 않습니다.\n  절 순서는 원본 JSON의 `order` 목록이 해시 목록으로 보관합니다.\n  절을 옮기면 해시는 그대로고 `order`만 바뀝니다.\n- 사용자용 문서에는 해시를 넣지 않습니다.\n  사용자용 문서는 사람이 읽는 문서이고, 에이전트는 사용자용 문서에 의존하지 않습니다.\n\n"
+      "body": "\n- 해시는 제목이 아니라 절 전체에 붙습니다.\n  제목은 그 절을 대표하는 표시일 뿐입니다.\n- 원본 JSON에서 절 해시는 `sections`의 키입니다.\n  제목 끝에 해시를 적는 표시는 없습니다.\n- 본문 안 문자열 대체(Define)는 `[[h:해시]]`로 적습니다.\n  `h:` 접두사가 흔한 위키 링크 `[[ ]]` 표기와 충돌을 피합니다.\n- 해시는 한 번 정하면 바꾸지 않는 무작위 값입니다.\n  내용 해시가 아니므로 문장을 고쳐도 값이 바뀌지 않습니다.\n- 순서 이름은 따로 두지 않습니다.\n  절 순서는 원본 JSON의 `order` 목록이 해시 목록으로 보관합니다.\n  절을 옮기면 해시는 그대로고 `order`만 바뀝니다.\n- 사용자용 문서에는 해시를 넣지 않습니다.\n  사용자용 문서는 사람이 읽는 문서이고, 에이전트는 사용자용 문서에 의존하지 않습니다.\n\n"
     },
     "e3a978": {
       "level": 2,
       "title": "등록 파일",
-      "body": "\n해시 파일은 muse-local-setup-log 저장소에만 둡니다.\n저장소마다 폴더를 나누고, 그 안에 에이전트용과 사용자용을 다시 나눕니다.\n\n```text\nhash-registry/\n  config.json\n  WindowsMcpCs/agent/registry.json\n  WindowsMcpCs/user/registry.json\n  rider-mcp-bridge/agent/registry.json\n  rider-mcp-bridge/user/registry.json\n  muse-local-setup-log/agent/registry.json\n  muse-local-setup-log/user/registry.json\n  Unreal-Notes/agent/registry.json\n  Unreal-Notes/user/registry.json\n```\n\n- `config.json`은 저장소 이름과 실제 루트 경로를 잇는 바꿀 수 있는 설정입니다.\n  경로는 코드에 박지 않고 이 파일에서 가져옵니다.\n  폴더 위치가 바뀌면 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표와 이 파일을 함께 맞춥니다.\n- 등록 파일의 `define`은 해시에서 문자열로 가는 표입니다.\n  반복되는 긴 이름은 문자열을 복사하지 않고 해시로 참조합니다.\n- 등록 파일의 `section`은 해시에서 저장소, 문서, 형식(`json` 또는 옛 `markdown`), 줄, 줄 수, 문자 수로 가는 표입니다.\n  JSON 문서에서는 줄이 `order` 안 위치입니다.\n  저장소 이름, 문서 이름, 절 제목도 문자열 그대로 적지 않고 `define` 해시로 적습니다.\n- 등록 파일의 `order`는 절 해시를 문서 순서대로 적은 목록입니다.\n- 등록 파일은 손으로 고치지 않습니다.\n  문서가 바뀌면 도구가 다시 생성합니다.\n\n"
+      "body": "\n해시 파일은 muse-local-setup-log 저장소에만 둡니다.\n저장소마다 폴더를 나누고, 그 안에 에이전트용과 사용자용을 다시 나눕니다.\n\n```text\nhash-registry/\n  config.json\n  WindowsMcpCs/agent/registry.json\n  WindowsMcpCs/user/registry.json\n  rider-mcp-bridge/agent/registry.json\n  rider-mcp-bridge/user/registry.json\n  muse-local-setup-log/agent/registry.json\n  muse-local-setup-log/user/registry.json\n  Unreal-Notes/agent/registry.json\n  Unreal-Notes/user/registry.json\n```\n\n- `config.json`은 저장소 이름과 실제 루트 경로를 잇는 바꿀 수 있는 설정입니다.\n  경로는 코드에 박지 않고 이 파일에서 가져옵니다.\n  폴더 위치가 바뀌면 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표와 이 파일을 함께 맞춥니다.\n- 등록 파일의 `define`은 해시에서 문자열로 가는 표입니다.\n  반복되는 긴 이름은 문자열을 복사하지 않고 해시로 참조합니다.\n- 등록 파일의 `section`은 해시에서 저장소, 문서, 형식(`json`), 줄, 줄 수, 문자 수로 가는 표입니다.\n  JSON 문서에서는 줄이 `order` 안 위치입니다.\n  저장소 이름, 문서 이름, 절 제목도 문자열 그대로 적지 않고 `define` 해시로 적습니다.\n- 등록 파일의 `order`는 절 해시를 문서 순서대로 적은 목록입니다.\n- 등록 파일은 손으로 고치지 않습니다.\n  문서가 바뀌면 도구가 다시 생성합니다.\n\n"
     },
     "8df298": {
       "level": 2,
@@ -33,7 +33,7 @@
     "a69362": {
       "level": 2,
       "title": "적용 범위",
-      "body": "\n- 지금 해시가 붙은 문서는 옛 마크다운 형식의 이 문서와 영어판입니다.\n- 실제 문서의 JSON 변환은 아직 하지 않았습니다.\n  변환은 push 이후 단계에서 합니다.\n- 사용자용 문서는 `convert`가 거부합니다.\n- 같은 절의 한국어판과 영어판은 같은 해시를 씁니다.\n  한쪽에만 있는 해시는 동기화가 빠진 절입니다.\n- 해시가 없는 절은 등록 파일에 들어가지 않으므로, 도구가 없다고 문서 읽기가 막히지 않습니다.\n\n"
+      "body": "\n- 관리 저장소 네 곳의 에이전트용 문서는 해시 JSON 원본으로 변환됐습니다.\n- 사용자용 문서는 `convert`가 거부합니다.\n- 같은 절의 한국어판과 영어판은 같은 해시를 씁니다.\n  한쪽에만 있는 해시는 동기화가 빠진 절입니다.\n- 해시가 없는 절은 등록 파일에 들어가지 않으므로, 도구가 없다고 문서 읽기가 막히지 않습니다.\n\n"
     },
     "54dd18": {
       "level": 2,

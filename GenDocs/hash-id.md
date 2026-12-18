@@ -17,10 +17,8 @@ It holds `order`, the list of section hashes in document order, and `sections`, 
   The heading only represents that section.
 - In the JSON original, a section hash is a key of `sections`.
   There is no hash written at the end of a heading.
-  The legacy markdown heading-end `[hash]` is accepted as conversion input only and never produced.
 - String replacement (define) inside the body is written `[[h:hash]]`.
   The `h:` prefix avoids colliding with the common wiki-link `[[ ]]` notation.
-  The legacy `[[hash]]` form is also accepted as input only and never produced.
 - A hash is a random value assigned once and never changed.
   It is not a content hash, so editing the text does not change the value.
 - There are no separate order names.
@@ -52,7 +50,7 @@ hash-registry/
   When a folder moves, update the repository location table in muse-local-setup-log/AGENTS.md and this file together.
 - The registry `define` table maps a hash to a string.
   Repeated long names are referenced by hash instead of copied as strings.
-- The registry `section` table maps a hash to repository, document, format (`json` or legacy `markdown`), line, line count, and character count.
+- The registry `section` table maps a hash to repository, document, format (`json`), line, line count, and character count.
   For a JSON document, the line is the position inside `order`.
   Repository name, document name, and section title are also written as `define` hashes, not raw strings.
 - The registry `order` list holds section hashes in document order.
@@ -82,9 +80,7 @@ The tool's own description is the original for command details.
 
 ## Scope
 
-- The documents carrying hashes now are this document and its Korean version, in the legacy markdown form.
-- Real documents have not been converted to JSON yet.
-  Conversion happens in the stage after push.
+- Agent documents in the four managed repositories have been converted to hash JSON originals.
 - `convert` refuses user documents.
 - The Korean and English versions of one section share the same hash.
   A hash present on only one side is a synchronization gap.
