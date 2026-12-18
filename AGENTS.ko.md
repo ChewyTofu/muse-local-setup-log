@@ -17,13 +17,13 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
 
 - WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 중 어느 곳에서든 작업할 때는, 아래 세 문서를 최소 읽기 경로의 절까지 읽고 작업할 로컬 폴더의 `checkpoint.md` 존재를 확인하기 전에는, 그 문서를 읽는 호출과 연결 확인과 `checkpoint.md` 존재 확인 외의 도구 호출을 하지 않습니다.
   1. muse-local-setup-log 저장소 루트의 `AGENTS.ko.md`
-  2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)
+  2. [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md](GenDocs/Agent/work-rules.ko.md)
   3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`
   문서 경로는 각 저장소 루트 폴더 기준 상대 경로로 적습니다.
   현재 PC에서 확인한 각 저장소 루트의 절대 경로는 아래 저장소 위치 표에 날짜 있는 확인 값으로 적고, 다른 PC에서는 실제 루트 위치를 먼저 확인합니다.
-  최소 읽기 경로는 이 절, 아래 저장소 위치 표, muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트 `AGENTS.ko.md`의 첫 번째 절입니다.
-  기억 초기화 뒤 부트스트랩에서는 여기에 부트스트랩 절과 muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md의 복사할 코드 블록을 더합니다.
-  Rider 확인이 필요할 때만 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절을 더합니다.
+  최소 읽기 경로는 이 절, 아래 저장소 위치 표, muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 작업 시작 순서와 작업 연속성 체크포인트 절, 작업할 로컬 폴더 루트 `AGENTS.ko.md`의 첫 번째 절입니다.
+  기억 초기화 뒤 부트스트랩에서는 여기에 부트스트랩 절과 muse-local-setup-log/GenDocs/Agent/soul.ko.md와 muse-local-setup-log/GenDocs/Agent/memory.ko.md의 복사할 코드 블록을 더합니다.
+  Rider 확인이 필요할 때만 muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 Rider 클라이언트 실행 절을 더합니다.
   부트스트랩이 아닌 일반 작업에서는 부트스트랩 절과 복사할 코드 블록을 최소 읽기 경로에 넣지 않습니다.
 - 세 문서 중 하나라도 읽을 수 없으면 작업을 시작하지 않고, 읽지 못한 문서의 저장소 루트 기준 경로와 확인한 실제 절대 경로를 적어 멈추고 보고합니다.
 - 기억, 맥락 압축 요약, 이전 대화로 세 문서를 대신하지 않습니다.
@@ -36,7 +36,7 @@ muse-local-setup-log/AGENTS.ko.md는 그 관문이 가리키는 진입점 문서
   부트스트랩에서는 세 문서를 다 읽기 전에 `~/SOUL.md`와 `~/MEMORY.md` 복사와 연결 확인을 먼저 합니다.
   그 복사는 준비를 위한 것이며, 부트스트랩이 끝나면 이 강제 규칙이 그대로 적용됩니다.
 - 작업을 시작할 때 Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 실제로 있는지 확인합니다.
-  관문 절이 없으면 충돌이 아니라 누락으로 보고, 기존 내용을 지우지 않은 채 muse-local-setup-log/GenDocs/memory.ko.md 코드 블록의 관문 절을 Muse 홈 폴더의 `~/MEMORY.md` 맨 앞에 넣고 그 사실을 보고합니다.
+  관문 절이 없으면 충돌이 아니라 누락으로 보고, 기존 내용을 지우지 않은 채 muse-local-setup-log/GenDocs/Agent/memory.ko.md 코드 블록의 관문 절을 Muse 홈 폴더의 `~/MEMORY.md` 맨 앞에 넣고 그 사실을 보고합니다.
   Muse 홈 폴더의 `~/MEMORY.md`를 고칠 수 없으면 그 사실을 보고하고, 현재 대화에서는 관문 순서를 직접 따라 읽습니다.
 
 ## 기억 초기화 뒤 부트스트랩
@@ -75,8 +75,8 @@ VM은 Muse가 실행되는 가상 컴퓨터입니다.
 연결 자체는 문서 밖 전제입니다.
 Windows-MCP 연결이 등록돼 있지 않으면 에이전트가 문서만으로 연결을 만들 수 없습니다.
 그 경우 아래 GitHub 폴백으로 성격·말투와 읽기 관문 복사까지만 하고, 없는 전제 조건을 적어 보고한 뒤 멈춥니다.
-전제 조건 목록은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
-연결 자체가 없는 경우의 확인과 복구 순서는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 연결이 끊겼을 때 확인 순서 절](GenDocs/local-connection-log.ko.md#연결이-끊겼을-때-확인-순서)을 따릅니다.
+전제 조건 목록은 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)에 있습니다.
+연결 자체가 없는 경우의 확인과 복구 순서는 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 연결이 끊겼을 때 확인 순서 절](GenDocs/Agent/local-connection-log.ko.md#연결이-끊겼을-때-확인-순서)을 따릅니다.
 
 최소 읽기 경로의 정의는 작업 시작 강제 규칙 절에 있으며, 이 절에서는 그 정의를 다시 적지 않습니다.
 부트스트랩에서 더 읽을 범위는 그 정의를 따릅니다.
@@ -92,7 +92,7 @@ A-1에서 읽은 범위는 B-1에서 다시 읽지 않고 재사용합니다.
 예시는 `$in=$false; $n=0; Get-Content "<확인한 문서 절대 경로>" | ForEach-Object { $n++; if ($_ -match '^```') { $in=-not $in } elseif (-not $in -and $_ -match '^## ') { "$n`: $_" } }` 형태이며, 제목과 줄 번호만 받습니다.
 파일 읽기 도구가 제공하는 줄 범위 지정 방법으로 해당 절 범위만 읽고, 줄 범위를 모르면 제목 검색 결과의 줄 번호부터 다음 제목 전까지 읽습니다.
 코드 블록 안의 제목은 절 경계로 보지 않습니다.
-예를 들어 muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절은 형식 코드 블록 안 제목까지 포함해 다음 실제 절인 묶음 호출 절 전까지 읽습니다.
+예를 들어 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 작업 연속성 체크포인트 절은 형식 코드 블록 안 제목까지 포함해 다음 실제 절인 묶음 호출 절 전까지 읽습니다.
 
 첫 접근 순서는 A 단계, 이어지는 준비 순서는 B 단계로 구분합니다.
 
@@ -142,19 +142,19 @@ muse-local-setup-log 로컬 폴더가 없으면 아래 GitHub 주소에서 같�
 다만 GitHub에만 있는 커밋이 확인되면 A-2의 최신성 비교를 따르고, 로컬이 최신이라고 단정하지 않습니다.
 
 - muse-local-setup-log/AGENTS.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`
-- muse-local-setup-log/GenDocs/soul.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/soul.ko.md`
-- muse-local-setup-log/GenDocs/memory.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md`
-- muse-local-setup-log/GenDocs/work-rules.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md`
-- muse-local-setup-log/GenDocs/local-connection-log.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/local-connection-log.ko.md`
-- muse-local-setup-log/GenDocs/verification-checklist.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/verification-checklist.ko.md`
+- muse-local-setup-log/GenDocs/Agent/soul.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/soul.ko.md`
+- muse-local-setup-log/GenDocs/Agent/memory.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/memory.ko.md`
+- muse-local-setup-log/GenDocs/Agent/work-rules.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/work-rules.ko.md`
+- muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/local-connection-log.ko.md`
+- muse-local-setup-log/GenDocs/Agent/verification-checklist.ko.md: `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/verification-checklist.ko.md`
 - WindowsMcpCs/AGENTS.ko.md: `https://github.com/ChewyTofu/WindowsMcpCs/blob/main/AGENTS.ko.md`
 - rider-mcp-bridge/AGENTS.ko.md: `https://github.com/ChewyTofu/rider-mcp-bridge/blob/main/AGENTS.ko.md`
 - Unreal-Notes/AGENTS.ko.md: `https://github.com/ChewyTofu/Unreal-Notes/blob/main/AGENTS.ko.md`
 
 로컬 폴더가 없으면 `checkpoint.md` 존재 확인과 `git status` 대조를 할 수 없으므로, 이어받을 작업이 없다고 단정하지 않고 그 사실을 보고한 뒤 사용자 Windows PC 작업을 시작하지 않습니다.
 GitHub 폴백 상태에서는 문서 안 상대 링크를 같은 저장소의 GitHub 주소로 바꿔 열고, 로컬 경로 표는 현재 상태로 단정하지 않습니다.
-예를 들어 muse-local-setup-log/AGENTS.ko.md 안의 `GenDocs/work-rules.ko.md` 링크는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md`로 바꿉니다.
-앵커가 붙은 `GenDocs/work-rules.ko.md#작업-연속성-체크포인트` 링크는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/work-rules.ko.md#작업-연속성-체크포인트`로 바꿉니다.
+예를 들어 muse-local-setup-log/AGENTS.ko.md 안의 `GenDocs/Agent/work-rules.ko.md` 링크는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/work-rules.ko.md`로 바꿉니다.
+앵커가 붙은 `GenDocs/Agent/work-rules.ko.md#작업-연속성-체크포인트` 링크는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/work-rules.ko.md#작업-연속성-체크포인트`로 바꿉니다.
 다른 저장소 문서를 가리키는 링크는 그 저장소의 GitHub 주소를 기준으로 바꿉니다.
 
 B-1. muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙 절과 이 부트스트랩 절을 먼저 읽습니다.
@@ -190,33 +190,33 @@ B-2. 복사하기 전에 기존 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`�
    확인 전에는 기존 파일을 덮어쓰지 않습니다.
    다만 Muse 홈 폴더의 `~/MEMORY.md`에 작업 시작 관문 절이 없는 것은 충돌이 아니라 누락입니다.
    기존 내용을 지우지 않고 관문 절을 맨 앞에 넣습니다.
-B-3. [muse-local-setup-log/GenDocs/soul.ko.md](GenDocs/soul.ko.md)의 `## Muse 홈 폴더 ~/SOUL.md에 복사할 코드 블록` 제목 아래 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
+B-3. [muse-local-setup-log/GenDocs/Agent/soul.ko.md](GenDocs/Agent/soul.ko.md)의 `## Muse 홈 폴더 ~/SOUL.md에 복사할 코드 블록` 제목 아래 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`에 복사합니다.
    그 코드 블록은 `# SOUL.md`로 시작합니다.
    그런 제목이나 코드 블록이 없거나 여럿이면 복사하지 말고 보고합니다.
-   muse-local-setup-log/GenDocs/soul.ko.md 전체를 복사하지 않습니다.
-B-4. [muse-local-setup-log/GenDocs/memory.ko.md](GenDocs/memory.ko.md)의 `## Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록` 제목 아래 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
+   muse-local-setup-log/GenDocs/Agent/soul.ko.md 전체를 복사하지 않습니다.
+B-4. [muse-local-setup-log/GenDocs/Agent/memory.ko.md](GenDocs/Agent/memory.ko.md)의 `## Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록` 제목 아래 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
    그 코드 블록은 `# MEMORY.md`로 시작합니다.
    그런 제목이나 코드 블록이 없거나 여럿이면 복사하지 말고 보고합니다.
-   muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
+   muse-local-setup-log/GenDocs/Agent/memory.ko.md 전체를 복사하지 않습니다.
    복사한 Muse 홈 폴더의 `~/MEMORY.md` 작업 시작 관문 절이 다음 대화부터 읽기 순서를 강제합니다.
 B-5. 복사한 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`를 다시 읽어, 앞부분이 코드 블록과 같고 남긴 내용이 그 뒤에 그대로 있는지 확인합니다.
    남긴 내용은 `## 남긴 기존 내용` 제목 아래에 있는지 확인합니다.
    남긴 내용에 중복 제목(`# SOUL.md`, `# MEMORY.md`)이나 옛 작업 시작 관문 절이 있으면, 지우기 전에 보고하고 사용자 확인을 받습니다.
    Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`는 다음 대화부터 실릴 수 있으므로, 현재 대화에 반영됐는지를 단정하지 않고 보고합니다.
-B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 첫 절만 읽습니다.
+B-6. 작업할 로컬 폴더가 정해졌으면 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md](GenDocs/Agent/work-rules.ko.md)의 작업 시작 순서 절과 작업 연속성 체크포인트 절, 그리고 작업할 로컬 폴더 루트의 `AGENTS.ko.md` 첫 절만 읽습니다.
    첫 절 제목은 WindowsMcpCs는 `공통 규칙`, rider-mcp-bridge는 `이 문서만으로 시작하기`, muse-local-setup-log는 `작업 시작 강제 규칙`, Unreal-Notes는 `공통 규칙과 이 문서의 범위`입니다.
    첫 절 이름이 위와 다르면 첫 번째 절을 읽고 이름이 바뀐 사실을 보고합니다.
    작업할 로컬 폴더가 아직 정해지지 않았으면 임의로 고르지 않습니다.
-   muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
+   muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 작업 시작 순서 절과 작업 연속성 체크포인트 절까지만 읽고, 네 로컬 폴더의 `checkpoint.md` 존재를 모두 확인해 보고한 뒤, 어느 폴더에서 작업할지 사용자에게 묻습니다.
    폴더가 정해지기 전에는 특정 폴더의 파일을 만들거나 고치지 않습니다.
    답을 받아 폴더가 정해지면 그 폴더 루트 `AGENTS.ko.md`의 해당 절을 읽고 B-7부터 이어가며, 이미 확인한 네 폴더의 `checkpoint.md` 존재는 다시 확인하지 않습니다.
    할 일별 원본 문서는 muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서 절을 따릅니다.
 B-7. 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인합니다.
-   체크포인트 경로는 B-6에서 이미 읽은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 위치 표](GenDocs/work-rules.ko.md#위치)를 따릅니다.
+   체크포인트 경로는 B-6에서 이미 읽은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 위치 표](GenDocs/Agent/work-rules.ko.md#위치)를 따릅니다.
    실제 절대 경로는 저장소 위치 표의 현재 PC 확인 값인 루트 위치에 `checkpoint.md`를 붙여 만들며, 루트 위치가 다르면 실제 위치를 우선합니다.
-   위치 표는 문서를 읽기 전에도 체크포인트를 찾아야 해서 muse-local-setup-log/GenDocs/memory.ko.md 관문 표에도 의도적으로 복사돼 있습니다.
-   복사본이 어긋나면 muse-local-setup-log/GenDocs/work-rules.ko.md 위치 표를 원본으로 보고 복사본을 고칩니다.
-   형식과 갱신·삭제 시점은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절](GenDocs/work-rules.ko.md#작업-연속성-체크포인트)을 따릅니다.
+   위치 표는 문서를 읽기 전에도 체크포인트를 찾아야 해서 muse-local-setup-log/GenDocs/Agent/memory.ko.md 관문 표에도 의도적으로 복사돼 있습니다.
+   복사본이 어긋나면 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md 위치 표를 원본으로 보고 복사본을 고칩니다.
+   형식과 갱신·삭제 시점은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 작업 연속성 체크포인트 절](GenDocs/Agent/work-rules.ko.md#작업-연속성-체크포인트)을 따릅니다.
    존재 확인은 Windows-MCP 파일 도구로 확인한 실제 절대 경로를 조회해 하며, 인자는 도구 설명과 스키마를 따릅니다.
    호출이 성공 상태로 돌아와도 본문이 `Error: Path not found:`로 시작하면 없는 것으로 보고합니다.
    그 밖의 오류 문구에 경로가 없거나 찾을 수 없다는 뜻이 분명해도 없는 것으로 보고합니다.
@@ -231,11 +231,11 @@ B-8. 준비 완료를 보고합니다.
    B-9의 이름·호칭 질문이 필요하면 이 준비 완료 보고 안에 포함하고, 물은 날짜 기록은 보고 뒤에 합니다.
    보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 저장소 루트 기준 경로, 확인한 `checkpoint.md`의 루트 기준 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP 연결 확인 여부, Rider 연결 확인 여부(확인함, 확인 안 함과 그 이유, 실패 중 하나), 이어받을 작업을 적습니다.
    Rider 작업이 필요 없으면 Rider 확인을 건너뛰고 그 이유를 보고에 적습니다.
-   Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
+   Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
    Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
    2026-12-17 확인에서 상태 파일 확인 폴더는 `C:\Users\Muse\Desktop\Muse Work`였습니다.
    다른 PC에서는 실제 폴더를 먼저 확인합니다.
-   세부 절차는 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/local-connection-log.ko.md#rider-클라이언트-실행)에 있습니다.
+   세부 절차는 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/Agent/local-connection-log.ko.md#rider-클라이언트-실행)에 있습니다.
    상태 파일이 없으면 Rider가 실행 중이 아니거나 플러그인이 실리지 않은 것으로 보고, 중계 포트를 추측하지 않습니다.
 B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    `~/USER.md`가 비어 있으면 이름, 부를 이름, 시간대를 추측해 채우지 않습니다.
@@ -268,13 +268,13 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
 문서를 만들거나 고칠 때만 공통 문서 규칙 절을 추가로 읽습니다.
 
 1. muse-local-setup-log/AGENTS.ko.md에서 공통 문서 규칙과 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 전체 구조를 확인합니다.
-2. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)에서 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더에 적용되는 최상위 작업 규칙을 확인합니다.
+2. [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md](GenDocs/Agent/work-rules.ko.md)에서 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더에 적용되는 최상위 작업 규칙을 확인합니다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`에서 작업할 로컬 폴더 고유 규칙을 확인합니다.
 4. 주제에 맞는 muse-local-setup-log/GenDocs/ 문서를 읽습니다.
-   사용자 Windows PC 연결은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)를 읽습니다.
-   Rider 검사는 [muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.ko.md](GenDocs/troubleshooting/rider-troubleshooting.ko.md)를 읽습니다.
-   muse-local-setup-log/GenDocs/muse-tools-log.ko.md와 muse-local-setup-log/GenDocs/muse-connectors-log.ko.md는 날짜가 있는 스냅샷으로만 읽으며, 도구나 커넥터 목록이 필요할 때만 읽습니다.
-5. 관리 문서를 바꾼 커밋을 하기 전에 [muse-local-setup-log/GenDocs/verification-checklist.ko.md](GenDocs/verification-checklist.ko.md)를 확인합니다.
+   사용자 Windows PC 연결은 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)를 읽습니다.
+   Rider 검사는 [muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md](GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md)를 읽습니다.
+   muse-local-setup-log/GenDocs/User/muse-tools-log.ko.md와 muse-local-setup-log/GenDocs/User/muse-connectors-log.ko.md는 날짜가 있는 스냅샷으로만 읽으며, 도구나 커넥터 목록이 필요할 때만 읽습니다.
+5. 관리 문서를 바꾼 커밋을 하기 전에 [muse-local-setup-log/GenDocs/Agent/verification-checklist.ko.md](GenDocs/Agent/verification-checklist.ko.md)를 확인합니다.
    코드만 바꾼 커밋에는 그 문서 항목을 적용하지 않고, Git 절의 비밀값, 상태 확인, 명시 add 규칙을 따릅니다.
 
 문서 내용과 실제 상태가 다르면 추측으로 메우지 않습니다.
@@ -284,7 +284,7 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
 ## 전체 그림
 
 muse-local-setup-log/AGENTS.ko.md 하나만 받은 에이전트는 아래 그림으로 전체를 먼저 파악합니다.
-세부 연결 방법은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
+세부 연결 방법은 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)에 있습니다.
 
 ```mermaid
 flowchart LR
@@ -313,7 +313,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["1. muse-local-setup-log/AGENTS.ko.md 읽기"] --> B["2. muse-local-setup-log/GenDocs/work-rules.ko.md 읽기"]
+    A["1. muse-local-setup-log/AGENTS.ko.md 읽기"] --> B["2. muse-local-setup-log/GenDocs/Agent/work-rules.ko.md 읽기"]
     B --> C["3. 작업할 로컬 폴더 루트의 AGENTS.ko.md 읽기"]
     C --> D["4. git status와 실제 상태 확인"]
     D --> E{"앞 결과를 봐야<br/>다음을 정하는가?"}
@@ -347,7 +347,7 @@ behind는 로컬 커밋이 원격 저장소보다 몇 개 뒤진지를 뜻합니
 `reformat_file`은 Rider가 파일 서식을 자동으로 맞추는 도구입니다.
 `batch_call`은 rider-mcp-bridge가 여러 도구 호출을 순서대로 묶어 실행하는 도구입니다.
 
-도구 선택과 효율 판단의 원본은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 도구 선택과 효율 판단 절](GenDocs/work-rules.ko.md#도구-선택과-효율-판단)입니다.
+도구 선택과 효율 판단의 원본은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 도구 선택과 효율 판단 절](GenDocs/Agent/work-rules.ko.md#도구-선택과-효율-판단)입니다.
 muse-local-setup-log/AGENTS.ko.md에 같은 판단 기준을 복사하지 않습니다.
 Markdown 문제 검사는 Rider Problems 창을 쓰고, 빈 결과만으로 문제 없다고 판단하지 않습니다.
 문서 서식은 수동 정렬을 씁니다.
@@ -360,13 +360,13 @@ Rider 중계 포트는 인스턴스 상태 파일에서 읽습니다.
 사용자가 지금 직접 지시한 내용이 문서 규칙과 충돌하면, 사용자 지시를 우선하고 충돌 사실을 보고합니다.
 문서 규칙끼리 충돌하면 아래 순서에서 위에 있는 규칙을 우선합니다.
 
-1. [muse-local-setup-log/GenDocs/work-rules.ko.md](GenDocs/work-rules.ko.md)가 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 최상위 실행·검증·보고 규칙입니다.
+1. [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md](GenDocs/Agent/work-rules.ko.md)가 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더의 최상위 실행·검증·보고 규칙입니다.
 2. muse-local-setup-log/AGENTS.ko.md의 공통 문서 규칙 절과 Git 절이 그다음입니다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`에 적힌 작업할 로컬 폴더 고유 규칙이 그다음입니다.
 
-muse-local-setup-log/GenDocs/work-rules.ko.md가 공통 git 규칙을 muse-local-setup-log/AGENTS.ko.md의 Git 절로 위임한 것은 충돌이 아닙니다.
+muse-local-setup-log/GenDocs/Agent/work-rules.ko.md가 공통 git 규칙을 muse-local-setup-log/AGENTS.ko.md의 Git 절로 위임한 것은 충돌이 아닙니다.
 그 경우 muse-local-setup-log/AGENTS.ko.md의 Git 절을 2번 규칙으로 적용합니다.
-WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더 루트의 `AGENTS.ko.md`는 위 1번 규칙인 muse-local-setup-log/GenDocs/work-rules.ko.md와 2번 규칙인 muse-local-setup-log/AGENTS.ko.md를 링크하고, 각 로컬 폴더 고유 규칙만 추가로 적습니다.
+WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더 루트의 `AGENTS.ko.md`는 위 1번 규칙인 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 2번 규칙인 muse-local-setup-log/AGENTS.ko.md를 링크하고, 각 로컬 폴더 고유 규칙만 추가로 적습니다.
 공통 문서 규칙을 WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에 복사해 중복시키지 않습니다.
 WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서에서 muse-local-setup-log/AGENTS.ko.md로 링크할 한국어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.ko.md`입니다.
 muse-local-setup-log/AGENTS.md 영어판 주소는 `https://github.com/ChewyTofu/muse-local-setup-log/blob/main/AGENTS.md`입니다.
@@ -380,13 +380,13 @@ muse-local-setup-log GitHub 저장소나 기본 브랜치가 바뀌면 위 두 �
   여기서 Windows-MCP는 연결과 서버의 이름이며, 그 서버의 구현 저장소는 WindowsMcpCs입니다.
   Python으로 만든 옛 Windows-MCP 저장소와 혼동하지 않습니다.
 - Rider 쪽 도구와 중계는 rider-mcp-bridge 플러그인이 제공합니다.
-- 연결 구성과 주의점은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)에 있습니다.
+- 연결 구성과 주의점은 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)에 있습니다.
 - muse-local-setup-log/AGENTS.ko.md만으로 연결 방법 전체를 다시 만들 수는 없습니다.
   이유는 연결에 문서 밖의 상태가 필요하기 때문입니다.
   VM이 사용자의 tailnet에 가입돼 있어야 하고, Windows-MCP 서버가 제한 계정 `muse`로 실행 중이어야 하고, Tailscale Serve가 켜져 있어야 하고, 에이전트 쪽 커넥터에 auth key가 보안 입력으로 등록돼 있어야 합니다.
   auth key 값은 문서에 적지 않으므로 문서만으로는 등록을 재현할 수 없습니다.
-  연결이 없으면 에이전트가 임의로 만들지 말고, [muse-local-setup-log/GenDocs/local-connection-log.ko.md](GenDocs/local-connection-log.ko.md)의 전제 조건 목록에서 무엇이 없는지 보고하고 사용자 조치를 기다립니다.
-- 연결을 바꾸거나 복구할 때는 muse-local-setup-log/GenDocs/local-connection-log.ko.md를 먼저 읽습니다.
+  연결이 없으면 에이전트가 임의로 만들지 말고, [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)의 전제 조건 목록에서 무엇이 없는지 보고하고 사용자 조치를 기다립니다.
+- 연결을 바꾸거나 복구할 때는 muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md를 먼저 읽습니다.
 
 PC에는 주 계정 `chewy_tofu`와 제한 계정 `muse`가 있습니다.
 Windows-MCP와 작업용 Rider는 제한 계정 `muse`로 실행하는 것이 안전 경계입니다.
@@ -403,7 +403,7 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 - `rider-mcp-bridge`: Rider 내장 MCP Server를 확장하는 플러그인입니다.
   인스턴스별 중계, 빌드 진단, 솔루션·실행 구성, `batch_call`과 호출 로그를 제공합니다.
 - `muse-local-setup-log`: muse-local-setup-log/AGENTS.ko.md가 있는 로컬 폴더입니다.
-  muse-local-setup-log/AGENTS.ko.md의 공통 문서 규칙, muse-local-setup-log/GenDocs/work-rules.ko.md의 최상위 작업 규칙, muse-local-setup-log/GenDocs/local-connection-log.ko.md의 연결 기록과 날짜 있는 스냅샷을 둡니다.
+  muse-local-setup-log/AGENTS.ko.md의 공통 문서 규칙, muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 최상위 작업 규칙, muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 연결 기록과 날짜 있는 스냅샷을 둡니다.
 - `Unreal-Notes`: Unreal Engine 구조를 질문하고 답한 기록과 에이전트용 조사 캐시를 둡니다.
 
 계정, 인스턴스, 프로젝트는 서로 다른 구분입니다.
@@ -413,8 +413,8 @@ auth key 같은 비밀값은 문서, 채팅, 로그에 넣지 않습니다.
 같은 프로젝트를 두 계정이나 두 Rider가 열 수 있으므로, 확인 결과는 어느 계정·인스턴스·프로젝트에서 확인했는지 함께 적습니다.
 인스턴스는 rider-mcp-bridge의 인스턴스별 상태 파일 `rider-mcp-bridge-<instance>.txt`로 구분합니다.
 상태 파일을 읽지 않고 계정, 인스턴스, 프로젝트를 추측하지 않습니다.
-상태 파일의 각 줄이 뜻하는 바와 중계 접속 방법은 [muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/local-connection-log.ko.md#rider-클라이언트-실행)을 따릅니다.
-상태 파일 확인 폴더의 날짜 있는 값은 부트스트랩 B-8과 muse-local-setup-log/GenDocs/local-connection-log.ko.md의 Rider 클라이언트 실행 절에 있으며, 여기서 다시 복사하지 않습니다.
+상태 파일의 각 줄이 뜻하는 바와 중계 접속 방법은 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/Agent/local-connection-log.ko.md#rider-클라이언트-실행)을 따릅니다.
+상태 파일 확인 폴더의 날짜 있는 값은 부트스트랩 B-8과 muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 Rider 클라이언트 실행 절에 있으며, 여기서 다시 복사하지 않습니다.
 Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없으면 파일명 패턴으로 찾고 찾은 절대 경로를 보고합니다.
 
 ## 공통 문서 규칙
@@ -427,17 +427,17 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 
 | 문서                                                                                        | 담을 것                                                                              | 담지 않을 것                                     | 편집 주체                                                              |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------ | ---------------------------------------------------------------------- |
-| Muse 홈 폴더의 `~/MEMORY.md`                                                                | 매 대화 가장 먼저 실리는 읽기 강제 관문과, 문서를 읽기 전부터 지켜야 하는 한 줄 규칙 | 절차 상세, 주제 설명, 작업 상태                  | 에이전트, muse-local-setup-log/GenDocs/memory.ko.md 코드 블록과 동기화 |
-| Muse 홈 폴더의 `~/SOUL.md`                                                                  | 성격과 말투                                                                          | 작업 규칙, 사실, 절차                            | 에이전트, muse-local-setup-log/GenDocs/soul.ko.md 코드 블록과 동기화   |
+| Muse 홈 폴더의 `~/MEMORY.md`                                                                | 매 대화 가장 먼저 실리는 읽기 강제 관문과, 문서를 읽기 전부터 지켜야 하는 한 줄 규칙 | 절차 상세, 주제 설명, 작업 상태                  | 에이전트, muse-local-setup-log/GenDocs/Agent/memory.ko.md 코드 블록과 동기화 |
+| Muse 홈 폴더의 `~/SOUL.md`                                                                  | 성격과 말투                                                                          | 작업 규칙, 사실, 절차                            | 에이전트, muse-local-setup-log/GenDocs/Agent/soul.ko.md 코드 블록과 동기화   |
 | 작업할 로컬 폴더 루트의 `checkpoint.md`                                                  | 진행 중인 작업의 현재 상태와 다음 할 일                                              | 오래가는 규칙, 끝난 작업 기록                    | 에이전트, 작업이 끝나면 삭제하고 git에 add하지 않음                    |
 | 각 로컬 폴더 루트의 `README.ko.md`와 `README.md`                                            | 사용자용 소개와 전체 문서 목록                                                       | 에이전트 규칙, 절차, 체크리스트 항목             | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더 루트의 `AGENTS.ko.md`와 `AGENTS.md`                                            | 에이전트용 진입점, 읽기 순서, 권한 위계, 구조와 작업 경계                            | 사용자용 소개, 주제별 상세 절차, 체크리스트 항목 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더의 `GenDocs/` 주제 문서                                                         | 단일 주제의 설명, 기록, 절차                                                         | 다른 주제, 규칙 원본의 복사본                    | 에이전트, 확인한 사실만 기록                                           |
 | 각 로컬 폴더의 `GenDocs/verification.ko.md`와 `GenDocs/verification.md`                     | 검증 절차와 그 결과의 해석                                                           | 커밋 전 항목 목록, 문제 원인과 우회              | 에이전트, 실제 검증 뒤 갱신                                            |
-| 각 로컬 폴더의 `GenDocs/verification-checklist.ko.md`와 `GenDocs/verification-checklist.md` | 커밋 전에 확인할 항목                                                                | 작업 규칙, 검증 절차의 상세 설명                 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
+| 각 로컬 폴더의 `GenDocs/Agent/verification-checklist.ko.md`와 `GenDocs/Agent/verification-checklist.md` | 커밋 전에 확인할 항목                                                                | 작업 규칙, 검증 절차의 상세 설명                 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더의 `GenDocs/troubleshooting/` 문서                                              | 확인된 문제의 원인과 우회 방법                                                       | 일반 사용법, 업데이트 기준, 변환 범위            | 에이전트, 재현하거나 확인한 문제만 기록                                |
 | 각 로컬 폴더의 `GenDocs/upstream-log.ko.md`와 `GenDocs/upstream-log.md`                     | upstream 반영 여부와 그 이유                                                         | upstream 코드 설명, 결정 전 반영 계획            | 에이전트, 반영 결정이 난 뒤 기록                                       |
-| muse-local-setup-log/GenDocs/work-rules.ko.md와 muse-local-setup-log/GenDocs/work-rules.md  | 모든 저장소의 최상위 실행·검증·보고 규칙                                             | 사용자용 소개, 저장소 고유 규칙                  | 에이전트, 최상위 규칙이 바뀔 때만 수정                                 |
+| muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 muse-local-setup-log/GenDocs/Agent/work-rules.md  | 모든 저장소의 최상위 실행·검증·보고 규칙                                             | 사용자용 소개, 저장소 고유 규칙                  | 에이전트, 최상위 규칙이 바뀔 때만 수정                                 |
 
 - muse-local-setup-log/AGENTS.ko.md의 문서 역할 표는 문서가 있을 때의 역할 구분입니다.
 - WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 모두에 모든 종류의 문서가 있는 것은 아닙니다.
@@ -480,16 +480,16 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 - 그러면 Rider가 실제 폴더를 숨기고 파일명만 평면으로 표시합니다.
 - 로컬 폴더 루트의 문서는 문서 등록용 `.slnx` 솔루션 파일의 `/Solution Items/` 아래에 둘 수 있습니다.
 - 검증 체크리스트 항목은 각 로컬 폴더 루트의 `AGENTS.ko.md` 본문에 나열하지 않습니다.
-- 검증 체크리스트는 각 로컬 폴더의 `GenDocs/verification-checklist.ko.md`로 분리하고, 각 로컬 폴더 루트의 `AGENTS.ko.md`에는 `GenDocs/verification-checklist.ko.md` 링크만 둡니다.
-- 검증 체크리스트 항목을 고칠 때는 `GenDocs/verification-checklist.ko.md`를 먼저 고치고 `GenDocs/verification-checklist.md`를 맞춥니다.
-- 상태 확인 폴링 간격 같은 공통 작업 규칙은 muse-local-setup-log/GenDocs/work-rules.ko.md와 muse-local-setup-log/GenDocs/work-rules.md에 둡니다.
-- WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/GenDocs/work-rules.ko.md의 규칙을 복사하지 않고 링크합니다.
+- 검증 체크리스트는 각 로컬 폴더의 `GenDocs/Agent/verification-checklist.ko.md`로 분리하고, 각 로컬 폴더 루트의 `AGENTS.ko.md`에는 `GenDocs/Agent/verification-checklist.ko.md` 링크만 둡니다.
+- 검증 체크리스트 항목을 고칠 때는 `GenDocs/Agent/verification-checklist.ko.md`를 먼저 고치고 `GenDocs/Agent/verification-checklist.md`를 맞춥니다.
+- 상태 확인 폴링 간격 같은 공통 작업 규칙은 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 muse-local-setup-log/GenDocs/Agent/work-rules.md에 둡니다.
+- WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 규칙을 복사하지 않고 링크합니다.
 
 ## 저장소 위치
 
 아래 표의 로컬 경로는 2026-12-18에 현재 PC에서 확인한 각 저장소 루트 위치이며, 규칙이 아니라 날짜 있는 확인 값입니다.
 루트 절대 경로의 원본은 이 표 하나입니다.
-muse-local-setup-log/GenDocs/memory.ko.md 관문의 muse-local-setup-log 루트 값은 문서를 읽기 전 진입을 위한 의도적 복사본이며, 이 표와 다르면 이 표를 우선하고 복사본을 고칩니다.
+muse-local-setup-log/GenDocs/Agent/memory.ko.md 관문의 muse-local-setup-log 루트 값은 문서를 읽기 전 진입을 위한 의도적 복사본이며, 이 표와 다르면 이 표를 우선하고 복사본을 고칩니다.
 `hash-registry/config.json`과 `linked-solutions.txt`의 상대 경로는 도구가 읽는 기계용 복사본이며, 루트가 바뀌면 이 표와 함께 맞춥니다.
 다른 문서에는 루트 절대 경로를 새로 복사하지 않고 이 표를 링크합니다.
 문서 안 다른 경로는 이 루트 기준 상대 경로로 읽습니다.
@@ -523,26 +523,26 @@ AGENTS.ko.md / AGENTS.md
   공통 문서 규칙 원본과 muse-local-setup-log 로컬 폴더의 구조와 작업 경계입니다.
 README.ko.md / README.md
   저장소 소개와 전체 문서 목록입니다.
-GenDocs/local-connection-log.ko.md / .md
+GenDocs/Agent/local-connection-log.ko.md / .md
   Tailscale, 제한 계정 Windows MCP, Rider MCP 연결 기록입니다.
-GenDocs/muse-tools-log.ko.md / .md
+GenDocs/User/muse-tools-log.ko.md / .md
   2026-12-15에 확인한 Muse 도구 함수와 네임스페이스 목록입니다.
-GenDocs/muse-connectors-log.ko.md / .md
+GenDocs/User/muse-connectors-log.ko.md / .md
   2026-12-15에 확인한 시스템 앱 커넥터 목록과 가격 분류입니다.
   사용자 지정 커넥터는 이 목록에 넣지 않습니다.
-GenDocs/work-rules.ko.md / .md
+GenDocs/Agent/work-rules.ko.md / .md
   에이전트용 최상위 실행·검증·보고 규칙입니다.
-GenDocs/soul.ko.md / .md
+GenDocs/Agent/soul.ko.md / .md
   Muse 홈 폴더의 ~/SOUL.md에 복사할 성격·말투 템플릿과 작성 규칙입니다.
-GenDocs/memory.ko.md / .md
+GenDocs/Agent/memory.ko.md / .md
   Muse 홈 폴더의 ~/MEMORY.md에 복사할 한 줄 규칙 템플릿과 작성 규칙입니다.
-GenDocs/soul-and-memory.ko.md / .md
+GenDocs/User/soul-and-memory.ko.md / .md
   SOUL과 MEMORY가 무엇인지 설명하는 사용자용 문서입니다.
-GenDocs/hash-id.ko.md / .md
+GenDocs/Agent/hash-id.ko.md / .md
   에이전트용 문서 절 해시 표기와 등록 파일, 도구 사용 순서입니다.
-GenDocs/verification-checklist.ko.md / .md
+GenDocs/Agent/verification-checklist.ko.md / .md
   커밋 전에 확인할 항목만 둡니다.
-GenDocs/troubleshooting/rider-troubleshooting.ko.md / .md
+GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md / .md
   Rider Markdown 검사와 MCP 검사 결과의 차이입니다.
 muse-local-setup-log.slnx
   Rider에서 Markdown 문서를 검사하기 위한 솔루션 등록입니다.
@@ -567,19 +567,19 @@ hash-registry/
 ## Rider와 MCP
 
 - Markdown 검사는 `lint_files` 등의 빈 결과만으로 판단하지 않습니다.
-- 확인된 문제의 원인과 우회는 [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)을 따릅니다.
-- muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.ko.md는 Rider나 MCP 도구의 동작이 설명과 다르게 확인됐거나, 원인과 우회를 새로 확인했거나, 기존 우회가 바뀌었을 때만 업데이트합니다.
-- 일회성 오류나 확인하지 않은 추측은 muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.ko.md에 적지 않습니다.
+- 확인된 문제의 원인과 우회는 [Rider 문제 해결](GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md)을 따릅니다.
+- muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md는 Rider나 MCP 도구의 동작이 설명과 다르게 확인됐거나, 원인과 우회를 새로 확인했거나, 기존 우회가 바뀌었을 때만 업데이트합니다.
+- 일회성 오류나 확인하지 않은 추측은 muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md에 적지 않습니다.
 - 실제 계정, 인스턴스, 프로젝트를 구분해 확인합니다.
 - 확인한 범위와 확인하지 않은 범위를 나눠 보고합니다.
 - Rider를 실제로 열지 않았으면 Rider 검사를 했다고 말하지 않습니다.
 
 ## 검증·보고·실패 보고
 
-검증과 보고의 원본은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 검증과 보고 절](GenDocs/work-rules.ko.md#검증과-보고)입니다.
-실패한 도구와 단계, 건너뛴 단계, 확인하지 못한 범위를 숨기지 않는 규칙도 muse-local-setup-log/GenDocs/work-rules.ko.md의 검증과 보고 절에 있습니다.
-커밋 전 항목은 [muse-local-setup-log/GenDocs/verification-checklist.ko.md](GenDocs/verification-checklist.ko.md)에만 적고 muse-local-setup-log/AGENTS.ko.md에 중복해 나열하지 않습니다.
-확인된 Rider 문제의 원인과 우회는 [muse-local-setup-log/GenDocs/troubleshooting/rider-troubleshooting.ko.md](GenDocs/troubleshooting/rider-troubleshooting.ko.md)에만 적습니다.
+검증과 보고의 원본은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 검증과 보고 절](GenDocs/Agent/work-rules.ko.md#검증과-보고)입니다.
+실패한 도구와 단계, 건너뛴 단계, 확인하지 못한 범위를 숨기지 않는 규칙도 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 검증과 보고 절에 있습니다.
+커밋 전 항목은 [muse-local-setup-log/GenDocs/Agent/verification-checklist.ko.md](GenDocs/Agent/verification-checklist.ko.md)에만 적고 muse-local-setup-log/AGENTS.ko.md에 중복해 나열하지 않습니다.
+확인된 Rider 문제의 원인과 우회는 [muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md](GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md)에만 적습니다.
 
 ## Git
 
@@ -622,5 +622,5 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 WindowsMcpCs, rider-mcp-bridge, 
 - WindowsMcpCs: 미결 없음
 - rider-mcp-bridge: 중계 프록시 인증 구조, 옛 태그와 릴리스 정리, 미등록 액션 삭제 여부
 - Unreal-Notes: 미결 없음
-결정이 내려졌을 때 미결을 지우고 반영하는 절차와 보고 방법은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 미결 관리 절](GenDocs/work-rules.ko.md#미결-관리)을 따릅니다.
+결정이 내려졌을 때 미결을 지우고 반영하는 절차와 보고 방법은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 미결 관리 절](GenDocs/Agent/work-rules.ko.md#미결-관리)을 따릅니다.
 이 목록이 각 폴더 원본과 다르면 각 폴더 원본을 우선하고 이 목록을 고칩니다.

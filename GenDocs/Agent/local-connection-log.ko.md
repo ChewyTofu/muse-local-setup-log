@@ -25,7 +25,7 @@
 호출 경로는 두 가지이며 서로 다릅니다.
 VM 쪽 에이전트의 승인된 경로는 등록된 연결 `custom.windows-mcp`와
 VM 도우미 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`입니다.
-그 진입 순서는 [muse-local-setup-log/AGENTS.ko.md](../AGENTS.ko.md)의 부트스트랩 A-1을 따릅니다.
+그 진입 순서는 [muse-local-setup-log/AGENTS.ko.md](../../AGENTS.ko.md)의 부트스트랩 A-1을 따릅니다.
 아래 두 C# 클라이언트는 각 저장소에서 빌드해 실행하는 별도 경로입니다.
 `WindowsMcpClient` 자격 증명 기본 경로는 클라이언트 설정 파일의 토큰이며,
 그 설정은 사용자 몫입니다. Muse 안에서는 추가 경로로 커넥터 대리 문자열을

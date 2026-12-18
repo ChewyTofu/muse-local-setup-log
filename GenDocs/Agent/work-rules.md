@@ -6,18 +6,18 @@
 
 > Audience: this document is for agents.
 
-muse-local-setup-log/GenDocs/work-rules.md is the original for the top-level execution, verification, and reporting rules for the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
-Follow the [Rule authority hierarchy section of muse-local-setup-log/AGENTS.md](../AGENTS.md#rule-authority-hierarchy) for authority and conflict precedence.
-The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder, and muse-local-setup-log/GenDocs/work-rules.md is the execution rules read next.
+muse-local-setup-log/GenDocs/Agent/work-rules.md is the original for the top-level execution, verification, and reporting rules for the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
+Follow the [Rule authority hierarchy section of muse-local-setup-log/AGENTS.md](../../AGENTS.md#rule-authority-hierarchy) for authority and conflict precedence.
+The first gate that enforces reading is the Work-start gate section of `~/MEMORY.md` in the Muse home folder, and muse-local-setup-log/GenDocs/Agent/work-rules.md is the execution rules read next.
 
 ## Work-start order
 
-1. Read muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
+1. Read muse-local-setup-log/AGENTS.md, muse-local-setup-log/GenDocs/Agent/work-rules.md, and `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections, following the Work-start gate section of `~/MEMORY.md` in the Muse home folder.
    The minimum reading path is set by the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md, and it does not mean reading all three documents in full.
    The extra range read during bootstrap follows that definition as well.
    If `~/MEMORY.md` in the Muse home folder has no Work-start gate section, insert the gate section first and report that, following the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md.
 2. Check whether `checkpoint.md` exists in the local folder being worked on.
-   If it exists, read and compare it following the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/work-rules.md.
+   If it exists, read and compare it following the Work-continuity checkpoint section of muse-local-setup-log/GenDocs/Agent/work-rules.md.
 3. Run `git status` in the local folder being worked on and check for the user's uncommitted changes.
    Do not overwrite or revert the user's uncommitted changes.
 4. When changing a running server or plugin, first confirm which Windows account, which Rider instance, and which project will be touched.
@@ -43,7 +43,7 @@ The checkpoint file name is fixed as `checkpoint.md` for every kind of work.
 
 For the absolute root paths verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
 This table lists relative paths only, so it is not the source for absolute root paths; that repository location table is the source.
-This table is intentionally copied into the gate in muse-local-setup-log/GenDocs/memory.md as well.
+This table is intentionally copied into the gate in muse-local-setup-log/GenDocs/Agent/memory.md as well.
 That is because checkpoints must be findable before the documents are read; when copies disagree, treat this table as the original and fix the copies.
 
 - Never add `checkpoint.md` to git and never commit `checkpoint.md`.
@@ -118,7 +118,7 @@ Windows-MCP `Batch` and Rider `batch_call` are independent batched calls.
 Tools from one cannot be placed inside the other's bundle.
 Multi-file transfer is also a separate transfer method.
 Decide explicitly before the call whether to continue past a failure and whether an overall time limit is needed.
-Do not copy detailed usage such as step-result checks, stopping behavior, or limit arguments into documents, per [Common documentation rules](../AGENTS.md#common-documentation-rules).
+Do not copy detailed usage such as step-result checks, stopping behavior, or limit arguments into documents, per [Common documentation rules](../../AGENTS.md#common-documentation-rules).
 
 
 ## Polling for status

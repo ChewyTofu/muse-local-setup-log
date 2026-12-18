@@ -1,4 +1,4 @@
-# muse-local-setup-log/GenDocs/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿
+# muse-local-setup-log/GenDocs/Agent/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿
 
 [English](memory.md)
 
@@ -7,8 +7,8 @@
 > 대상: 에이전트용 문서입니다.
 
 아래 코드 블록 안만 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
-muse-local-setup-log/GenDocs/memory.ko.md 전체를 복사하지 않습니다.
-설명 문서는 [muse-local-setup-log/GenDocs/soul-and-memory.ko.md](soul-and-memory.ko.md)입니다.
+muse-local-setup-log/GenDocs/Agent/memory.ko.md 전체를 복사하지 않습니다.
+설명 문서는 [muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md](../User/soul-and-memory.ko.md)입니다.
 
 ## Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록
 
@@ -25,7 +25,7 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
    2026-12-17 확인 값인 루트 위치는 `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`이며, 그 위치에 없으면 실제 루트 위치를 확인해 보고한다.
    이 루트 값은 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 의도적 복사본이며, 표와 다르면 표를 우선하고 복사본을 고친다.
    도우미 파일이나 등록된 연결이 없으면 연결을 임의로 만들지 말고 없는 전제 조건을 보고하고 멈춘다.
-2. muse-local-setup-log 루트 기준 `GenDocs/work-rules.ko.md`를 최소 읽기 경로의 절까지 읽는다.
+2. muse-local-setup-log 루트 기준 `GenDocs/Agent/work-rules.ko.md`를 최소 읽기 경로의 절까지 읽는다.
 3. 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 최소 읽기 경로의 절까지 읽는다.
    최소 읽기 경로는 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙 절이 정하며, 문서 전체를 읽으라는 뜻이 아니다.
 4. 아래 체크포인트 위치 표에서 작업할 로컬 폴더의 `checkpoint.md`가 있는지 확인한다.
@@ -45,10 +45,10 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
 | 네 로컬 폴더 밖의 작업 | Muse 작업 공간의 `~/workspace/checkpoint.md` (VM 홈 아래 경로이며 Windows PC 경로가 아닙니다) |
 
 현재 PC에서 확인한 각 루트 위치는 muse-local-setup-log/AGENTS.ko.md 저장소 위치 표의 날짜 있는 확인 값을 쓴다.
-이 표는 문서를 읽기 전에도 체크포인트를 찾아야 해서 의도적으로 복사한 것이며, 원본은 muse-local-setup-log/GenDocs/work-rules.ko.md 위치 표다.
+이 표는 문서를 읽기 전에도 체크포인트를 찾아야 해서 의도적으로 복사한 것이며, 원본은 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md 위치 표다.
 
 부트스트랩에서는 muse-local-setup-log/AGENTS.ko.md의 작업 시작 강제 규칙과 부트스트랩 절을 먼저 읽고, `~/SOUL.md`와 `~/MEMORY.md` 복사와 검증을 마친 뒤, work-rules의 작업 시작 순서와 체크포인트 절과 작업할 폴더의 `AGENTS.ko.md`를 읽으며, 공통 문서 규칙은 문서를 고치기 전에, 연결 기록은 연결 실패나 Rider 작업 때 읽는다.
-체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 muse-local-setup-log 루트 기준 `GenDocs/work-rules.ko.md`의 작업 연속성 체크포인트 절이다.
+체크포인트 형식, 갱신 시점, 삭제 시점의 원본은 muse-local-setup-log 루트 기준 `GenDocs/Agent/work-rules.ko.md`의 작업 연속성 체크포인트 절이다.
 
 ## 항상 지킬 것
 
@@ -71,8 +71,8 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
 - 사용자는 한국어로 말하고 시간대는 Asia/Seoul이며, 이름과 그 밖의 사용자 정보는 `~/USER.md`에 확인된 사실만 적는다.
 - 관리 대상은 WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더다.
 - PC 로컬 폴더가 원본이고, GitHub는 사용자가 push하기 전까지 낡을 수 있으나, GitHub에만 있는 커밋이 있으면 로컬이 최신이라고 단정하지 않고 최신성 비교 뒤 보고한다.
-- 백업 템플릿은 muse-local-setup-log 루트 기준 `GenDocs/memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.ko.md 를 연다.
-- 규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록에도 반영한다.
+- 백업 템플릿은 muse-local-setup-log 루트 기준 `GenDocs/Agent/memory.ko.md`이며, muse-local-setup-log 로컬 폴더가 없으면 https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/memory.ko.md 를 연다.
+- 규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/Agent/memory.ko.md의 코드 블록에도 반영한다.
 - 맥락 압축 요약과 Muse 홈 폴더의 `~/MEMORY.md`가 다르면 `~/MEMORY.md`가 우선하며, 맥락 압축 요약으로 `~/MEMORY.md`를 다시 쓰지 않는다.
 - Muse 홈 폴더의 `~/MEMORY.md`가 훼손됐으면 백업 템플릿 코드 블록과 대조해 복구하고 차이를 보고한다.
 
@@ -85,7 +85,7 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
 ## 작성 규칙
 
 - 코드 블록 밖에는 템플릿과 작성 규칙만 둡니다.
-  설명은 muse-local-setup-log/GenDocs/soul-and-memory.ko.md에 둡니다.
+  설명은 muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md에 둡니다.
 - 매 대화에 필요한 내용은 코드 블록 안에 한 문장으로 넣습니다.
   코드 블록 밖 내용은 초기화 때 한 번만 읽히므로, 매 대화에 필요한 규칙을 코드 블록 밖에 두지 않습니다.
 - 코드 블록에는 다음 중 하나에 해당하는 항목만 넣습니다.
@@ -98,4 +98,4 @@ WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 �
   일회성 작업 경위와 지금 작업의 상태는 `checkpoint.md`가 맡습니다.
 - 확인하지 않은 추측을 사실처럼 넣지 않습니다.
 - 같은 내용이 두 곳에 있으면 원본 하나만 남기고 나머지는 지우거나 링크로 바꿉니다.
-- 규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록에도 반영합니다.
+- 규칙이 바뀌면 Muse 홈 폴더의 `~/MEMORY.md`를 고치고, 같은 변경을 muse-local-setup-log/GenDocs/Agent/memory.ko.md의 코드 블록에도 반영합니다.

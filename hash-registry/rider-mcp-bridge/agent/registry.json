@@ -1,58 +1,5 @@
 {
-  "define": {
-    "0a8afa": "동작 요약",
-    "0b7f21": "먼저 특정할 것",
-    "10eb91": "Verification procedure",
-    "12446f": "rider-mcp-bridge",
-    "18a331": "AGENTS.ko.md",
-    "1bc0a8": "문서 확인",
-    "2150e1": "Documentation checks",
-    "24ac2e": "신호 파일로 연결",
-    "25c35a": "Calls with an `Expect: 100-continue` header used to return `502`",
-    "31634e": "Install",
-    "38ee6c": "Structure",
-    "3abbf6": "작업 경계",
-    "4137f9": "Open decisions",
-    "419433": "Connect via signal files",
-    "5febfb": "Build",
-    "6007ff": "검증 절차",
-    "60f159": "구조",
-    "65d5af": "Name the target first",
-    "6ca72a": "알려진 낡은 것과 주의",
-    "725d2d": "AGENTS.ko.hash.json",
-    "7479d3": "이 문서만으로 시작하기",
-    "7ce8e7": "도구 스키마에 `projectPath` 인자가 보이지 않음",
-    "85b110": "설치",
-    "86b0d0": "GenDocs/troubleshooting/rider-mcp-bridge.ko.hash.json",
-    "89cf7c": "미결",
-    "8a8d0c": "기능 확인",
-    "921d2b": "Concepts to keep separate",
-    "9398ac": "Known stale items and cautions",
-    "a04364": "GenDocs/troubleshooting/rider-mcp-bridge.hash.json",
-    "a457f6": "검증 체크리스트",
-    "aa7a26": "The `projectPath` argument is missing from a tool schema",
-    "b371e7": "구분해야 할 개념",
-    "b46213": "AGENTS.hash.json",
-    "b5c286": "AGENTS.md",
-    "bc0347": "Report format",
-    "bf9acf": "Starting from this document alone",
-    "ca47c7": "빌드와 설치",
-    "cdc9fa": "Troubleshooting",
-    "d10b89": "Working boundary",
-    "e0ddee": "보고 형식",
-    "e4c2c1": "Build and install",
-    "e6ba0d": "Feature checks",
-    "e78590": "문제 해결",
-    "ea50d6": "Verification checklist",
-    "f06cbf": "Verification Checklist",
-    "f8b1ab": "GenDocs/verification-checklist.hash.json",
-    "f92891": "GenDocs/verification.ko.hash.json",
-    "fb338f": "GenDocs/verification.hash.json",
-    "fb5156": "How it works",
-    "fc4c89": "빌드",
-    "fc719f": "GenDocs/verification-checklist.ko.hash.json",
-    "ff3a01": "`Expect: 100-continue` 헤더에서 `502`가 오던 문제"
-  },
+  "define": {},
   "order": [
     "a9c986",
     "a0844d",
@@ -79,202 +26,202 @@
   ],
   "section": {
     "020fc1": {
-      "characters": 235,
-      "document": "f92891",
+      "characters": 241,
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 12,
-      "repository": "12446f",
-      "title": "6007ff"
+      "repository": "rider-mcp-bridge",
+      "title": "검증 절차"
     },
     "067edc": {
       "characters": 221,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 10,
+      "index": 9,
       "lines": 6,
-      "repository": "12446f",
-      "title": "89cf7c"
+      "repository": "rider-mcp-bridge",
+      "title": "미결"
     },
     "1d384a": {
       "characters": 835,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 23,
-      "repository": "12446f",
-      "title": "b371e7"
+      "repository": "rider-mcp-bridge",
+      "title": "구분해야 할 개념"
     },
     "30df63": {
       "characters": 994,
-      "document": "f92891",
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 30,
-      "repository": "12446f",
-      "title": "fc4c89"
+      "repository": "rider-mcp-bridge",
+      "title": "빌드"
     },
     "334e37": {
-      "characters": 3085,
-      "document": "fc719f",
+      "characters": 3091,
+      "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 78,
-      "repository": "12446f",
-      "title": "a457f6"
+      "repository": "rider-mcp-bridge",
+      "title": "검증 체크리스트"
     },
     "40e2bb": {
       "characters": 3336,
-      "document": "86b0d0",
+      "document": "GenDocs/Agent/troubleshooting/rider-mcp-bridge.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 29,
-      "repository": "12446f",
-      "title": "e78590"
+      "repository": "rider-mcp-bridge",
+      "title": "문제 해결"
     },
     "46920f": {
       "characters": 365,
-      "document": "f92891",
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 17,
-      "repository": "12446f",
-      "title": "0b7f21"
+      "repository": "rider-mcp-bridge",
+      "title": "먼저 특정할 것"
     },
     "57fee1": {
       "characters": 346,
-      "document": "86b0d0",
+      "document": "GenDocs/Agent/troubleshooting/rider-mcp-bridge.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 10,
-      "repository": "12446f",
-      "title": "ff3a01"
+      "repository": "rider-mcp-bridge",
+      "title": "`Expect: 100-continue` 헤더에서 `502`가 오던 문제"
     },
     "5cd2a0": {
       "characters": 1496,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 9,
+      "index": 8,
       "lines": 32,
-      "repository": "12446f",
-      "title": "6ca72a"
+      "repository": "rider-mcp-bridge",
+      "title": "알려진 낡은 것과 주의"
     },
     "5e6161": {
-      "characters": 1030,
-      "document": "f92891",
+      "characters": 1066,
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 7,
+      "index": 6,
       "lines": 18,
-      "repository": "12446f",
-      "title": "1bc0a8"
+      "repository": "rider-mcp-bridge",
+      "title": "문서 확인"
     },
     "6dc938": {
-      "characters": 8468,
-      "document": "725d2d",
+      "characters": 8498,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 46,
-      "repository": "12446f",
-      "title": "60f159"
+      "repository": "rider-mcp-bridge",
+      "title": "구조"
     },
     "7a7d30": {
       "characters": 2382,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 5,
+      "index": 4,
       "lines": 57,
-      "repository": "12446f",
-      "title": "0a8afa"
+      "repository": "rider-mcp-bridge",
+      "title": "동작 요약"
     },
     "83a0c9": {
-      "characters": 306,
-      "document": "725d2d",
+      "characters": 312,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 7,
+      "index": 6,
       "lines": 10,
-      "repository": "12446f",
-      "title": "ca47c7"
+      "repository": "rider-mcp-bridge",
+      "title": "빌드와 설치"
     },
     "a0844d": {
       "characters": 1123,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 26,
-      "repository": "12446f",
-      "title": "7479d3"
+      "repository": "rider-mcp-bridge",
+      "title": "이 문서만으로 시작하기"
     },
     "a191ce": {
-      "characters": 266,
-      "document": "725d2d",
+      "characters": 296,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 8,
+      "index": 7,
       "lines": 6,
-      "repository": "12446f",
-      "title": "a457f6"
+      "repository": "rider-mcp-bridge",
+      "title": "검증 체크리스트"
     },
     "a768ec": {
       "characters": 413,
-      "document": "f92891",
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 15,
-      "repository": "12446f",
-      "title": "85b110"
+      "repository": "rider-mcp-bridge",
+      "title": "설치"
     },
     "a9c986": {
       "characters": 86,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 8,
-      "repository": "12446f",
-      "title": "18a331"
+      "repository": "rider-mcp-bridge",
+      "title": "AGENTS.ko.md"
     },
     "bd6ebb": {
       "characters": 443,
-      "document": "86b0d0",
+      "document": "GenDocs/Agent/troubleshooting/rider-mcp-bridge.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 13,
-      "repository": "12446f",
-      "title": "7ce8e7"
+      "repository": "rider-mcp-bridge",
+      "title": "도구 스키마에 `projectPath` 인자가 보이지 않음"
     },
     "c23f2c": {
       "characters": 213,
-      "document": "f92891",
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 8,
+      "index": 7,
       "lines": 13,
-      "repository": "12446f",
-      "title": "e0ddee"
+      "repository": "rider-mcp-bridge",
+      "title": "보고 형식"
     },
     "d6c8a7": {
       "characters": 1363,
-      "document": "f92891",
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 5,
+      "index": 4,
       "lines": 35,
-      "repository": "12446f",
-      "title": "24ac2e"
+      "repository": "rider-mcp-bridge",
+      "title": "신호 파일로 연결"
     },
     "fab11e": {
       "characters": 1335,
-      "document": "725d2d",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 6,
+      "index": 5,
       "lines": 30,
-      "repository": "12446f",
-      "title": "3abbf6"
+      "repository": "rider-mcp-bridge",
+      "title": "작업 경계"
     },
     "fff363": {
       "characters": 2600,
-      "document": "f92891",
+      "document": "GenDocs/Agent/verification.ko.hash.json",
       "format": "json",
-      "line": 6,
+      "index": 5,
       "lines": 58,
-      "repository": "12446f",
-      "title": "8a8d0c"
+      "repository": "rider-mcp-bridge",
+      "title": "기능 확인"
     }
   }
 }

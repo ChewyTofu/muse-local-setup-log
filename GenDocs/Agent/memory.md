@@ -1,4 +1,4 @@
-# muse-local-setup-log/GenDocs/memory.md — template for ~/MEMORY.md in the Muse home folder
+# muse-local-setup-log/GenDocs/Agent/memory.md — template for ~/MEMORY.md in the Muse home folder
 
 [한국어](memory.ko.md)
 
@@ -7,8 +7,8 @@
 > Audience: this document is for agents.
 
 Copy only the code block below into `~/MEMORY.md` in the Muse home folder.
-Do not copy the whole muse-local-setup-log/GenDocs/memory.md document.
-The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](soul-and-memory.md).
+Do not copy the whole muse-local-setup-log/GenDocs/Agent/memory.md document.
+The explanation document is [muse-local-setup-log/GenDocs/User/soul-and-memory.md](../User/soul-and-memory.md).
 
 ## Code block to copy into ~/MEMORY.md in the Muse home folder
 
@@ -25,7 +25,7 @@ During bootstrap after a memory reset, follow the step A and step B order in mus
    The root location verified on 2026-12-17 is `C:\Users\Muse\Desktop\Muse Work\muse-local-setup-log`; when it is not there, confirm the actual root location and report it.
    This root value is an intentional copy of the repository location table in muse-local-setup-log/AGENTS.md; when it differs from the table, the table wins and the copy is corrected.
    When the helper file or the registered connection is missing, do not create a connection on your own; report the missing prerequisites and stop.
-2. Read `GenDocs/work-rules.md` relative to the muse-local-setup-log root, up to the minimum-reading-path sections.
+2. Read `GenDocs/Agent/work-rules.md` relative to the muse-local-setup-log root, up to the minimum-reading-path sections.
 3. Read `AGENTS.md` at the root of the local folder being worked on, up to the minimum-reading-path sections.
    The minimum reading path is set by the Mandatory rule before starting work section of muse-local-setup-log/AGENTS.md, and it does not mean reading the documents in full.
 4. Check whether `checkpoint.md` exists at the path for the local folder being worked on in the checkpoint location table below.
@@ -45,10 +45,10 @@ During bootstrap after a memory reset, follow the step A and step B order in mus
 | Work outside the four local folders | `~/workspace/checkpoint.md` in the Muse workspace (a path under the VM home, not a Windows PC path) |
 
 For each root location verified on the current PC, use the dated verified values in the repository location table in muse-local-setup-log/AGENTS.md.
-This table is intentionally copied because checkpoints must be findable before the documents are read; the original is the location table in muse-local-setup-log/GenDocs/work-rules.md.
+This table is intentionally copied because checkpoints must be findable before the documents are read; the original is the location table in muse-local-setup-log/GenDocs/Agent/work-rules.md.
 
 During bootstrap, first read the forced work-start rules and Bootstrap section of muse-local-setup-log/AGENTS.md, finish copying and verifying `~/SOUL.md` and `~/MEMORY.md`, then read the Work-start order and checkpoint sections of work-rules and `AGENTS.md` of the folder being worked on; read the common documentation rules before editing documents, and the connection log when the connection fails or Rider work is needed.
-The original for checkpoint format, update timing, and deletion timing is the Work-continuity checkpoint section of `GenDocs/work-rules.md` relative to the muse-local-setup-log root.
+The original for checkpoint format, update timing, and deletion timing is the Work-continuity checkpoint section of `GenDocs/Agent/work-rules.md` relative to the muse-local-setup-log root.
 
 ## Always follow
 
@@ -71,8 +71,8 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 - The user speaks Korean and the time zone is Asia/Seoul, and the name and other user information go in `~/USER.md` as verified facts only.
 - The managed set is four local folders: WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes.
 - The PC local folders are the original, and GitHub can be stale until the user pushes, but when a commit exists only on GitHub, do not state that the local folder is current; report it after a freshness comparison.
-- The backup template is `GenDocs/memory.md` relative to the muse-local-setup-log root; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/memory.md.
-- When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
+- The backup template is `GenDocs/Agent/memory.md` relative to the muse-local-setup-log root; without the muse-local-setup-log local folder, open https://github.com/ChewyTofu/muse-local-setup-log/blob/main/GenDocs/Agent/memory.md.
+- When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/Agent/memory.md.
 - When a context-compaction summary and `~/MEMORY.md` in the Muse home folder differ, `~/MEMORY.md` wins, and `~/MEMORY.md` is never rewritten from a context-compaction summary.
 - If `~/MEMORY.md` in the Muse home folder is damaged, compare it with the backup template code block, restore it, and report the difference.
 
@@ -85,7 +85,7 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
 ## Writing rules
 
 - Outside the code block, keep only the template and writing rules.
-  Explanation belongs in muse-local-setup-log/GenDocs/soul-and-memory.md.
+  Explanation belongs in muse-local-setup-log/GenDocs/User/soul-and-memory.md.
 - Content needed in every conversation goes inside the code block, in one sentence.
   Content outside the code block is read only once at reset, so no rule needed in every conversation stays outside the code block.
 - The code block holds only items matching at least one of the following.
@@ -98,4 +98,4 @@ The original for checkpoint format, update timing, and deletion timing is the Wo
   One-off work history and current-work state belong in `checkpoint.md`.
 - Do not write unverified guesses as facts.
 - When the same content sits in two places, keep one original and delete or link the rest.
-- When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/memory.md.
+- When a rule changes, edit `~/MEMORY.md` in the Muse home folder and reflect the same change in the code block in muse-local-setup-log/GenDocs/Agent/memory.md.

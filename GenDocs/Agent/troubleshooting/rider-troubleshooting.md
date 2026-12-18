@@ -7,12 +7,12 @@
 > Audience: this document is for agents.
 
 This document contains only causes and workarounds for verified problems.
-Follow [Rider and MCP in the agent rules](../../AGENTS.md#rider-and-mcp) for the update criteria.
+Follow [Rider and MCP in the agent rules](../../../AGENTS.md#rider-and-mcp) for the update criteria.
 
 ## Markdown document inspection
 
 To inspect a documentation-only folder in Rider, create an empty `.slnx` solution and explicitly register each Markdown file.
-Follow [Common documentation rules in the agent rules](../../AGENTS.md#common-documentation-rules) for the registration folder rule.
+Follow [Common documentation rules in the agent rules](../../../AGENTS.md#common-documentation-rules) for the registration folder rule.
 The `**/*.md` wildcard was tested, but Rider did not include the files in the solution.
 
 Rider's bundled Markdown plugin checks links, heading anchors, tables, list numbering, and similar issues.

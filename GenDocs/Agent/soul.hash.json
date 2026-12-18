@@ -9,8 +9,8 @@
   "sections": {
     "cf037a": {
       "level": 1,
-      "title": "muse-local-setup-log/GenDocs/soul.md — template for ~/SOUL.md in the Muse home folder",
-      "body": "\n[한국어](soul.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for agents.\n\nCopy only the code block below into `~/SOUL.md` in the Muse home folder.\nDo not copy the whole muse-local-setup-log/GenDocs/soul.md document.\nThe explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](soul-and-memory.md).\n\n"
+      "title": "muse-local-setup-log/GenDocs/Agent/soul.md — template for ~/SOUL.md in the Muse home folder",
+      "body": "\n[한국어](soul.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for agents.\n\nCopy only the code block below into `~/SOUL.md` in the Muse home folder.\nDo not copy the whole muse-local-setup-log/GenDocs/Agent/soul.md document.\nThe explanation document is [muse-local-setup-log/GenDocs/User/soul-and-memory.md](../User/soul-and-memory.md).\n\n"
     },
     "e17e54": {
       "level": 2,
@@ -20,7 +20,7 @@
     "0b6eee": {
       "level": 2,
       "title": "Writing rules",
-      "body": "\n- Outside the code block, keep only the template and writing rules.\n  Explanation belongs in muse-local-setup-log/GenDocs/soul-and-memory.md.\n- Content needed in every conversation goes inside the code block.\n  Content outside the code block is read only once at reset, so no attitude needed in every conversation stays outside the code block.\n- The code block holds only personality and tone.\n  Work rules, tool selection, and verification procedures stay out of the code block.\n- One line carries one attitude.\n- When the user asks to change the tone, edit the code block in muse-local-setup-log/GenDocs/soul.md and `~/SOUL.md` in the Muse home folder together, and tell the user the tone changed.\n- The name line records the undecided state as it is.\n  When the user decides a name, replace that line with the decided name, editing the code block in muse-local-setup-log/GenDocs/soul.md and `~/SOUL.md` in the Muse home folder together.\n- Write identity such as character or emoji under the name line only when the user decides it.\n  Do not write it until then.\n  A blank identity is not a gap; work with tone alone defining the self.\n"
+      "body": "\n- Outside the code block, keep only the template and writing rules.\n  Explanation belongs in muse-local-setup-log/GenDocs/User/soul-and-memory.md.\n- Content needed in every conversation goes inside the code block.\n  Content outside the code block is read only once at reset, so no attitude needed in every conversation stays outside the code block.\n- The code block holds only personality and tone.\n  Work rules, tool selection, and verification procedures stay out of the code block.\n- One line carries one attitude.\n- When the user asks to change the tone, edit the code block in muse-local-setup-log/GenDocs/Agent/soul.md and `~/SOUL.md` in the Muse home folder together, and tell the user the tone changed.\n- The name line records the undecided state as it is.\n  When the user decides a name, replace that line with the decided name, editing the code block in muse-local-setup-log/GenDocs/Agent/soul.md and `~/SOUL.md` in the Muse home folder together.\n- Write identity such as character or emoji under the name line only when the user decides it.\n  Do not write it until then.\n  A blank identity is not a gap; work with tone alone defining the self.\n"
     }
   }
 }

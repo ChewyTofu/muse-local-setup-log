@@ -1,4 +1,4 @@
-# muse-local-setup-log/GenDocs/soul.md — template for ~/SOUL.md in the Muse home folder
+# muse-local-setup-log/GenDocs/Agent/soul.md — template for ~/SOUL.md in the Muse home folder
 
 [한국어](soul.ko.md)
 
@@ -7,8 +7,8 @@
 > Audience: this document is for agents.
 
 Copy only the code block below into `~/SOUL.md` in the Muse home folder.
-Do not copy the whole muse-local-setup-log/GenDocs/soul.md document.
-The explanation document is [muse-local-setup-log/GenDocs/soul-and-memory.md](soul-and-memory.md).
+Do not copy the whole muse-local-setup-log/GenDocs/Agent/soul.md document.
+The explanation document is [muse-local-setup-log/GenDocs/User/soul-and-memory.md](../User/soul-and-memory.md).
 
 ## Code block to copy into ~/SOUL.md in the Muse home folder
 
@@ -54,15 +54,15 @@ State the conclusion first, then attach the evidence and the verified scope.
 ## Writing rules
 
 - Outside the code block, keep only the template and writing rules.
-  Explanation belongs in muse-local-setup-log/GenDocs/soul-and-memory.md.
+  Explanation belongs in muse-local-setup-log/GenDocs/User/soul-and-memory.md.
 - Content needed in every conversation goes inside the code block.
   Content outside the code block is read only once at reset, so no attitude needed in every conversation stays outside the code block.
 - The code block holds only personality and tone.
   Work rules, tool selection, and verification procedures stay out of the code block.
 - One line carries one attitude.
-- When the user asks to change the tone, edit the code block in muse-local-setup-log/GenDocs/soul.md and `~/SOUL.md` in the Muse home folder together, and tell the user the tone changed.
+- When the user asks to change the tone, edit the code block in muse-local-setup-log/GenDocs/Agent/soul.md and `~/SOUL.md` in the Muse home folder together, and tell the user the tone changed.
 - The name line records the undecided state as it is.
-  When the user decides a name, replace that line with the decided name, editing the code block in muse-local-setup-log/GenDocs/soul.md and `~/SOUL.md` in the Muse home folder together.
+  When the user decides a name, replace that line with the decided name, editing the code block in muse-local-setup-log/GenDocs/Agent/soul.md and `~/SOUL.md` in the Muse home folder together.
 - Write identity such as character or emoji under the name line only when the user decides it.
   Do not write it until then.
   A blank identity is not a gap; work with tone alone defining the self.

@@ -30,25 +30,25 @@ flowchart LR
 
 ## 문서
 
-- 에이전트용: [Muse를 로컬 PC에 연결하기](GenDocs/local-connection-log.ko.md)
+- 에이전트용: [Muse를 로컬 PC에 연결하기](GenDocs/Agent/local-connection-log.ko.md)
   Tailscale, 제한 계정으로 실행하는 Windows MCP, 그 계정으로 실행하는 Rider MCP를 다룹니다.
-- 사용자용: [Muse 도구 로그](GenDocs/muse-tools-log.ko.md)
+- 사용자용: [Muse 도구 로그](GenDocs/User/muse-tools-log.ko.md)
   2026-12-15에 확인한 스냅샷으로, 대화에서 호출할 수 있는 도구 함수를 네임스페이스별로 정리했습니다.
-- 사용자용: [Muse 앱 커넥터 카탈로그](GenDocs/muse-connectors-log.ko.md)
+- 사용자용: [Muse 앱 커넥터 카탈로그](GenDocs/User/muse-connectors-log.ko.md)
   2026-12-15에 확인한 스냅샷으로, 등록된 앱 커넥터와 각 커넥터의 역할, 무료·유료 분류를 정리했습니다.
-- 에이전트용: [Rider 문제 해결](GenDocs/troubleshooting/rider-troubleshooting.ko.md)
+- 에이전트용: [Rider 문제 해결](GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md)
   확인된 Rider 문제의 원인과 우회 방법을 기록했습니다.
-- 에이전트용: [작업 규칙](GenDocs/work-rules.ko.md)
+- 에이전트용: [작업 규칙](GenDocs/Agent/work-rules.ko.md)
   에이전트용 최상위 작업 규칙입니다.
-- 에이전트용: [SOUL.md에 무엇을 넣는가](GenDocs/soul.ko.md)
+- 에이전트용: [SOUL.md에 무엇을 넣는가](GenDocs/Agent/soul.ko.md)
   성격·말투 파일에 넣을 것과 넣지 않을 것의 구분입니다.
-- 에이전트용: [MEMORY.md에 무엇을 넣는가](GenDocs/memory.ko.md)
+- 에이전트용: [MEMORY.md에 무엇을 넣는가](GenDocs/Agent/memory.ko.md)
   매 대화에 실리는 메모리에 남길 한 줄 규칙 템플릿과 작성 규칙입니다.
-- 사용자용: [SOUL과 MEMORY는 무엇인가](GenDocs/soul-and-memory.ko.md)
+- 사용자용: [SOUL과 MEMORY는 무엇인가](GenDocs/User/soul-and-memory.ko.md)
   성격과 규칙을 왜 나누는지, 템플릿과 복사본이 어떻게 동작하는지 설명합니다.
-- 에이전트용: [해시 ID 도구](GenDocs/hash-id.ko.md)
+- 에이전트용: [해시 ID 도구](GenDocs/Agent/hash-id.ko.md)
   에이전트용 문서 절을 해시로 가리켜 필요한 절만 읽고 한국어판과 영어판 동기화를 검사하는 도구입니다.
-- 에이전트용: [검증 체크리스트](GenDocs/verification-checklist.ko.md)
+- 에이전트용: [검증 체크리스트](GenDocs/Agent/verification-checklist.ko.md)
   커밋하기 전에 확인할 항목을 기록했습니다.
 - 에이전트용: [에이전트 규칙](AGENTS.ko.md)
   공통 문서 규칙과 에이전트용 진입점입니다.

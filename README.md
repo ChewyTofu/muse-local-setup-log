@@ -30,25 +30,25 @@ flowchart LR
 
 ## Documents
 
-- For agents: [Connecting Muse to a Local PC](GenDocs/local-connection-log.md)
+- For agents: [Connecting Muse to a Local PC](GenDocs/Agent/local-connection-log.md)
   It covers Tailscale, Windows MCP with a limited account, and Rider MCP running under that account.
-- For users: [Muse Tools Log](GenDocs/muse-tools-log.md)
+- For users: [Muse Tools Log](GenDocs/User/muse-tools-log.md)
   A snapshot confirmed on 2026-12-15, listing the tool functions Muse can call in a conversation, grouped by namespace.
-- For users: [Muse App Connector Catalog](GenDocs/muse-connectors-log.md)
+- For users: [Muse App Connector Catalog](GenDocs/User/muse-connectors-log.md)
   A snapshot confirmed on 2026-12-15, listing the registered app connectors with what each one does and whether it is free or paid.
-- For agents: [Rider Troubleshooting](GenDocs/troubleshooting/rider-troubleshooting.md)
+- For agents: [Rider Troubleshooting](GenDocs/Agent/troubleshooting/rider-troubleshooting.md)
   It records causes and workarounds for verified Rider problems.
-- For agents: [Work Rules](GenDocs/work-rules.md)
+- For agents: [Work Rules](GenDocs/Agent/work-rules.md)
   The top-level work rules for agents.
-- For agents: [What Belongs in SOUL.md](GenDocs/soul.md)
+- For agents: [What Belongs in SOUL.md](GenDocs/Agent/soul.md)
   What goes into the character and tone file, and what does not.
-- For agents: [What Belongs in MEMORY.md](GenDocs/memory.md)
+- For agents: [What Belongs in MEMORY.md](GenDocs/Agent/memory.md)
   The one-line rule template for the memory loaded into every conversation, and its writing rules.
-- For users: [What SOUL and MEMORY Are](GenDocs/soul-and-memory.md)
+- For users: [What SOUL and MEMORY Are](GenDocs/User/soul-and-memory.md)
   Why personality and rules are separate, and how templates and copies work.
-- For agents: [Hash ID Tool](GenDocs/hash-id.md)
+- For agents: [Hash ID Tool](GenDocs/Agent/hash-id.md)
   A tool that points at agent-document sections by hash so only the needed section is read and Korean/English synchronization is checked.
-- For agents: [Verification Checklist](GenDocs/verification-checklist.md)
+- For agents: [Verification Checklist](GenDocs/Agent/verification-checklist.md)
   It records what to check before committing.
 - For agents: [Agent Rules](AGENTS.md)
   The common documentation rules and the entry point for agents.

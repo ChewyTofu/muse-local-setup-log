@@ -11,12 +11,12 @@
     "377383": {
       "level": 1,
       "title": "Rider Troubleshooting",
-      "body": "\n[한국어](rider-troubleshooting.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for agents.\n\nThis document contains only causes and workarounds for verified problems.\nFollow [Rider and MCP in the agent rules](../../AGENTS.md#rider-and-mcp) for the update criteria.\n\n"
+      "body": "\n[한국어](rider-troubleshooting.ko.md)\n\n> This project was built 100% by AI.\n\n> Audience: this document is for agents.\n\nThis document contains only causes and workarounds for verified problems.\nFollow [Rider and MCP in the agent rules](../../../AGENTS.md#rider-and-mcp) for the update criteria.\n\n"
     },
     "5843e1": {
       "level": 2,
       "title": "Markdown document inspection",
-      "body": "\nTo inspect a documentation-only folder in Rider, create an empty `.slnx` solution and explicitly register each Markdown file.\nFollow [Common documentation rules in the agent rules](../../AGENTS.md#common-documentation-rules) for the registration folder rule.\nThe `**/*.md` wildcard was tested, but Rider did not include the files in the solution.\n\nRider's bundled Markdown plugin checks links, heading anchors, tables, list numbering, and similar issues.\nIf a file is not included in the solution, `lint_files` returns `File is not included in any project of the current solution`.\n\n"
+      "body": "\nTo inspect a documentation-only folder in Rider, create an empty `.slnx` solution and explicitly register each Markdown file.\nFollow [Common documentation rules in the agent rules](../../../AGENTS.md#common-documentation-rules) for the registration folder rule.\nThe `**/*.md` wildcard was tested, but Rider did not include the files in the solution.\n\nRider's bundled Markdown plugin checks links, heading anchors, tables, list numbering, and similar issues.\nIf a file is not included in the solution, `lint_files` returns `File is not included in any project of the current solution`.\n\n"
     },
     "f6a134": {
       "level": 2,

@@ -1,140 +1,10 @@
-{
+﻿{
   "define": {
-    "00846b": "The whole picture",
-    "012c58": "Outside the project and the running environment",
-    "048dbd": "Format",
-    "08c4b1": "묶음 호출",
-    "08fdbd": "AGENTS.hash.json",
-    "09fdf7": "검증·보고·실패 보고",
-    "0b094b": "Work-start order",
-    "0b4df6": "Running the Windows MCP client",
-    "0b6183": "Rider와 MCP",
-    "0cc2c6": "When to delete",
-    "18322f": "When the connection drops: check order",
-    "1add38": "Muse 홈 폴더 ~/SOUL.md에 복사할 코드 블록",
-    "1b5c33": "검증 체크리스트",
-    "1b847a": "작업 규칙",
-    "1e6476": "Notation",
-    "1fe8e4": "Git",
-    "20b5c7": "GenDocs/soul.hash.json",
-    "219391": "GenDocs/troubleshooting/rider-troubleshooting.hash.json",
-    "22234d": "Location",
-    "236557": "Rider 클라이언트 실행",
-    "2413d3": "muse-local-setup-log",
-    "26bb4c": "Choosing tools and judging efficiency",
-    "2c1b23": "Work Rules",
-    "2d1866": "Markdown 문서 검사",
-    "34b6a1": "프로젝트 안의 코드와 문서",
-    "351723": "전제 조건",
-    "35a999": "삭제 시점",
-    "387fd9": "GenDocs/hash-id.hash.json",
-    "3e3145": "도구 선택 판단",
-    "3f37f9": "Structure",
-    "3f5c77": "Windows MCP 클라이언트 실행",
-    "41e6af": "미결",
-    "43abcb": "작업 시작 순서",
-    "43fda7": "Connecting Muse to a Local PC",
-    "441885": "Rider Troubleshooting",
-    "460528": "작업 연속성 체크포인트",
-    "479b31": "GenDocs/work-rules.hash.json",
-    "4942ed": "판단이 애매할 때",
-    "4aa4da": "배경",
-    "5068f7": "읽는 시점",
-    "518ec7": "Verification",
-    "51abe9": "When to read",
-    "51cf0b": "AGENTS.md",
-    "52eeef": "Mandatory rule before starting work",
-    "560b10": "muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서",
-    "56ca43": "Code block to copy into ~/MEMORY.md in the Muse home folder",
-    "5702a1": "묶기와 캡처",
-    "57d2c1": "Order of Use",
-    "5a7963": "Scope",
-    "5a8344": "muse-local-setup-log/GenDocs/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿",
-    "5f6d3c": "에이전트 작업 흐름",
-    "5fd0f2": "GenDocs/verification-checklist.ko.hash.json",
-    "663b16": "When to keep a Terminal session open",
-    "68126b": "구조",
-    "6974d4": "위치",
-    "69b5ae": "GenDocs/memory.hash.json",
-    "6a520e": "작업 시작 강제 규칙",
-    "6b3ac6": "Registry Files",
-    "6b3d74": "When the judgment is unclear",
-    "6f695d": "Batched calls",
-    "70d262": "Code and documents inside a project",
-    "716950": "Agent work flow",
-    "71d299": "Why it is built this way",
-    "72192b": "Common documentation rules",
-    "77b36c": "Bundling and captures",
-    "795c39": "갱신 시점",
-    "7bf5b9": "준비 완료 뒤 주제별 찾기",
-    "7f642e": "클라이언트 빌드",
-    "7fad51": "muse-local-setup-log/GenDocs/soul.md — template for ~/SOUL.md in the Muse home folder",
-    "80b194": "How much to read",
-    "815ab3": "Prerequisites",
-    "81b8bb": "Building the clients",
-    "829512": "Markdown document inspection",
-    "83285c": "검증과 보고",
-    "8331c0": "GenDocs/hash-id.ko.hash.json",
-    "85f8a7": "Open decisions",
-    "867543": "적용 범위",
-    "86b8e4": "형식",
-    "88300c": "GenDocs/hash-id.ko.md",
-    "8913ed": "MCP inspection results",
-    "89f21e": "Choosing tools",
-    "8a1087": "Finding by topic after preparation is complete",
-    "8bf184": "Terminal 세션을 연속으로 여는 조건",
-    "8f6baf": "등록 파일",
-    "953279": "전체 그림",
-    "978b1c": "Writing rules",
-    "998ea0": "GenDocs/verification-checklist.hash.json",
-    "9baeaf": "Running the Rider client",
-    "9c0d1f": "표기",
-    "9c55b0": "Bootstrap after a memory reset",
-    "9c5be9": "muse-local-setup-log/GenDocs/soul.ko.md — Muse 홈 폴더 ~/SOUL.md 템플릿",
-    "9d1d60": "기억 초기화 뒤 부트스트랩",
-    "9d2778": "GenDocs/troubleshooting/rider-troubleshooting.ko.hash.json",
-    "a067e9": "작성 규칙",
-    "a26b57": "When to update",
-    "a933d5": "프로젝트 밖과 실행 환경",
-    "adee34": "GenDocs/work-rules.ko.hash.json",
-    "aff70e": "MCP 검사 결과",
-    "b69ea7": "Rule authority hierarchy",
-    "b98f9f": "도구 선택과 효율 판단",
-    "bc389d": "Code block to copy into ~/SOUL.md in the Muse home folder",
-    "bc831a": "규칙 권한 위계",
-    "bcab3d": "공통 문서 규칙",
-    "bd0d6c": "GenDocs/soul.ko.hash.json",
-    "bd683c": "Repository locations",
-    "bf9ba9": "읽는 양",
-    "c372d8": "상태 확인 폴링",
-    "c6af00": "GenDocs/memory.ko.hash.json",
-    "c6d89f": "Open-decision management",
-    "cbfdcf": "muse-local-setup-log/GenDocs/memory.md — template for ~/MEMORY.md in the Muse home folder",
-    "d0fe33": "Work-continuity checkpoint",
-    "d21ca2": "해시 ID 도구",
-    "d5a9ab": "Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록",
-    "daf241": "연결이 끊겼을 때 확인 순서",
-    "dbcec7": "GenDocs/local-connection-log.ko.hash.json",
-    "deb308": "Rider and MCP",
-    "e00a61": "Verification Checklist",
-    "e50e3a": "Hash ID Tool",
-    "e65e02": "GenDocs/local-connection-log.hash.json",
-    "e6948b": "사용 순서",
-    "e7c888": "Muse를 로컬 PC에 연결하기",
-    "e97bf2": "Polling for status",
-    "e9d412": "Reformatting and reading the Problems window",
-    "eb2f2a": "AGENTS.ko.hash.json",
-    "ec5941": "AGENTS.ko.md",
-    "eee28c": "미결 관리",
-    "ef9646": "Background",
-    "f08df0": "저장소 위치",
-    "f0bc7c": "왜 이렇게 만들었는가",
-    "f3c45d": "Verification and reporting",
-    "f9886f": "Verification, reporting, and failure reporting",
-    "fa5b49": "Rider 문제 해결",
-    "fe4777": "서식 적용과 Problems 창 읽기",
-    "ff9257": "검증",
-    "ffd2db": "Purpose and reading order of muse-local-setup-log/AGENTS.md"
+    "5a8344": "muse-local-setup-log/GenDocs/Agent/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿",
+    "7fad51": "muse-local-setup-log/GenDocs/Agent/soul.md — template for ~/SOUL.md in the Muse home folder",
+    "88300c": "GenDocs/Agent/hash-id.ko.md",
+    "9c5be9": "muse-local-setup-log/GenDocs/Agent/soul.ko.md — Muse 홈 폴더 ~/SOUL.md 템플릿",
+    "cbfdcf": "muse-local-setup-log/GenDocs/Agent/memory.md — template for ~/MEMORY.md in the Muse home folder"
   },
   "order": [
     "979264",
@@ -201,543 +71,543 @@
   "section": {
     "01793c": {
       "characters": 2261,
-      "document": "dbcec7",
+      "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 43,
-      "repository": "2413d3",
-      "title": "3f5c77"
+      "repository": "muse-local-setup-log",
+      "title": "Windows MCP 클라이언트 실행"
     },
     "0931de": {
       "characters": 307,
-      "document": "8331c0",
+      "document": "GenDocs/Agent/hash-id.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 13,
-      "repository": "2413d3",
-      "title": "d21ca2"
+      "repository": "muse-local-setup-log",
+      "title": "해시 ID 도구"
     },
     "0b6eee": {
-      "characters": 667,
-      "document": "bd0d6c",
+      "characters": 684,
+      "document": "GenDocs/Agent/soul.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 15,
-      "repository": "2413d3",
-      "title": "a067e9"
+      "repository": "muse-local-setup-log",
+      "title": "작성 규칙"
     },
     "0be49c": {
       "characters": 745,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 12,
+      "index": 11,
       "lines": 19,
-      "repository": "2413d3",
-      "title": "34b6a1"
+      "repository": "muse-local-setup-log",
+      "title": "프로젝트 안의 코드와 문서"
     },
     "0d1767": {
       "characters": 447,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 18,
+      "index": 17,
       "lines": 15,
-      "repository": "2413d3",
-      "title": "83285c"
+      "repository": "muse-local-setup-log",
+      "title": "검증과 보고"
     },
     "0ea5de": {
-      "characters": 612,
-      "document": "eb2f2a",
+      "characters": 624,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 18,
+      "index": 17,
       "lines": 13,
-      "repository": "2413d3",
-      "title": "41e6af"
+      "repository": "muse-local-setup-log",
+      "title": "미결"
     },
     "19f02e": {
       "characters": 527,
-      "document": "dbcec7",
+      "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 18,
-      "repository": "2413d3",
-      "title": "7f642e"
+      "repository": "muse-local-setup-log",
+      "title": "클라이언트 빌드"
     },
     "1b5155": {
-      "characters": 2402,
-      "document": "eb2f2a",
+      "characters": 2408,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 13,
+      "index": 12,
       "lines": 21,
-      "repository": "2413d3",
-      "title": "f08df0"
+      "repository": "muse-local-setup-log",
+      "title": "저장소 위치"
     },
     "29c8a3": {
-      "characters": 1258,
-      "document": "eb2f2a",
+      "characters": 1282,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 10,
+      "index": 9,
       "lines": 17,
-      "repository": "2413d3",
-      "title": "bc831a"
+      "repository": "muse-local-setup-log",
+      "title": "규칙 권한 위계"
     },
     "2a713c": {
-      "characters": 1356,
-      "document": "eb2f2a",
+      "characters": 1414,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 5,
+      "index": 4,
       "lines": 20,
-      "repository": "2413d3",
-      "title": "7bf5b9"
+      "repository": "muse-local-setup-log",
+      "title": "준비 완료 뒤 주제별 찾기"
     },
     "2e9ba3": {
-      "characters": 4422,
-      "document": "c6af00",
+      "characters": 4458,
+      "document": "GenDocs/Agent/memory.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 72,
-      "repository": "2413d3",
-      "title": "d5a9ab"
+      "repository": "muse-local-setup-log",
+      "title": "Muse 홈 폴더 ~/MEMORY.md에 복사할 코드 블록"
     },
     "3028af": {
       "characters": 467,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 16,
+      "index": 15,
       "lines": 13,
-      "repository": "2413d3",
-      "title": "5702a1"
+      "repository": "muse-local-setup-log",
+      "title": "묶기와 캡처"
     },
     "30c23d": {
-      "characters": 524,
-      "document": "eb2f2a",
+      "characters": 542,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 15,
+      "index": 14,
       "lines": 10,
-      "repository": "2413d3",
-      "title": "0b6183"
+      "repository": "muse-local-setup-log",
+      "title": "Rider와 MCP"
     },
     "3650f4": {
       "characters": 308,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 19,
+      "index": 18,
       "lines": 8,
-      "repository": "2413d3",
-      "title": "eee28c"
+      "repository": "muse-local-setup-log",
+      "title": "미결 관리"
     },
     "377383": {
-      "characters": 195,
-      "document": "9d2778",
+      "characters": 198,
+      "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 11,
-      "repository": "2413d3",
-      "title": "fa5b49"
+      "repository": "muse-local-setup-log",
+      "title": "Rider 문제 해결"
     },
     "4583d5": {
       "characters": 349,
-      "document": "eb2f2a",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 9,
-      "repository": "2413d3",
-      "title": "560b10"
+      "repository": "muse-local-setup-log",
+      "title": "muse-local-setup-log/AGENTS.ko.md의 목적과 읽는 순서"
     },
     "49f00c": {
-      "characters": 2298,
-      "document": "eb2f2a",
+      "characters": 2355,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 14,
+      "index": 13,
       "lines": 58,
-      "repository": "2413d3",
-      "title": "68126b"
+      "repository": "muse-local-setup-log",
+      "title": "구조"
     },
     "4d83f3": {
       "characters": 444,
-      "document": "8331c0",
+      "document": "GenDocs/Agent/hash-id.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 16,
-      "repository": "2413d3",
-      "title": "9c0d1f"
+      "repository": "muse-local-setup-log",
+      "title": "표기"
     },
     "54dd18": {
-      "characters": 240,
-      "document": "8331c0",
+      "characters": 280,
+      "document": "GenDocs/Agent/hash-id.ko.hash.json",
       "format": "json",
-      "line": 6,
+      "index": 5,
       "lines": 6,
-      "repository": "2413d3",
-      "title": "ff9257"
+      "repository": "muse-local-setup-log",
+      "title": "검증"
     },
     "5843e1": {
-      "characters": 365,
-      "document": "9d2778",
+      "characters": 368,
+      "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 9,
-      "repository": "2413d3",
-      "title": "2d1866"
+      "repository": "muse-local-setup-log",
+      "title": "Markdown 문서 검사"
     },
     "5af263": {
-      "characters": 1113,
-      "document": "adee34",
+      "characters": 1119,
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 22,
-      "repository": "2413d3",
-      "title": "6974d4"
+      "repository": "muse-local-setup-log",
+      "title": "위치"
     },
     "5e3533": {
-      "characters": 802,
-      "document": "c6af00",
+      "characters": 813,
+      "document": "GenDocs/Agent/memory.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 17,
-      "repository": "2413d3",
-      "title": "a067e9"
+      "repository": "muse-local-setup-log",
+      "title": "작성 규칙"
     },
     "5f9c30": {
       "characters": 273,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 7,
+      "index": 6,
       "lines": 8,
-      "repository": "2413d3",
-      "title": "795c39"
+      "repository": "muse-local-setup-log",
+      "title": "갱신 시점"
     },
     "6bacf3": {
       "characters": 324,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 13,
+      "index": 12,
       "lines": 8,
-      "repository": "2413d3",
-      "title": "a933d5"
+      "repository": "muse-local-setup-log",
+      "title": "프로젝트 밖과 실행 환경"
     },
     "735cea": {
-      "characters": 14197,
-      "document": "eb2f2a",
+      "characters": 14425,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 213,
-      "repository": "2413d3",
-      "title": "9d1d60"
+      "repository": "muse-local-setup-log",
+      "title": "기억 초기화 뒤 부트스트랩"
     },
     "73c22e": {
-      "characters": 446,
-      "document": "adee34",
+      "characters": 461,
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 12,
-      "repository": "2413d3",
-      "title": "1b847a"
+      "repository": "muse-local-setup-log",
+      "title": "작업 규칙"
     },
     "77b17e": {
-      "characters": 832,
-      "document": "eb2f2a",
+      "characters": 838,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 8,
+      "index": 7,
       "lines": 27,
-      "repository": "2413d3",
-      "title": "5f6d3c"
+      "repository": "muse-local-setup-log",
+      "title": "에이전트 작업 흐름"
     },
     "77c37b": {
       "characters": 200,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 17,
+      "index": 16,
       "lines": 6,
-      "repository": "2413d3",
-      "title": "4942ed"
+      "repository": "muse-local-setup-log",
+      "title": "판단이 애매할 때"
     },
     "77eefd": {
       "characters": 772,
-      "document": "dbcec7",
+      "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 24,
-      "repository": "2413d3",
-      "title": "351723"
+      "repository": "muse-local-setup-log",
+      "title": "전제 조건"
     },
     "79db18": {
       "characters": 562,
-      "document": "eb2f2a",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 7,
+      "index": 6,
       "lines": 12,
-      "repository": "2413d3",
-      "title": "f0bc7c"
+      "repository": "muse-local-setup-log",
+      "title": "왜 이렇게 만들었는가"
     },
     "7bf661": {
       "characters": 598,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 15,
+      "index": 14,
       "lines": 20,
-      "repository": "2413d3",
-      "title": "bf9ba9"
+      "repository": "muse-local-setup-log",
+      "title": "읽는 양"
     },
     "7f9346": {
-      "characters": 1221,
-      "document": "dbcec7",
+      "characters": 1224,
+      "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 35,
-      "repository": "2413d3",
-      "title": "e7c888"
+      "repository": "muse-local-setup-log",
+      "title": "Muse를 로컬 PC에 연결하기"
     },
     "7fdd37": {
       "characters": 2472,
-      "document": "5fd0f2",
+      "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 46,
-      "repository": "2413d3",
-      "title": "1b5c33"
+      "repository": "muse-local-setup-log",
+      "title": "검증 체크리스트"
     },
     "8447b8": {
-      "characters": 812,
-      "document": "adee34",
+      "characters": 824,
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 14,
-      "repository": "2413d3",
-      "title": "43abcb"
+      "repository": "muse-local-setup-log",
+      "title": "작업 시작 순서"
     },
     "8df298": {
-      "characters": 1072,
-      "document": "8331c0",
+      "characters": 1084,
+      "document": "GenDocs/Agent/hash-id.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 21,
-      "repository": "2413d3",
-      "title": "e6948b"
+      "repository": "muse-local-setup-log",
+      "title": "사용 순서"
     },
     "92c1ef": {
-      "characters": 2050,
-      "document": "eb2f2a",
+      "characters": 2092,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 30,
-      "repository": "2413d3",
-      "title": "6a520e"
+      "repository": "muse-local-setup-log",
+      "title": "작업 시작 강제 규칙"
     },
     "93010a": {
       "characters": 191,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 10,
+      "index": 9,
       "lines": 6,
-      "repository": "2413d3",
-      "title": "c372d8"
+      "repository": "muse-local-setup-log",
+      "title": "상태 확인 폴링"
     },
     "9740c3": {
       "characters": 177,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 8,
+      "index": 7,
       "lines": 7,
-      "repository": "2413d3",
-      "title": "35a999"
+      "repository": "muse-local-setup-log",
+      "title": "삭제 시점"
     },
     "979264": {
       "characters": 223,
-      "document": "eb2f2a",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 11,
-      "repository": "2413d3",
-      "title": "ec5941"
+      "repository": "muse-local-setup-log",
+      "title": "AGENTS.ko.md"
     },
     "9ce964": {
       "characters": 351,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 5,
+      "index": 4,
       "lines": 29,
-      "repository": "2413d3",
-      "title": "86b8e4"
+      "repository": "muse-local-setup-log",
+      "title": "형식"
     },
     "9e9388": {
       "characters": 1499,
-      "document": "9d2778",
+      "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
       "format": "json",
-      "line": 4,
+      "index": 3,
       "lines": 25,
-      "repository": "2413d3",
-      "title": "fe4777"
+      "repository": "muse-local-setup-log",
+      "title": "서식 적용과 Problems 창 읽기"
     },
     "a09628": {
       "characters": 1958,
-      "document": "dbcec7",
+      "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
       "format": "json",
-      "line": 5,
+      "index": 4,
       "lines": 44,
-      "repository": "2413d3",
-      "title": "236557"
+      "repository": "muse-local-setup-log",
+      "title": "Rider 클라이언트 실행"
     },
     "a23a9e": {
       "characters": 499,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 6,
+      "index": 5,
       "lines": 10,
-      "repository": "2413d3",
-      "title": "5068f7"
+      "repository": "muse-local-setup-log",
+      "title": "읽는 시점"
     },
     "a36c85": {
-      "characters": 2752,
-      "document": "eb2f2a",
+      "characters": 2812,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 11,
+      "index": 10,
       "lines": 45,
-      "repository": "2413d3",
-      "title": "4aa4da"
+      "repository": "muse-local-setup-log",
+      "title": "배경"
     },
     "a69362": {
-      "characters": 199,
-      "document": "8331c0",
+      "characters": 312,
+      "document": "GenDocs/Agent/hash-id.ko.hash.json",
       "format": "json",
-      "line": 5,
-      "lines": 8,
-      "repository": "2413d3",
-      "title": "867543"
+      "index": 4,
+      "lines": 10,
+      "repository": "muse-local-setup-log",
+      "title": "적용 범위"
     },
     "a93964": {
       "characters": 329,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 11,
+      "index": 10,
       "lines": 11,
-      "repository": "2413d3",
-      "title": "b98f9f"
+      "repository": "muse-local-setup-log",
+      "title": "도구 선택과 효율 판단"
     },
     "ab8982": {
       "characters": 132,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 6,
-      "repository": "2413d3",
-      "title": "460528"
+      "repository": "muse-local-setup-log",
+      "title": "작업 연속성 체크포인트"
     },
     "bc4c30": {
-      "characters": 474,
-      "document": "adee34",
+      "characters": 477,
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 9,
+      "index": 8,
       "lines": 15,
-      "repository": "2413d3",
-      "title": "08c4b1"
+      "repository": "muse-local-setup-log",
+      "title": "묶음 호출"
     },
     "befa7e": {
       "characters": 1432,
-      "document": "eb2f2a",
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 17,
+      "index": 16,
       "lines": 30,
-      "repository": "2413d3",
-      "title": "1fe8e4"
+      "repository": "muse-local-setup-log",
+      "title": "Git"
     },
     "c62ba6": {
       "characters": 797,
-      "document": "dbcec7",
+      "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
       "format": "json",
-      "line": 6,
+      "index": 5,
       "lines": 22,
-      "repository": "2413d3",
-      "title": "daf241"
+      "repository": "muse-local-setup-log",
+      "title": "연결이 끊겼을 때 확인 순서"
     },
     "ca8b45": {
-      "characters": 550,
-      "document": "eb2f2a",
+      "characters": 592,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 16,
+      "index": 15,
       "lines": 7,
-      "repository": "2413d3",
-      "title": "09fdf7"
+      "repository": "muse-local-setup-log",
+      "title": "검증·보고·실패 보고"
     },
     "cf037a": {
-      "characters": 323,
-      "document": "bd0d6c",
+      "characters": 348,
+      "document": "GenDocs/Agent/soul.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 12,
-      "repository": "2413d3",
-      "title": "9c5be9"
+      "repository": "muse-local-setup-log",
+      "title": "muse-local-setup-log/GenDocs/Agent/soul.ko.md — Muse 홈 폴더 ~/SOUL.md 템플릿"
     },
     "d9cd8f": {
-      "characters": 672,
-      "document": "eb2f2a",
+      "characters": 684,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 6,
+      "index": 5,
       "lines": 16,
-      "repository": "2413d3",
-      "title": "953279"
+      "repository": "muse-local-setup-log",
+      "title": "전체 그림"
     },
     "e17e54": {
       "characters": 955,
-      "document": "bd0d6c",
+      "document": "GenDocs/Agent/soul.ko.hash.json",
       "format": "json",
-      "line": 2,
+      "index": 1,
       "lines": 41,
-      "repository": "2413d3",
-      "title": "1add38"
+      "repository": "muse-local-setup-log",
+      "title": "Muse 홈 폴더 ~/SOUL.md에 복사할 코드 블록"
     },
     "e3a978": {
-      "characters": 912,
-      "document": "8331c0",
+      "characters": 1006,
+      "document": "GenDocs/Agent/hash-id.ko.hash.json",
       "format": "json",
-      "line": 3,
-      "lines": 30,
-      "repository": "2413d3",
-      "title": "8f6baf"
+      "index": 2,
+      "lines": 31,
+      "repository": "muse-local-setup-log",
+      "title": "등록 파일"
     },
     "e55c56": {
-      "characters": 333,
-      "document": "c6af00",
+      "characters": 358,
+      "document": "GenDocs/Agent/memory.ko.hash.json",
       "format": "json",
-      "line": 1,
+      "index": 0,
       "lines": 12,
-      "repository": "2413d3",
-      "title": "5a8344"
+      "repository": "muse-local-setup-log",
+      "title": "muse-local-setup-log/GenDocs/Agent/memory.ko.md — Muse 홈 폴더 ~/MEMORY.md 템플릿"
     },
     "f6a134": {
       "characters": 407,
-      "document": "9d2778",
+      "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
       "format": "json",
-      "line": 3,
+      "index": 2,
       "lines": 10,
-      "repository": "2413d3",
-      "title": "aff70e"
+      "repository": "muse-local-setup-log",
+      "title": "MCP 검사 결과"
     },
     "f7d8d1": {
-      "characters": 786,
-      "document": "eb2f2a",
+      "characters": 798,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 9,
+      "index": 8,
       "lines": 19,
-      "repository": "2413d3",
-      "title": "3e3145"
+      "repository": "muse-local-setup-log",
+      "title": "도구 선택 판단"
     },
     "fabf36": {
-      "characters": 6254,
-      "document": "eb2f2a",
+      "characters": 6332,
+      "document": "AGENTS.ko.hash.json",
       "format": "json",
-      "line": 12,
+      "index": 11,
       "lines": 68,
-      "repository": "2413d3",
-      "title": "bcab3d"
+      "repository": "muse-local-setup-log",
+      "title": "공통 문서 규칙"
     },
     "fb06e8": {
       "characters": 1792,
-      "document": "adee34",
+      "document": "GenDocs/Agent/work-rules.ko.hash.json",
       "format": "json",
-      "line": 14,
+      "index": 13,
       "lines": 49,
-      "repository": "2413d3",
-      "title": "8bf184"
+      "repository": "muse-local-setup-log",
+      "title": "Terminal 세션을 연속으로 여는 조건"
     }
   }
 }

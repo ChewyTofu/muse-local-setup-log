@@ -48,11 +48,12 @@ hash-registry/
 - `config.json` is editable configuration mapping repository names to actual root paths.
   Paths are not baked into code; they come from this file.
   When a folder moves, update the repository location table in muse-local-setup-log/AGENTS.md and this file together.
-- The registry `define` table maps a hash to a string.
+- A registry file caches the file location and index corresponding to each existing hash value.
+- The registry `section` table records, per hash, the repository name, document file path (relative to that repository root), section index (position inside `order`, from 0), section title, line count, and character count as plain values.
+  Location and index are never indirect `define` hash references.
+  `get` uses this cache to open the document and return the section title and body.
+- The registry `define` table maps a hash to a body substitution string.
   Repeated long names are referenced by hash instead of copied as strings.
-- The registry `section` table maps a hash to repository, document, format (`json`), line, line count, and character count.
-  For a JSON document, the line is the position inside `order`.
-  Repository name, document name, and section title are also written as `define` hashes, not raw strings.
 - The registry `order` list holds section hashes in document order.
 - Registry files are not edited by hand.
   When documents change, the tool regenerates them.
@@ -72,7 +73,7 @@ The tool's own description is the original for command details.
    Convert the Korean version first and pass its JSON with `--pair` when converting the English version, so the same section shares one hash.
    With `--substitute`, define strings are also replaced by `[[h:hash]]`.
 3. After editing documents, the tool regenerates the registry files.
-   Line and character counts update automatically then.
+   File locations, indexes, line and character counts update automatically then.
 4. Before committing, the tool checks duplicate hashes, Korean/English synchronization gaps, unknown references, stale registries, and hashes in user documents.
 5. The agent gives the tool one hash and receives the section body or defined string.
 6. Converting strings to hashes and expanding hashes back to the original strings are both the tool's job.
@@ -81,6 +82,8 @@ The tool's own description is the original for command details.
 ## Scope
 
 - Agent documents in the four managed repositories have been converted to hash JSON originals.
+- Folder structure separates agent documents under `GenDocs/Agent/` from user documents under `GenDocs/User/`.
+  Root `AGENTS` entry points and `README` locations stay in place.
 - `convert` refuses user documents.
 - The Korean and English versions of one section share the same hash.
   A hash present on only one side is a synchronization gap.
@@ -88,7 +91,7 @@ The tool's own description is the original for command details.
 
 ## Verification
 
-- Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry generation, check, and section lookup over JSON documents, and user-document conversion refusal.
+- Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry location/index cache, body return, unknown-hash error, registry regeneration, Korean/English shared hashes, and user-document conversion refusal.
 - Running registry generation and check against the real four repositories is the current state.
 - Documents without an audience marker are skipped during check and their count is reported.
   Skipped documents are not hash targets.

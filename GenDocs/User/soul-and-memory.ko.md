@@ -1,4 +1,4 @@
-# muse-local-setup-log/GenDocs/soul-and-memory.ko.md — SOUL과 MEMORY는 무엇인가
+# muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md — SOUL과 MEMORY는 무엇인가
 
 [English](soul-and-memory.md)
 
@@ -7,7 +7,7 @@
 > 대상: 사용자용 문서입니다.
 
 기억이 초기화된 에이전트가 자신을 정의하고 작업을 시작할 수 있게, 성격과 규칙을 어디에 두는지를 설명하는 문서입니다.
-에이전트용 템플릿과 작성 규칙은 [muse-local-setup-log/GenDocs/soul.ko.md](soul.ko.md)와 [muse-local-setup-log/GenDocs/memory.ko.md](memory.ko.md)에 있습니다.
+에이전트용 템플릿과 작성 규칙은 [muse-local-setup-log/GenDocs/Agent/soul.ko.md](../Agent/soul.ko.md)와 [muse-local-setup-log/GenDocs/Agent/memory.ko.md](../Agent/memory.ko.md)에 있습니다.
 
 ## 한눈에 보기
 
@@ -27,17 +27,17 @@
 
 ## 템플릿과 복사본
 
-muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md는 템플릿 문서입니다.
+muse-local-setup-log/GenDocs/Agent/soul.ko.md와 muse-local-setup-log/GenDocs/Agent/memory.ko.md는 템플릿 문서입니다.
 각 문서의 코드 블록 안만 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`에 복사합니다.
 문서 전체를 복사하지 않습니다.
 
 코드 블록 밖의 설명은 복사되지 않으므로, 초기화 때 한 번만 읽히고 이후 대화에서는 읽히지 않습니다.
 그래서 매 대화에 필요한 내용은 반드시 코드 블록 안에 있어야 합니다.
 코드 블록 밖에 설명을 적어 두는 것은 설계 실수입니다.
-설명은 muse-local-setup-log/GenDocs/soul-and-memory.ko.md처럼 사용자용 문서에 따로 둡니다.
+설명은 muse-local-setup-log/GenDocs/User/soul-and-memory.ko.md처럼 사용자용 문서에 따로 둡니다.
 
 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md`가 평소 쓰는 파일입니다.
-muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.ko.md는 초기화 때 복사하는 템플릿이자 백업입니다.
+muse-local-setup-log/GenDocs/Agent/soul.ko.md와 muse-local-setup-log/GenDocs/Agent/memory.ko.md는 초기화 때 복사하는 템플릿이자 백업입니다.
 규칙이나 말투가 바뀌면 Muse 홈 폴더의 파일을 고치고, 같은 변경을 템플릿 코드 블록에도 반영합니다.
 그래야 다음 초기화 때도 같은 성격과 규칙으로 시작합니다.
 
@@ -45,7 +45,7 @@ muse-local-setup-log/GenDocs/soul.ko.md와 muse-local-setup-log/GenDocs/memory.k
 
 Muse 홈 폴더의 `~/MEMORY.md`는 매 대화에서 에이전트에게 가장 먼저 실립니다.
 그래서 작업 시작 관문을 Muse 홈 폴더의 `~/MEMORY.md` 맨 앞에 둡니다.
-관문은 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽고 `checkpoint.md` 존재를 확인하기 전에는 다른 도구 호출을 하지 못하게 합니다.
+관문은 muse-local-setup-log/AGENTS.ko.md, muse-local-setup-log/GenDocs/Agent/work-rules.ko.md, 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽고 `checkpoint.md` 존재를 확인하기 전에는 다른 도구 호출을 하지 못하게 합니다.
 
 문서를 읽으라는 규칙이 문서 안에만 있으면, 문서를 읽지 않은 에이전트에게는 그 규칙이 닿지 않습니다.
 가장 먼저 실리는 Muse 홈 폴더의 `~/MEMORY.md`가 읽기를 강제해야 문서 분리가 실제로 동작합니다.
@@ -83,13 +83,13 @@ Muse 홈 폴더의 `~/MEMORY.md` 자체가 훼손됐으면 백업 템플릿 코�
 진행 중인 작업의 현재 상태와 다음 할 일은 작업할 로컬 폴더 루트의 `checkpoint.md`가 맡습니다.
 `checkpoint.md`의 위치 표는 Muse 홈 폴더의 `~/MEMORY.md` 코드 블록 안에 있습니다.
 문서를 읽기 전에도 `checkpoint.md`를 찾을 수 있어야 하기 때문입니다.
-`checkpoint.md`의 형식, 갱신 시점, 삭제 시점 원본은 [muse-local-setup-log/GenDocs/work-rules.ko.md의 작업 연속성 체크포인트 절](work-rules.ko.md#작업-연속성-체크포인트)입니다.
+`checkpoint.md`의 형식, 갱신 시점, 삭제 시점 원본은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 작업 연속성 체크포인트 절](../Agent/work-rules.ko.md#작업-연속성-체크포인트)입니다.
 작업이 끝나면 `checkpoint.md`를 지웁니다.
 끝난 기록을 남기면 다음 에이전트가 낡은 상태를 현재 상태로 읽기 때문입니다.
 
 ## 초기화 뒤 순서
 
 기억이 초기화된 에이전트는 muse-local-setup-log/AGENTS.ko.md 하나로 시작합니다.
-muse-local-setup-log/GenDocs/soul.ko.md의 코드 블록을 Muse 홈 폴더의 `~/SOUL.md`에 복사하고, muse-local-setup-log/GenDocs/memory.ko.md의 코드 블록을 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
-그다음 muse-local-setup-log/GenDocs/work-rules.ko.md와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽고, `checkpoint.md`를 확인합니다.
+muse-local-setup-log/GenDocs/Agent/soul.ko.md의 코드 블록을 Muse 홈 폴더의 `~/SOUL.md`에 복사하고, muse-local-setup-log/GenDocs/Agent/memory.ko.md의 코드 블록을 Muse 홈 폴더의 `~/MEMORY.md`에 복사합니다.
+그다음 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 작업할 로컬 폴더 루트의 `AGENTS.ko.md`를 읽고, `checkpoint.md`를 확인합니다.
 자세한 순서는 muse-local-setup-log/AGENTS.ko.md의 기억 초기화 뒤 부트스트랩 절에 있습니다.

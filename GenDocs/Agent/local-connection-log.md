@@ -27,7 +27,7 @@ The approved path for the VM-side agent is the registered connection
 `custom.windows-mcp` with the VM helper
 `~/workspace/custom-connectors/custom.windows-mcp/bin/client.py`.
 Its entry order is bootstrap A-1 in
-[muse-local-setup-log/AGENTS.md](../AGENTS.md).
+[muse-local-setup-log/AGENTS.md](../../AGENTS.md).
 The two C# clients below are a separate path, built and run from each repository.
 The default `WindowsMcpClient` credential path is the token in its client
 config file, and setting it is the user's job. Inside Muse, an additional
