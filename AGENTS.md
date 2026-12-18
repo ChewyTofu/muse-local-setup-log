@@ -119,6 +119,7 @@ A-2. When the local folder can be read, use the local folder as the original.
    The GitHub document already read as entry guidance need not be discarded, but when it differs from the local document, the local document wins.
    Local priority does not mean skipping a freshness comparison.
    Compare the local folder's current commit and uncommitted changes with the default-branch commit visible on GitHub.
+   For the GitHub default-branch commit, read only the commit hash on the web and do not open document contents; when it cannot be verified, report that the comparison was skipped.
    When the GitHub commit is not in the local folder, the local folder may be behind, so do not settle it as the copy source; report the difference and get the user's confirmation.
    The agent does not pull or push on its own.
    Do not open the GitHub fallback list.
@@ -235,7 +236,9 @@ B-8. Report that preparation is complete.
    The report states whether `~/SOUL.md` and `~/MEMORY.md` in the Muse home folder were copied, the repository-root-relative paths of documents actually read, the root-relative path of `checkpoint.md` checked and whether `checkpoint.md` exists, whether the Windows-MCP connection to the user's Windows PC was checked, whether the Rider connection was checked (checked, not checked with the reason, or failed), and what work is being taken over.
    When Rider work is not needed, skip the Rider check and state the reason in the report.
    If the Windows-MCP or Rider connection is down, follow the check order in [muse-local-setup-log/GenDocs/Agent/local-connection-log.md](GenDocs/Agent/local-connection-log.md), and do not start work on the user's Windows PC before checking.
-   Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`), reading `account=`, `pid=`, `port=`, and `project=`, then sending MCP `initialize` and a tool listing to that relay port.
+   The report also states the versions of the installed and running plugins and servers (including how far that was verified) and each repository's ahead/behind counts and working-tree state.
+   Checking the Rider connection means finding the state file (`rider-mcp-bridge-<instance>.txt`), reading `account=`, `pid=`, `port=`, and `project=` and confirming that a `token=` line exists, then sending MCP `initialize` and a tool listing to that relay port.
+   Do not print the `token=` value.
    In the 2026-12-17 check, the state file folder was `C:\Users\Muse\Desktop\Muse Work`.
    On another PC, verify the actual folder first.
    The detailed procedure lives in the [Running the Rider client section of muse-local-setup-log/GenDocs/Agent/local-connection-log.md](GenDocs/Agent/local-connection-log.md#running-the-rider-client).
@@ -279,6 +282,7 @@ Read the common documentation rules section additionally only when creating or e
    For the connection to the user's Windows PC, read [muse-local-setup-log/GenDocs/Agent/local-connection-log.md](GenDocs/Agent/local-connection-log.md).
    For Rider inspections, read [muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.md](GenDocs/Agent/troubleshooting/rider-troubleshooting.md).
    Read muse-local-setup-log/GenDocs/User/muse-tools-log.md and muse-local-setup-log/GenDocs/User/muse-connectors-log.md only as dated snapshots, and only when a tool or connector list is needed.
+   When creating or editing documents, read the [Hash ID tool](GenDocs/Agent/hash-id.md).
 5. Before a commit that changes managed documents, check [muse-local-setup-log/GenDocs/Agent/verification-checklist.md](GenDocs/Agent/verification-checklist.md).
    For a code-only commit, do not apply those document items; follow the secret, status-check, and explicit-add rules in the Git section.
 
@@ -447,15 +451,15 @@ Write it in one source document and link to it from the others.
 | `README.ko.md` and `README.md` at the root of each local folder                                     | User-facing introduction and full document list                                                                              | Agent rules, procedures, checklist items                    | Agent, English synced after the Korean source                               |
 | `AGENTS.ko.md` and `AGENTS.md` at the root of each local folder                                     | Agent entry point, reading order, authority hierarchy, structure, and working boundaries                                     | User-facing introduction, topic procedures, checklist items | Agent, English synced after the Korean source                               |
 | `GenDocs/` topic documents in each local folder                                                     | Explanation, records, and procedures for one topic                                                                           | Other topics, copies of rule sources                        | Agent, verified facts only                                                  |
-| `GenDocs/verification.ko.md` and `GenDocs/verification.md` in each local folder                     | Verification procedure and interpretation of its results                                                                     | Pre-commit item list, problem causes and workarounds        | Agent, updated after actual verification                                    |
+| `GenDocs/Agent/verification.ko.md` and `GenDocs/Agent/verification.md` in each local folder         | Verification procedure and interpretation of its results                                                                     | Pre-commit item list, problem causes and workarounds        | Agent, updated after actual verification                                    |
 | `GenDocs/Agent/verification-checklist.ko.md` and `GenDocs/Agent/verification-checklist.md` in each local folder | Items to check before committing                                                                                             | Work rules, detailed verification procedure                 | Agent, English synced after the Korean source                               |
-| `GenDocs/troubleshooting/` documents in each local folder                                           | Causes and workarounds for verified problems                                                                                 | General usage, update criteria, conversion scope            | Agent, reproduced or verified problems only                                 |
-| `GenDocs/upstream-log.ko.md` and `GenDocs/upstream-log.md` in each local folder                     | Whether upstream changes were adopted, and why                                                                               | Upstream code explanation, undecided adoption plans         | Agent, after the adoption decision                                          |
+| `GenDocs/Agent/troubleshooting/` documents in each local folder                                     | Causes and workarounds for verified problems                                                                                 | General usage, update criteria, conversion scope            | Agent, reproduced or verified problems only                                 |
+| `GenDocs/Agent/upstream-log.ko.md` and `GenDocs/Agent/upstream-log.md` in each local folder         | Whether upstream changes were adopted, and why                                                                               | Upstream code explanation, undecided adoption plans         | Agent, after the adoption decision                                          |
 | muse-local-setup-log/GenDocs/Agent/work-rules.ko.md and muse-local-setup-log/GenDocs/Agent/work-rules.md        | Top-level execution, verification, and reporting rules for every repository                                                  | User-facing introduction, repository-specific rules         | Agent, only when a top-level rule changes                                   |
 
 - The document-role table in muse-local-setup-log/AGENTS.md separates roles for documents that exist.
 - Not every one of the four local folders WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, and Unreal-Notes has every kind of document.
-- For example, the muse-local-setup-log local folder has no `GenDocs/verification.md` or `GenDocs/upstream-log.md`.
+- For example, the muse-local-setup-log local folder has no `GenDocs/Agent/verification.md` or `GenDocs/Agent/upstream-log.md`.
 - Related Markdown documents include the note `> This project was built 100% by AI.`
 - Every managed document states its audience right after the AI note.
 - User-facing documents say `> Audience: this document is for users.` and agent-facing documents say `> Audience: this document is for agents.`
@@ -487,7 +491,7 @@ Write it in one source document and link to it from the others.
 - Deliver tables and text meant to be copied as a file, not as a chat table.
 - When asked to list everything, do not shorten the list with "etc."
 - In every project, put generated and topic documents under `GenDocs/`.
-- Put troubleshooting documents under `GenDocs/troubleshooting/` in the local folder being worked on.
+- Put troubleshooting documents under `GenDocs/Agent/troubleshooting/` in the local folder being worked on.
 - `AGENTS.md` at the root of each local folder states that local folder's actual `GenDocs/` location.
 - In a document-registration `.slnx` solution file, register each document under a folder matching its actual path.
 - For example, `GenDocs/` documents go under `/GenDocs/`.
@@ -497,6 +501,9 @@ Write it in one source document and link to it from the others.
 - Do not list verification checklist items in the body of `AGENTS.md` at the root of a local folder.
 - Keep the verification checklist in `GenDocs/Agent/verification-checklist.md` in each local folder, and put only a link to `GenDocs/Agent/verification-checklist.md` in `AGENTS.md` at the root of that local folder.
 - When changing verification checklist items, edit `GenDocs/Agent/verification-checklist.ko.md` first, then match `GenDocs/Agent/verification-checklist.md`.
+- The original of a managed document is its section-hash JSON (`*.hash.json`), made of `order` and hash-keyed `sections`; the markdown is rendered from it, and the `<!-- h:hash -->` comment on the line before each heading marks the section hash.
+  After editing the markdown, run the HashId tool's `convert` to match the JSON original, then registry `update` and `check`; see the [Hash ID tool](GenDocs/Agent/hash-id.md) for details.
+  Do not pollute the copyable code blocks in the soul/memory templates with hash notation.
 - Common work rules, such as status polling intervals, live in muse-local-setup-log/GenDocs/Agent/work-rules.ko.md and muse-local-setup-log/GenDocs/Agent/work-rules.md.
 - Documents in the WindowsMcpCs, rider-mcp-bridge, and Unreal-Notes local folders link to muse-local-setup-log/GenDocs/Agent/work-rules.md instead of copying the rules in muse-local-setup-log/GenDocs/Agent/work-rules.md.
 
@@ -540,6 +547,8 @@ AGENTS.ko.md / AGENTS.md
   The common documentation rules, plus the structure and working boundaries of the muse-local-setup-log local folder.
 README.ko.md / README.md
   The repository introduction and the full document index.
+*.ko.hash.json / *.hash.json
+  The section-hash JSON original of each markdown document pair. The markdown is rendered from it.
 GenDocs/Agent/local-connection-log.ko.md / .md
   The Tailscale, restricted-account Windows MCP, and Rider MCP connection log.
 GenDocs/User/muse-tools-log.ko.md / .md
@@ -642,7 +651,7 @@ Follow the Rule authority hierarchy section of muse-local-setup-log/AGENTS.md fo
 The open-decisions section of each local folder's root `AGENTS.md` is the original for all open decisions in the four local folders, and the current list is as follows.
 - muse-local-setup-log: adopting a project spellcheck dictionary (the item above)
 - WindowsMcpCs: no open decisions
-- rider-mcp-bridge: relay proxy authentication structure, old tag and release cleanup, whether to delete the unregistered actions
+- rider-mcp-bridge: old tag and release cleanup, whether to delete the unregistered actions
 - Unreal-Notes: no open decisions
 The procedure and reporting for removing and reflecting an open decision once decided follow [the Open-decision management section of muse-local-setup-log/GenDocs/Agent/work-rules.md](GenDocs/Agent/work-rules.md#open-decision-management).
 If this list differs from a folder's original, that folder's original wins and this list is corrected.

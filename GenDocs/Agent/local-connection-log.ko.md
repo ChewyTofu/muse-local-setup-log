@@ -128,8 +128,9 @@ client\bin\Release\net10.0\WindowsMcpClient.exe --endpoint https://<호스트>/m
 먼저 상태 파일 `rider-mcp-bridge-<instance>.txt`를 찾습니다.
 MCP Bridge tool window에서 지정한 Signal folder에 생기며, 없으면 작업 폴더
 아래를 같은 파일명 패턴으로 찾고 찾은 절대 경로를 보고합니다.
-상태 파일에서 `account=`, `pid=`, `port=`, `project=` 줄을 읽어 작업할
-계정과 프로젝트가 맞는 인스턴스를 고릅니다.
+상태 파일에서 `account=`, `pid=`, `port=`, `project=` 줄과 `token=` 줄의
+존재를 읽어 작업할 계정과 프로젝트가 맞는 인스턴스를 고릅니다.
+`token=` 값은 출력하지 않습니다.
 `pid=`의 프로세스가 죽어 있으면 낡은 파일로 보고 쓰지 않습니다.
 `port=stopped`이면 중계가 꺼진 상태이므로 연결을 시도하지 않습니다.
 상태 파일 자체가 없으면 Rider가 꺼져 있거나 플러그인이 설치·활성화되지 않았거나 프로젝트가 열려 있지 않은 상태입니다.
@@ -152,7 +153,7 @@ client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --hos
 client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --host <호스트> --project <프로젝트 경로> batch-call --calls-file <호출.json>
 ```
 
-클라이언트는 상태 파일에서 릴레이 포트와 열린 프로젝트를 읽습니다.
+클라이언트는 상태 파일에서 릴레이 포트와 열린 프로젝트, 인증 토큰을 읽습니다.
 `--project`가 `project=` 줄에 없으면 호출 전에 오류로 멈춥니다.
 상태 파일 대신 `--port <n>`이나 `--endpoint <url>`로 릴레이를 직접
 지정할 수도 있습니다.
@@ -163,9 +164,14 @@ client\bin\Release\net10.0\RiderMcpClient.exe --state-file <상태 파일> --hos
 프로젝트가 여러 개 열려 있으면 내장 도구는 인자의 `rootFolder`도 함께
 요구할 수 있습니다.
 
-릴레이는 인증 없이 열리므로, 포트에 닿을 수 있는 누구나 Rider 계정
-권한으로 도구를 호출할 수 있습니다.
-신뢰할 수 있는 네트워크 안에서만 열고 방화벽으로 닿는 범위를 제한합니다.
+릴레이는 토큰 인증을 요구합니다.
+프록시는 시작할 때마다 새 토큰을 만들어 상태 파일 `token=` 줄에 적고,
+클라이언트는 그 토큰을 상태 파일에서 읽어 `Authorization: Bearer` 헤더로
+자동 전송합니다.
+토큰이 없거나 틀리면 프록시는 `401`로 거부합니다.
+토큰 값은 출력하거나 문서와 로그에 적지 않습니다.
+그래도 포트와 상태 파일에 닿을 수 있는 범위는 신뢰할 수 있는 네트워크
+안으로 제한하고 방화벽으로 닿는 범위를 제한합니다.
 
 <!-- h:c62ba6 -->
 ## 연결이 끊겼을 때 확인 순서

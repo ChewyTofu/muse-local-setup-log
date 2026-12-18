@@ -48,7 +48,7 @@
     <File Path="GenDocs/Agent/verification-checklist.ko.md" />
     <File Path="GenDocs/Agent/verification-checklist.md" />
   </Folder>
-  <Folder Name="/GenDocs/troubleshooting/">
+  <Folder Name="/GenDocs/Agent/troubleshooting/">
     <File Path="GenDocs/Agent/troubleshooting/rider-troubleshooting.hash.json" />
     <File Path="GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json" />
     <File Path="GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md" />

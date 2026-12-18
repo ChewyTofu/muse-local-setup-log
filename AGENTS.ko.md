@@ -119,6 +119,7 @@ A-2. 로컬 폴더가 읽히면 로컬 폴더를 원본으로 씁니다.
    진입 안내로 이미 읽은 GitHub 문서를 버릴 필요는 없지만, 로컬 문서와 다르면 로컬 문서를 우선합니다.
    로컬 우선은 최신성 비교를 건너뛰는 뜻이 아닙니다.
    로컬 폴더의 현재 커밋과 미커밋 변경, GitHub에서 보이는 기본 브랜치 커밋을 비교합니다.
+   GitHub 기본 브랜치 커밋은 웹 읽기로 해시만 확인하고 문서 내용은 열지 않으며, 확인할 수 없으면 비교를 생략한 사실을 보고합니다.
    GitHub 커밋이 로컬 폴더에 없으면 로컬이 뒤졌을 수 있으므로, 복사 원본으로 확정하지 말고 차이를 보고해 사용자 확인을 받습니다.
    pull과 push는 에이전트가 임의로 하지 않습니다.
    GitHub 폴백 목록은 열지 않습니다.
@@ -235,7 +236,9 @@ B-8. 준비 완료를 보고합니다.
    보고에는 Muse 홈 폴더의 `~/SOUL.md`와 `~/MEMORY.md` 복사 여부, 실제로 읽은 문서의 저장소 루트 기준 경로, 확인한 `checkpoint.md`의 루트 기준 경로와 존재 여부, 사용자 Windows PC의 Windows-MCP 연결 확인 여부, Rider 연결 확인 여부(확인함, 확인 안 함과 그 이유, 실패 중 하나), 이어받을 작업을 적습니다.
    Rider 작업이 필요 없으면 Rider 확인을 건너뛰고 그 이유를 보고에 적습니다.
    Windows-MCP나 Rider 연결이 안 되면 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)의 확인 순서를 따르고, 확인 전에는 사용자 Windows PC 작업을 시작하지 않습니다.
-   Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`) 찾기, `account=`와 `pid=`와 `port=`와 `project=` 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
+   보고에는 설치·실행 중인 플러그인과 서버의 버전(어디까지 확인했는지 포함)과 저장소별 ahead/behind 및 작업 트리 상태도 적습니다.
+   Rider 연결 확인은 상태 파일(`rider-mcp-bridge-<instance>.txt`) 찾기, `account=`와 `pid=`와 `port=`와 `project=`와 `token=` 줄의 존재 읽기, 그 중계 포트로 MCP `initialize`와 도구 목록 조회 순서입니다.
+   `token=` 값은 출력하지 않습니다.
    2026-12-17 확인에서 상태 파일 확인 폴더는 `C:\Users\Muse\Desktop\Muse Work`였습니다.
    다른 PC에서는 실제 폴더를 먼저 확인합니다.
    세부 절차는 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md의 Rider 클라이언트 실행 절](GenDocs/Agent/local-connection-log.ko.md#rider-클라이언트-실행)에 있습니다.
@@ -279,6 +282,7 @@ B-9. 사용자 정보는 Muse 홈 폴더의 `~/USER.md`에 둡니다.
    사용자 Windows PC 연결은 [muse-local-setup-log/GenDocs/Agent/local-connection-log.ko.md](GenDocs/Agent/local-connection-log.ko.md)를 읽습니다.
    Rider 검사는 [muse-local-setup-log/GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md](GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.md)를 읽습니다.
    muse-local-setup-log/GenDocs/User/muse-tools-log.ko.md와 muse-local-setup-log/GenDocs/User/muse-connectors-log.ko.md는 날짜가 있는 스냅샷으로만 읽으며, 도구나 커넥터 목록이 필요할 때만 읽습니다.
+   문서를 만들거나 고칠 때는 [해시 ID 도구](GenDocs/Agent/hash-id.ko.md)를 읽습니다.
 5. 관리 문서를 바꾼 커밋을 하기 전에 [muse-local-setup-log/GenDocs/Agent/verification-checklist.ko.md](GenDocs/Agent/verification-checklist.ko.md)를 확인합니다.
    코드만 바꾼 커밋에는 그 문서 항목을 적용하지 않고, Git 절의 비밀값, 상태 확인, 명시 add 규칙을 따릅니다.
 
@@ -445,15 +449,15 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 | 각 로컬 폴더 루트의 `README.ko.md`와 `README.md`                                            | 사용자용 소개와 전체 문서 목록                                                       | 에이전트 규칙, 절차, 체크리스트 항목             | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더 루트의 `AGENTS.ko.md`와 `AGENTS.md`                                            | 에이전트용 진입점, 읽기 순서, 권한 위계, 구조와 작업 경계                            | 사용자용 소개, 주제별 상세 절차, 체크리스트 항목 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
 | 각 로컬 폴더의 `GenDocs/` 주제 문서                                                         | 단일 주제의 설명, 기록, 절차                                                         | 다른 주제, 규칙 원본의 복사본                    | 에이전트, 확인한 사실만 기록                                           |
-| 각 로컬 폴더의 `GenDocs/verification.ko.md`와 `GenDocs/verification.md`                     | 검증 절차와 그 결과의 해석                                                           | 커밋 전 항목 목록, 문제 원인과 우회              | 에이전트, 실제 검증 뒤 갱신                                            |
+| 각 로컬 폴더의 `GenDocs/Agent/verification.ko.md`와 `GenDocs/Agent/verification.md`         | 검증 절차와 그 결과의 해석                                                           | 커밋 전 항목 목록, 문제 원인과 우회              | 에이전트, 실제 검증 뒤 갱신                                            |
 | 각 로컬 폴더의 `GenDocs/Agent/verification-checklist.ko.md`와 `GenDocs/Agent/verification-checklist.md` | 커밋 전에 확인할 항목                                                                | 작업 규칙, 검증 절차의 상세 설명                 | 에이전트, 한국어 원본 뒤 영어 동기화                                   |
-| 각 로컬 폴더의 `GenDocs/troubleshooting/` 문서                                              | 확인된 문제의 원인과 우회 방법                                                       | 일반 사용법, 업데이트 기준, 변환 범위            | 에이전트, 재현하거나 확인한 문제만 기록                                |
-| 각 로컬 폴더의 `GenDocs/upstream-log.ko.md`와 `GenDocs/upstream-log.md`                     | upstream 반영 여부와 그 이유                                                         | upstream 코드 설명, 결정 전 반영 계획            | 에이전트, 반영 결정이 난 뒤 기록                                       |
+| 각 로컬 폴더의 `GenDocs/Agent/troubleshooting/` 문서                                            | 확인된 문제의 원인과 우회 방법                                                       | 일반 사용법, 업데이트 기준, 변환 범위            | 에이전트, 재현하거나 확인한 문제만 기록                                |
+| 각 로컬 폴더의 `GenDocs/Agent/upstream-log.ko.md`와 `GenDocs/Agent/upstream-log.md`         | upstream 반영 여부와 그 이유                                                         | upstream 코드 설명, 결정 전 반영 계획            | 에이전트, 반영 결정이 난 뒤 기록                                       |
 | muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 muse-local-setup-log/GenDocs/Agent/work-rules.md  | 모든 저장소의 최상위 실행·검증·보고 규칙                                             | 사용자용 소개, 저장소 고유 규칙                  | 에이전트, 최상위 규칙이 바뀔 때만 수정                                 |
 
 - muse-local-setup-log/AGENTS.ko.md의 문서 역할 표는 문서가 있을 때의 역할 구분입니다.
 - WindowsMcpCs, rider-mcp-bridge, muse-local-setup-log, Unreal-Notes 네 로컬 폴더 모두에 모든 종류의 문서가 있는 것은 아닙니다.
-- 예를 들어 muse-local-setup-log 로컬 폴더에는 `GenDocs/verification.ko.md`와 `GenDocs/upstream-log.ko.md`가 없습니다.
+- 예를 들어 muse-local-setup-log 로컬 폴더에는 `GenDocs/Agent/verification.ko.md`와 `GenDocs/Agent/upstream-log.ko.md`가 없습니다.
 - 관련 Markdown 문서에는 `> 이 프로젝트는 100% AI가 만들었습니다.` 문구를 넣습니다.
 - 모든 관리 문서에는 AI 문구 다음에 대상을 명시합니다.
 - 사용자용 문서는 `> 대상: 사용자용 문서입니다.`로, 에이전트용 문서는 `> 대상: 에이전트용 문서입니다.`로 적습니다.
@@ -484,7 +488,7 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 - 복사해서 쓸 표와 문장은 채팅 표가 아니라 파일로 전달합니다.
 - 목록을 모두 출력하라고 하면 `등`으로 줄이지 않습니다.
 - 생성·주제 문서는 모든 프로젝트에서 `GenDocs/`에 둡니다.
-- 문제 해결 문서는 작업할 로컬 폴더의 `GenDocs/troubleshooting/` 아래에 둡니다.
+- 문제 해결 문서는 작업할 로컬 폴더의 `GenDocs/Agent/troubleshooting/` 아래에 둡니다.
 - 각 로컬 폴더 루트의 `AGENTS.ko.md`에는 각 로컬 폴더의 실제 `GenDocs/` 위치를 적습니다.
 - 문서 등록용 `.slnx` 솔루션 파일에서는 문서를 실제 경로와 같은 폴더 아래에 등록합니다.
 - 예를 들어 `GenDocs/` 문서는 `/GenDocs/`에 둡니다.
@@ -494,6 +498,9 @@ Signal folder 설정이 바뀌면 위치도 바뀌므로, 확인 폴더에 없�
 - 검증 체크리스트 항목은 각 로컬 폴더 루트의 `AGENTS.ko.md` 본문에 나열하지 않습니다.
 - 검증 체크리스트는 각 로컬 폴더의 `GenDocs/Agent/verification-checklist.ko.md`로 분리하고, 각 로컬 폴더 루트의 `AGENTS.ko.md`에는 `GenDocs/Agent/verification-checklist.ko.md` 링크만 둡니다.
 - 검증 체크리스트 항목을 고칠 때는 `GenDocs/Agent/verification-checklist.ko.md`를 먼저 고치고 `GenDocs/Agent/verification-checklist.md`를 맞춥니다.
+- 관리 문서의 원본은 `order`와 해시 키 `sections`로 이루어진 절 해시 JSON(`*.hash.json`)이고, 마크다운은 거기서 출력(render)되며 제목 앞줄 `<!-- h:해시 -->` 주석이 절 해시를 표시합니다.
+  마크다운을 고친 뒤에는 HashId 도구로 `convert`해 JSON 원본을 맞추고 등록 파일 `update`와 `check`를 실행하며, 상세는 [해시 ID 도구](GenDocs/Agent/hash-id.ko.md)를 따릅니다.
+  soul/memory 템플릿의 복사 코드 블록 안은 해시 표기로 오염시키지 않습니다.
 - 상태 확인 폴링 간격 같은 공통 작업 규칙은 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md와 muse-local-setup-log/GenDocs/Agent/work-rules.md에 둡니다.
 - WindowsMcpCs, rider-mcp-bridge, Unreal-Notes 로컬 폴더의 문서는 muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 규칙을 복사하지 않고 링크합니다.
 
@@ -537,6 +544,8 @@ AGENTS.ko.md / AGENTS.md
   공통 문서 규칙 원본과 muse-local-setup-log 로컬 폴더의 구조와 작업 경계입니다.
 README.ko.md / README.md
   저장소 소개와 전체 문서 목록입니다.
+*.ko.hash.json / *.hash.json
+  각 마크다운 문서 쌍의 절 해시 JSON 원본입니다. 마크다운은 여기서 출력(render)됩니다.
 GenDocs/Agent/local-connection-log.ko.md / .md
   Tailscale, 제한 계정 Windows MCP, Rider MCP 연결 기록입니다.
 GenDocs/User/muse-tools-log.ko.md / .md
@@ -638,7 +647,7 @@ muse-local-setup-log/AGENTS.ko.md의 Git 절이 WindowsMcpCs, rider-mcp-bridge, 
 네 로컬 폴더 전체 미결은 각 로컬 폴더 루트 `AGENTS.ko.md`의 미결 절이 원본이며, 현재 목록은 다음과 같습니다.
 - muse-local-setup-log: 프로젝트 맞춤법 사전 도입 (위 항목)
 - WindowsMcpCs: 미결 없음
-- rider-mcp-bridge: 중계 프록시 인증 구조, 옛 태그와 릴리스 정리, 미등록 액션 삭제 여부
+- rider-mcp-bridge: 옛 태그와 릴리스 정리, 미등록 액션 삭제 여부
 - Unreal-Notes: 미결 없음
 결정이 내려졌을 때 미결을 지우고 반영하는 절차와 보고 방법은 [muse-local-setup-log/GenDocs/Agent/work-rules.ko.md의 미결 관리 절](GenDocs/Agent/work-rules.ko.md#미결-관리)을 따릅니다.
 이 목록이 각 폴더 원본과 다르면 각 폴더 원본을 우선하고 이 목록을 고칩니다.

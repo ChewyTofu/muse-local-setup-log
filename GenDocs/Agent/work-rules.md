@@ -227,6 +227,7 @@ Do not call `result` directly in the normal flow.
 If a lost connection drops a `run` response, do not re-run the command; recover it with `result` using the command ID chosen before the run.
 Run one client, execute only independent requests in parallel inside it, and keep result order as submission order.
 When subagents work in parallel, assign sessions separately per agent.
+Close a subagent session when its work ends, leaving only the main session.
 
 <!-- h:7bf661 -->
 ### How much to read

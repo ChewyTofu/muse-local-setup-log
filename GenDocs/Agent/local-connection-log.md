@@ -136,8 +136,10 @@ First find the state file, `rider-mcp-bridge-<instance>.txt`.
 It appears in the Signal folder set in the MCP Bridge tool window; if it is not
 there, search under the work folder for the same file-name pattern and report
 the absolute path found.
-Read the `account=`, `pid=`, `port=`, and `project=` lines and pick the
-instance whose account and project match the work.
+Read the `account=`, `pid=`, `port=`, and `project=` lines, confirm that a
+`token=` line exists, and pick the instance whose account and project match
+the work.
+Do not print the `token=` value.
 If the `pid=` process is dead, treat the file as stale and do not use it.
 `port=stopped` means the relay is off, so do not attempt a connection.
 If there is no state file at all, Rider is off, the plugin is not installed or
@@ -169,7 +171,8 @@ client\bin\Release\net10.0\RiderMcpClient.exe --state-file <state file> --host <
 client\bin\Release\net10.0\RiderMcpClient.exe --state-file <state file> --host <host> --project <project path> batch-call --calls-file <calls.json>
 ```
 
-The client reads the relay port and open projects from the state file.
+The client reads the relay port, open projects, and auth token from the state
+file.
 If `--project` is not among the `project=` lines, it stops with an error before
 calling.
 Instead of a state file, `--port <n>` or `--endpoint <url>` can name the relay
@@ -182,10 +185,15 @@ carry one.
 With several projects open, built-in tools may also require `rootFolder` in the
 arguments.
 
-The relay opens without authentication, so anyone who can reach the port can
-call tools with the Rider account's permissions.
-Keep it reachable only inside a trusted network and limit its range with a
-firewall.
+The relay requires token authentication.
+Each time the proxy starts, it creates a new token and writes it to the
+`token=` line of the state file, and the client reads that token from the
+state file and sends it automatically as an `Authorization: Bearer` header.
+When the token is missing or wrong, the proxy rejects the request with
+`401`.
+Do not print the token value or write it in documents or logs.
+Even so, keep the port and the state file reachable only inside a trusted
+network and limit their range with a firewall.
 
 <!-- h:c62ba6 -->
 ## When the connection drops: check order
