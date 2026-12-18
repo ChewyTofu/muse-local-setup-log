@@ -49,12 +49,12 @@ hash-registry/
   Paths are not baked into code; they come from this file.
   When a folder moves, update the repository location table in muse-local-setup-log/AGENTS.md and this file together.
 - A registry file caches the file location and index corresponding to each existing hash value.
-- The registry `section` table records, per hash, the repository name, document file path (relative to that repository root), section index (position inside `order`, from 0), section title, line count, and character count as plain values.
+- The registry `section` table records, per hash, the repository name, document file path (relative to that repository root), and section index (position inside `order`, from 0) as plain values.
+  Title and body live in the document itself and are not copied into the registry.
   Location and index are never indirect `define` hash references.
   `get` uses this cache to open the document and return the section title and body.
 - The registry `define` table maps a hash to a body substitution string.
   Repeated long names are referenced by hash instead of copied as strings.
-- The registry `order` list holds section hashes in document order.
 - Registry files are not edited by hand.
   When documents change, the tool regenerates them.
 
@@ -73,7 +73,7 @@ The tool's own description is the original for command details.
    Convert the Korean version first and pass its JSON with `--pair` when converting the English version, so the same section shares one hash.
    With `--substitute`, define strings are also replaced by `[[h:hash]]`.
 3. After editing documents, the tool regenerates the registry files.
-   File locations, indexes, line and character counts update automatically then.
+   File locations and indexes update automatically then.
 4. Before committing, the tool checks duplicate hashes, Korean/English synchronization gaps, unknown references, stale registries, and hashes in user documents.
 5. The agent gives the tool one hash and receives the section body or defined string.
 6. Converting strings to hashes and expanding hashes back to the original strings are both the tool's job.

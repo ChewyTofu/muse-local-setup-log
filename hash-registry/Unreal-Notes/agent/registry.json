@@ -1,137 +1,70 @@
 {
   "define": {},
-  "order": [
-    "5af9bc",
-    "8a8921",
-    "cfb43f",
-    "42ecc5",
-    "c97789",
-    "f45cbc",
-    "e7a71d",
-    "1d5274",
-    "0720e4",
-    "bc6360",
-    "9d7c7e",
-    "d31a62",
-    "2f699a"
-  ],
   "section": {
     "0720e4": {
-      "characters": 1160,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 8,
-      "lines": 31,
-      "repository": "Unreal-Notes",
-      "title": "코드 줄 링크"
+      "repository": "Unreal-Notes"
     },
     "1d5274": {
-      "characters": 930,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 7,
-      "lines": 33,
-      "repository": "Unreal-Notes",
-      "title": "GenDocs/AgentRef/"
+      "repository": "Unreal-Notes"
     },
     "2f699a": {
-      "characters": 958,
       "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 24,
-      "repository": "Unreal-Notes",
-      "title": "커밋 전 검증 체크리스트"
+      "repository": "Unreal-Notes"
     },
     "42ecc5": {
-      "characters": 1111,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 3,
-      "lines": 29,
-      "repository": "Unreal-Notes",
-      "title": "전체 그림"
+      "repository": "Unreal-Notes"
     },
     "5af9bc": {
-      "characters": 86,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 8,
-      "repository": "Unreal-Notes",
-      "title": "AGENTS.ko.md"
+      "repository": "Unreal-Notes"
     },
     "8a8921": {
-      "characters": 554,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 1,
-      "lines": 12,
-      "repository": "Unreal-Notes",
-      "title": "공통 규칙과 이 문서의 범위"
+      "repository": "Unreal-Notes"
     },
     "9d7c7e": {
-      "characters": 855,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 10,
-      "lines": 22,
-      "repository": "Unreal-Notes",
-      "title": "Git과 작업 경계"
+      "repository": "Unreal-Notes"
     },
     "bc6360": {
-      "characters": 152,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 9,
-      "lines": 5,
-      "repository": "Unreal-Notes",
-      "title": "구조와 등록"
+      "repository": "Unreal-Notes"
     },
     "c97789": {
-      "characters": 390,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 4,
-      "lines": 19,
-      "repository": "Unreal-Notes",
-      "title": "문서 흐름과 최신 버전 재검증"
+      "repository": "Unreal-Notes"
     },
     "cfb43f": {
-      "characters": 1215,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 2,
-      "lines": 29,
-      "repository": "Unreal-Notes",
-      "title": "저장소 구조"
+      "repository": "Unreal-Notes"
     },
     "d31a62": {
-      "characters": 93,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 11,
-      "lines": 3,
-      "repository": "Unreal-Notes",
-      "title": "커밋 전 검증 체크리스트"
+      "repository": "Unreal-Notes"
     },
     "e7a71d": {
-      "characters": 1020,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 6,
-      "lines": 45,
-      "repository": "Unreal-Notes",
-      "title": "GenDocs/User/"
+      "repository": "Unreal-Notes"
     },
     "f45cbc": {
-      "characters": 729,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 5,
-      "lines": 17,
-      "repository": "Unreal-Notes",
-      "title": "이 저장소의 용도와 작업 흐름"
+      "repository": "Unreal-Notes"
     }
   }
 }

@@ -1,237 +1,120 @@
 {
   "define": {},
-  "order": [
-    "a6aae7",
-    "bcccc6",
-    "39f9db",
-    "de0169",
-    "0eee40",
-    "75505e",
-    "dc4aa8",
-    "d6635f",
-    "5976a0",
-    "66f9b2",
-    "562508",
-    "26670f",
-    "8ace0b",
-    "e63662",
-    "3a08eb",
-    "ebe9ce",
-    "2b0bbb",
-    "2a33d4",
-    "9bf709",
-    "76d4a4",
-    "3f4d0b",
-    "2f6725",
-    "05c29e"
-  ],
   "section": {
     "05c29e": {
-      "characters": 833,
       "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 19,
-      "repository": "WindowsMcpCs",
-      "title": "검증 체크리스트"
+      "repository": "WindowsMcpCs"
     },
     "0eee40": {
-      "characters": 758,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 4,
-      "lines": 16,
-      "repository": "WindowsMcpCs",
-      "title": "upstream 커밋 반영 절차"
+      "repository": "WindowsMcpCs"
     },
     "26670f": {
-      "characters": 397,
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "format": "json",
       "index": 4,
-      "lines": 13,
-      "repository": "WindowsMcpCs",
-      "title": "새 도구·모드 추가"
+      "repository": "WindowsMcpCs"
     },
     "2a33d4": {
-      "characters": 679,
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "format": "json",
       "index": 5,
-      "lines": 10,
-      "repository": "WindowsMcpCs",
-      "title": "interactive 세션의 helper가 죽어 send가 실패함"
+      "repository": "WindowsMcpCs"
     },
     "2b0bbb": {
-      "characters": 417,
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "format": "json",
       "index": 4,
-      "lines": 9,
-      "repository": "WindowsMcpCs",
-      "title": "터미널 창 포커스와 명령 오염"
+      "repository": "WindowsMcpCs"
     },
     "2f6725": {
-      "characters": 21,
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "format": "json",
       "index": 3,
-      "lines": 3,
-      "repository": "WindowsMcpCs",
-      "title": "아직 적용하지 않음"
+      "repository": "WindowsMcpCs"
     },
     "39f9db": {
-      "characters": 3485,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 2,
-      "lines": 64,
-      "repository": "WindowsMcpCs",
-      "title": "이 프로젝트의 구조"
+      "repository": "WindowsMcpCs"
     },
     "3a08eb": {
-      "characters": 381,
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "format": "json",
       "index": 2,
-      "lines": 11,
-      "repository": "WindowsMcpCs",
-      "title": "서버가 시작되지 않음"
+      "repository": "WindowsMcpCs"
     },
     "3f4d0b": {
-      "characters": 659,
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "format": "json",
       "index": 2,
-      "lines": 14,
-      "repository": "WindowsMcpCs",
-      "title": "적용됨"
+      "repository": "WindowsMcpCs"
     },
     "562508": {
-      "characters": 799,
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "format": "json",
       "index": 3,
-      "lines": 18,
-      "repository": "WindowsMcpCs",
-      "title": "라이브 확인"
+      "repository": "WindowsMcpCs"
     },
     "5976a0": {
-      "characters": 4133,
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "format": "json",
       "index": 1,
-      "lines": 69,
-      "repository": "WindowsMcpCs",
-      "title": "불변 조건"
+      "repository": "WindowsMcpCs"
     },
     "66f9b2": {
-      "characters": 405,
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "format": "json",
       "index": 2,
-      "lines": 14,
-      "repository": "WindowsMcpCs",
-      "title": "테스트"
+      "repository": "WindowsMcpCs"
     },
     "75505e": {
-      "characters": 142,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 5,
-      "lines": 5,
-      "repository": "WindowsMcpCs",
-      "title": "포팅 검증"
+      "repository": "WindowsMcpCs"
     },
     "76d4a4": {
-      "characters": 181,
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "format": "json",
       "index": 1,
-      "lines": 5,
-      "repository": "WindowsMcpCs",
-      "title": "포팅 기준점"
+      "repository": "WindowsMcpCs"
     },
     "8ace0b": {
-      "characters": 160,
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 11,
-      "repository": "WindowsMcpCs",
-      "title": "문제 해결"
+      "repository": "WindowsMcpCs"
     },
     "9bf709": {
-      "characters": 297,
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 13,
-      "repository": "WindowsMcpCs",
-      "title": "upstream 반영 기록"
+      "repository": "WindowsMcpCs"
     },
     "a6aae7": {
-      "characters": 86,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 8,
-      "repository": "WindowsMcpCs",
-      "title": "AGENTS.ko.md"
+      "repository": "WindowsMcpCs"
     },
     "bcccc6": {
-      "characters": 495,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 1,
-      "lines": 10,
-      "repository": "WindowsMcpCs",
-      "title": "공통 규칙"
+      "repository": "WindowsMcpCs"
     },
     "d6635f": {
-      "characters": 416,
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "format": "json",
       "index": 0,
-      "lines": 15,
-      "repository": "WindowsMcpCs",
-      "title": "포팅 검증"
+      "repository": "WindowsMcpCs"
     },
     "dc4aa8": {
-      "characters": 120,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 6,
-      "lines": 4,
-      "repository": "WindowsMcpCs",
-      "title": "검증 체크리스트"
+      "repository": "WindowsMcpCs"
     },
     "de0169": {
-      "characters": 622,
       "document": "AGENTS.ko.hash.json",
-      "format": "json",
       "index": 3,
-      "lines": 17,
-      "repository": "WindowsMcpCs",
-      "title": "작업 경계"
+      "repository": "WindowsMcpCs"
     },
     "e63662": {
-      "characters": 481,
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "format": "json",
       "index": 1,
-      "lines": 11,
-      "repository": "WindowsMcpCs",
-      "title": "창 캡처"
+      "repository": "WindowsMcpCs"
     },
     "ebe9ce": {
-      "characters": 656,
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "format": "json",
       "index": 3,
-      "lines": 31,
-      "repository": "WindowsMcpCs",
-      "title": "서버 재시작과 Release 빌드 복사 실패"
+      "repository": "WindowsMcpCs"
     }
   }
 }
