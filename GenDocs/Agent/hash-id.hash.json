@@ -1,5 +1,6 @@
 {
   "format": "hash-document/1",
+  "audience": "agent",
   "order": [
     "0931de",
     "4d83f3",
@@ -17,7 +18,7 @@
     "4d83f3": {
       "level": 2,
       "title": "Notation",
-      "body": "\n- A hash attaches to the whole section, not to the heading.\n  The heading only represents that section.\n- In the JSON original, a section hash is a key of `sections`.\n  There is no hash written at the end of a heading.\n- String replacement (define) inside the body is written `[[h:hash]]`.\n  The `h:` prefix avoids colliding with the common wiki-link `[[ ]]` notation.\n- A hash is a random value assigned once and never changed.\n  It is not a content hash, so editing the text does not change the value.\n- There are no separate order names.\n  Section order is kept as the hash list in the JSON original's `order`.\n  Moving a section keeps its hash and changes only `order`.\n- User documents carry no hashes.\n  User documents exist for humans to read, and the agent does not depend on them.\n\n"
+      "body": "\n- Sections are split by heading.\r\n  Each heading line starts a new section, and the body up to the next heading belongs to that section.\r\n  A # line inside a code block is not a heading, and content before the first heading becomes a section with no heading.\r\n- A hash attaches to the whole section, not to the heading.\n  The heading only represents that section.\n- In the JSON original, a section hash is a key of `sections`.\n  There is no hash written at the end of a heading.\n- String replacement (define) inside the body is written `[[h:hash]]`.\n  The `h:` prefix avoids colliding with the common wiki-link `[[ ]]` notation.\n- A hash is a random value assigned once and never changed.\n  It is not a content hash, so editing the text does not change the value.\n- There are no separate order names.\n  Section order is kept as the hash list in the JSON original's `order`.\n  Moving a section keeps its hash and changes only `order`.\n- User documents carry no hashes.\n  User documents exist for humans to read, and the agent does not depend on them.\n\n"
     },
     "e3a978": {
       "level": 2,

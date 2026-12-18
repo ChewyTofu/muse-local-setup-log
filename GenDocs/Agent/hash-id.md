@@ -13,6 +13,9 @@ It holds `order`, the list of section hashes in document order, and `sections`, 
 
 ## Notation
 
+- Sections are split by heading.
+  Each heading line starts a new section, and the body up to the next heading belongs to that section.
+  A # line inside a code block is not a heading, and content before the first heading becomes a section with no heading.
 - A hash attaches to the whole section, not to the heading.
   The heading only represents that section.
 - In the JSON original, a section hash is a key of `sections`.
