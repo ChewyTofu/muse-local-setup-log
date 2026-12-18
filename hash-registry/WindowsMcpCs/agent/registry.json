@@ -3,117 +3,94 @@
   "section": {
     "05c29e": {
       "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
-      "index": 0,
       "repository": "WindowsMcpCs"
     },
     "0eee40": {
       "document": "AGENTS.ko.hash.json",
-      "index": 4,
       "repository": "WindowsMcpCs"
     },
     "26670f": {
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "index": 4,
       "repository": "WindowsMcpCs"
     },
     "2a33d4": {
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "index": 5,
       "repository": "WindowsMcpCs"
     },
     "2b0bbb": {
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "index": 4,
       "repository": "WindowsMcpCs"
     },
     "2f6725": {
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "index": 3,
       "repository": "WindowsMcpCs"
     },
     "39f9db": {
       "document": "AGENTS.ko.hash.json",
-      "index": 2,
       "repository": "WindowsMcpCs"
     },
     "3a08eb": {
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "index": 2,
       "repository": "WindowsMcpCs"
     },
     "3f4d0b": {
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "index": 2,
       "repository": "WindowsMcpCs"
     },
     "562508": {
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "index": 3,
       "repository": "WindowsMcpCs"
     },
     "5976a0": {
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "index": 1,
       "repository": "WindowsMcpCs"
     },
     "66f9b2": {
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "index": 2,
       "repository": "WindowsMcpCs"
     },
     "75505e": {
       "document": "AGENTS.ko.hash.json",
-      "index": 5,
       "repository": "WindowsMcpCs"
     },
     "76d4a4": {
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "index": 1,
       "repository": "WindowsMcpCs"
     },
     "8ace0b": {
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "index": 0,
       "repository": "WindowsMcpCs"
     },
     "9bf709": {
       "document": "GenDocs/Agent/upstream-log.ko.hash.json",
-      "index": 0,
       "repository": "WindowsMcpCs"
     },
     "a6aae7": {
       "document": "AGENTS.ko.hash.json",
-      "index": 0,
       "repository": "WindowsMcpCs"
     },
     "bcccc6": {
       "document": "AGENTS.ko.hash.json",
-      "index": 1,
       "repository": "WindowsMcpCs"
     },
     "d6635f": {
       "document": "GenDocs/Agent/port-verification.ko.hash.json",
-      "index": 0,
       "repository": "WindowsMcpCs"
     },
     "dc4aa8": {
       "document": "AGENTS.ko.hash.json",
-      "index": 6,
       "repository": "WindowsMcpCs"
     },
     "de0169": {
       "document": "AGENTS.ko.hash.json",
-      "index": 3,
       "repository": "WindowsMcpCs"
     },
     "e63662": {
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "index": 1,
       "repository": "WindowsMcpCs"
     },
     "ebe9ce": {
       "document": "GenDocs/Agent/troubleshooting/windows-mcp.ko.hash.json",
-      "index": 3,
       "repository": "WindowsMcpCs"
     }
   }

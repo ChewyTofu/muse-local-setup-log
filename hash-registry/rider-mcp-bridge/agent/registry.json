@@ -3,112 +3,90 @@
   "section": {
     "020fc1": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 0,
       "repository": "rider-mcp-bridge"
     },
     "067edc": {
       "document": "AGENTS.ko.hash.json",
-      "index": 9,
       "repository": "rider-mcp-bridge"
     },
     "1d384a": {
       "document": "AGENTS.ko.hash.json",
-      "index": 3,
       "repository": "rider-mcp-bridge"
     },
     "30df63": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 2,
       "repository": "rider-mcp-bridge"
     },
     "334e37": {
       "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
-      "index": 0,
       "repository": "rider-mcp-bridge"
     },
     "40e2bb": {
       "document": "GenDocs/Agent/troubleshooting/rider-mcp-bridge.ko.hash.json",
-      "index": 0,
       "repository": "rider-mcp-bridge"
     },
     "46920f": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 1,
       "repository": "rider-mcp-bridge"
     },
     "57fee1": {
       "document": "GenDocs/Agent/troubleshooting/rider-mcp-bridge.ko.hash.json",
-      "index": 2,
       "repository": "rider-mcp-bridge"
     },
     "5cd2a0": {
       "document": "AGENTS.ko.hash.json",
-      "index": 8,
       "repository": "rider-mcp-bridge"
     },
     "5e6161": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 6,
       "repository": "rider-mcp-bridge"
     },
     "6dc938": {
       "document": "AGENTS.ko.hash.json",
-      "index": 2,
       "repository": "rider-mcp-bridge"
     },
     "7a7d30": {
       "document": "AGENTS.ko.hash.json",
-      "index": 4,
       "repository": "rider-mcp-bridge"
     },
     "83a0c9": {
       "document": "AGENTS.ko.hash.json",
-      "index": 6,
       "repository": "rider-mcp-bridge"
     },
     "a0844d": {
       "document": "AGENTS.ko.hash.json",
-      "index": 1,
       "repository": "rider-mcp-bridge"
     },
     "a191ce": {
       "document": "AGENTS.ko.hash.json",
-      "index": 7,
       "repository": "rider-mcp-bridge"
     },
     "a768ec": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 3,
       "repository": "rider-mcp-bridge"
     },
     "a9c986": {
       "document": "AGENTS.ko.hash.json",
-      "index": 0,
       "repository": "rider-mcp-bridge"
     },
     "bd6ebb": {
       "document": "GenDocs/Agent/troubleshooting/rider-mcp-bridge.ko.hash.json",
-      "index": 1,
       "repository": "rider-mcp-bridge"
     },
     "c23f2c": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 7,
       "repository": "rider-mcp-bridge"
     },
     "d6c8a7": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 4,
       "repository": "rider-mcp-bridge"
     },
     "fab11e": {
       "document": "AGENTS.ko.hash.json",
-      "index": 5,
       "repository": "rider-mcp-bridge"
     },
     "fff363": {
       "document": "GenDocs/Agent/verification.ko.hash.json",
-      "index": 5,
       "repository": "rider-mcp-bridge"
     }
   }

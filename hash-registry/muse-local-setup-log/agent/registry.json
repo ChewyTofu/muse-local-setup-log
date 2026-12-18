@@ -5,302 +5,242 @@
   "section": {
     "01793c": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
-      "index": 3,
       "repository": "muse-local-setup-log"
     },
     "0931de": {
       "document": "GenDocs/Agent/hash-id.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "0b6eee": {
       "document": "GenDocs/Agent/soul.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "0be49c": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 11,
       "repository": "muse-local-setup-log"
     },
     "0d1767": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 17,
       "repository": "muse-local-setup-log"
     },
     "0ea5de": {
       "document": "AGENTS.ko.hash.json",
-      "index": 17,
       "repository": "muse-local-setup-log"
     },
     "19f02e": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "1b5155": {
       "document": "AGENTS.ko.hash.json",
-      "index": 12,
       "repository": "muse-local-setup-log"
     },
     "29c8a3": {
       "document": "AGENTS.ko.hash.json",
-      "index": 9,
       "repository": "muse-local-setup-log"
     },
     "2a713c": {
       "document": "AGENTS.ko.hash.json",
-      "index": 4,
       "repository": "muse-local-setup-log"
     },
     "2e9ba3": {
       "document": "GenDocs/Agent/memory.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "3028af": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 15,
       "repository": "muse-local-setup-log"
     },
     "30c23d": {
       "document": "AGENTS.ko.hash.json",
-      "index": 14,
       "repository": "muse-local-setup-log"
     },
     "3650f4": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 18,
       "repository": "muse-local-setup-log"
     },
     "377383": {
       "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "4583d5": {
       "document": "AGENTS.ko.hash.json",
-      "index": 3,
       "repository": "muse-local-setup-log"
     },
     "49f00c": {
       "document": "AGENTS.ko.hash.json",
-      "index": 13,
       "repository": "muse-local-setup-log"
     },
     "4d83f3": {
       "document": "GenDocs/Agent/hash-id.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "54dd18": {
       "document": "GenDocs/Agent/hash-id.ko.hash.json",
-      "index": 5,
       "repository": "muse-local-setup-log"
     },
     "5843e1": {
       "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "5af263": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 3,
       "repository": "muse-local-setup-log"
     },
     "5e3533": {
       "document": "GenDocs/Agent/memory.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "5f9c30": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 6,
       "repository": "muse-local-setup-log"
     },
     "6bacf3": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 12,
       "repository": "muse-local-setup-log"
     },
     "735cea": {
       "document": "AGENTS.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "73c22e": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "77b17e": {
       "document": "AGENTS.ko.hash.json",
-      "index": 7,
       "repository": "muse-local-setup-log"
     },
     "77c37b": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 16,
       "repository": "muse-local-setup-log"
     },
     "77eefd": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "79db18": {
       "document": "AGENTS.ko.hash.json",
-      "index": 6,
       "repository": "muse-local-setup-log"
     },
     "7bf661": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 14,
       "repository": "muse-local-setup-log"
     },
     "7f9346": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "7fdd37": {
       "document": "GenDocs/Agent/verification-checklist.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "8447b8": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "8df298": {
       "document": "GenDocs/Agent/hash-id.ko.hash.json",
-      "index": 3,
       "repository": "muse-local-setup-log"
     },
     "92c1ef": {
       "document": "AGENTS.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "93010a": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 9,
       "repository": "muse-local-setup-log"
     },
     "9740c3": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 7,
       "repository": "muse-local-setup-log"
     },
     "979264": {
       "document": "AGENTS.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "9ce964": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 4,
       "repository": "muse-local-setup-log"
     },
     "9e9388": {
       "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
-      "index": 3,
       "repository": "muse-local-setup-log"
     },
     "a09628": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
-      "index": 4,
       "repository": "muse-local-setup-log"
     },
     "a23a9e": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 5,
       "repository": "muse-local-setup-log"
     },
     "a36c85": {
       "document": "AGENTS.ko.hash.json",
-      "index": 10,
       "repository": "muse-local-setup-log"
     },
     "a69362": {
       "document": "GenDocs/Agent/hash-id.ko.hash.json",
-      "index": 4,
       "repository": "muse-local-setup-log"
     },
     "a93964": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 10,
       "repository": "muse-local-setup-log"
     },
     "ab8982": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "bc4c30": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 8,
       "repository": "muse-local-setup-log"
     },
     "befa7e": {
       "document": "AGENTS.ko.hash.json",
-      "index": 16,
       "repository": "muse-local-setup-log"
     },
     "c62ba6": {
       "document": "GenDocs/Agent/local-connection-log.ko.hash.json",
-      "index": 5,
       "repository": "muse-local-setup-log"
     },
     "ca8b45": {
       "document": "AGENTS.ko.hash.json",
-      "index": 15,
       "repository": "muse-local-setup-log"
     },
     "cf037a": {
       "document": "GenDocs/Agent/soul.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "d9cd8f": {
       "document": "AGENTS.ko.hash.json",
-      "index": 5,
       "repository": "muse-local-setup-log"
     },
     "e17e54": {
       "document": "GenDocs/Agent/soul.ko.hash.json",
-      "index": 1,
       "repository": "muse-local-setup-log"
     },
     "e3a978": {
       "document": "GenDocs/Agent/hash-id.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "e55c56": {
       "document": "GenDocs/Agent/memory.ko.hash.json",
-      "index": 0,
       "repository": "muse-local-setup-log"
     },
     "f6a134": {
       "document": "GenDocs/Agent/troubleshooting/rider-troubleshooting.ko.hash.json",
-      "index": 2,
       "repository": "muse-local-setup-log"
     },
     "f7d8d1": {
       "document": "AGENTS.ko.hash.json",
-      "index": 8,
       "repository": "muse-local-setup-log"
     },
     "fabf36": {
       "document": "AGENTS.ko.hash.json",
-      "index": 11,
       "repository": "muse-local-setup-log"
     },
     "fb06e8": {
       "document": "GenDocs/Agent/work-rules.ko.hash.json",
-      "index": 13,
       "repository": "muse-local-setup-log"
     }
   }

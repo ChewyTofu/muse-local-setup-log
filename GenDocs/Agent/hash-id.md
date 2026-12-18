@@ -48,10 +48,10 @@ hash-registry/
 - `config.json` is editable configuration mapping repository names to actual root paths.
   Paths are not baked into code; they come from this file.
   When a folder moves, update the repository location table in muse-local-setup-log/AGENTS.md and this file together.
-- A registry file caches the file location and index corresponding to each existing hash value.
-- The registry `section` table records, per hash, the repository name, document file path (relative to that repository root), and section index (position inside `order`, from 0) as plain values.
+- A registry file caches the repository and file location corresponding to each existing hash value.
+- The registry `section` table records, per hash, only the repository name and document file path (relative to that repository root) as plain values.
   Title and body live in the document itself and are not copied into the registry.
-  Location and index are never indirect `define` hash references.
+  The location is never an indirect `define` hash reference.
   `get` uses this cache to open the document and return the section title and body.
 - The registry `define` table maps a hash to a body substitution string.
   Repeated long names are referenced by hash instead of copied as strings.
@@ -73,7 +73,7 @@ The tool's own description is the original for command details.
    Convert the Korean version first and pass its JSON with `--pair` when converting the English version, so the same section shares one hash.
    With `--substitute`, define strings are also replaced by `[[h:hash]]`.
 3. After editing documents, the tool regenerates the registry files.
-   File locations and indexes update automatically then.
+   File locations update automatically then.
 4. Before committing, the tool checks duplicate hashes, Korean/English synchronization gaps, unknown references, stale registries, and hashes in user documents.
 5. The agent gives the tool one hash and receives the section body or defined string.
 6. Converting strings to hashes and expanding hashes back to the original strings are both the tool's job.
@@ -91,7 +91,7 @@ The tool's own description is the original for command details.
 
 ## Verification
 
-- Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry location/index cache, body return, unknown-hash error, registry regeneration, Korean/English shared hashes, and user-document conversion refusal.
+- Tests cover markdown-to-JSON-to-markdown round-trip identity, Korean/English shared hashes via `--pair`, `[[h:hash]]` substitution and expansion, registry location cache, body return, unknown-hash error, registry regeneration, Korean/English shared hashes, and user-document conversion refusal.
 - Running registry generation and check against the real four repositories is the current state.
 - Documents without an audience marker are skipped during check and their count is reported.
   Skipped documents are not hash targets.
